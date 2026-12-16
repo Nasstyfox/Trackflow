@@ -6,7 +6,7 @@ import java.time.LocalDate
 
 @Dao
 interface NoteDao {
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(note: NoteEntry)
 
     @Update

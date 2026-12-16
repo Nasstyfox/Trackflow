@@ -46,6 +46,21 @@ fun MainApp() {
         factory = PeriodViewModelFactory(context.applicationContext as Application)
     )
 
+    val isLoggedIn by viewModel.isLoggedIn.collectAsState()
+
+    if (!isLoggedIn) {
+        LoginScreen(
+            onSignInSuccess = { idToken ->
+                viewModel.signInWithGoogle(idToken)
+            }
+        )
+    } else {
+        MainNavigation(viewModel)
+    }
+}
+
+@Composable
+fun MainNavigation(viewModel: PeriodViewModel) {
     val navController = rememberNavController()
     var showAddDialog by remember { mutableStateOf(false) }
     var editingPeriod by remember { mutableStateOf<PeriodEntry?>(null) }

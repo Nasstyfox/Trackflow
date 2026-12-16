@@ -9,7 +9,7 @@ interface PeriodDao {
     @Query("SELECT * FROM periods ORDER BY startDate DESC")
     fun getAllPeriods(): Flow<List<PeriodEntry>>
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(period: PeriodEntry)
 
     @Update
@@ -19,7 +19,7 @@ interface PeriodDao {
     suspend fun delete(period: PeriodEntry)
 
     @Query("SELECT * FROM periods WHERE id = :id")
-    suspend fun getPeriodById(id: Int): PeriodEntry?
+    suspend fun getPeriodById(id: String): PeriodEntry?
 
     @Query("SELECT * FROM periods ORDER BY startDate DESC LIMIT 1")
     suspend fun getLatestPeriod(): PeriodEntry?

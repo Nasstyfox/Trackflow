@@ -11,7 +11,12 @@ import java.time.YearMonth
 
 class PeriodViewModel(application: Application) : AndroidViewModel(application) {
     private val repository: PeriodRepository
+    private val authManager = FirebaseAuthManager()
+
     val allPeriods: StateFlow<List<PeriodEntry>>
+
+    private val _isLoggedIn = MutableStateFlow(authManager.currentUser != null)
+    val isLoggedIn: StateFlow<Boolean> = _isLoggedIn.asStateFlow()
 
     init {
         val database = PeriodDatabase.getDatabase(application)
@@ -21,10 +26,35 @@ class PeriodViewModel(application: Application) : AndroidViewModel(application) 
             database.moodDao(),
             database.noteDao()
         )
+
+        // If already logged in from previous session, start syncing immediately
+        if (authManager.currentUser != null) {
+            repository.startSyncing()
+        }
+
         allPeriods = repository.getAllPeriods()
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
     }
 
+    fun signInWithGoogle(idToken: String) {
+        viewModelScope.launch {
+            try {
+                authManager.signInWithGoogle(idToken)
+                _isLoggedIn.value = true
+                repository.startSyncing() // Start syncing after login
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
+    }
+
+    fun signOut() {
+        authManager.signOut()
+        _isLoggedIn.value = false
+        repository.stopSyncing() // Stop syncing on logout
+    }
+
+    // ... (Keep all your existing prediction, stats, and CRUD methods exactly as they are below this line) ...
     val prediction: StateFlow<Prediction> = allPeriods
         .map { repository.getPrediction(it) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000),
@@ -35,7 +65,6 @@ class PeriodViewModel(application: Application) : AndroidViewModel(application) 
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000),
             Stats(0, null, null, null, null, null))
 
-    // --- New flows ---
     val allSymptoms: StateFlow<List<SymptomEntry>> = repository.getAllSymptoms()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
@@ -61,7 +90,6 @@ class PeriodViewModel(application: Application) : AndroidViewModel(application) 
             PeriodRepository.DayDetails(LocalDate.now(), false, emptyList(), null, null)
         )
 
-    // --- Methods for symptoms/mood/notes ---
     fun addSymptom(date: LocalDate, name: String, intensity: String? = null, custom: Boolean = false) {
         viewModelScope.launch {
             repository.insertSymptom(SymptomEntry(date = date, name = name, intensity = intensity, custom = custom))
@@ -100,14 +128,13 @@ class PeriodViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    // --- Period methods ---
     fun addPeriod(startDate: LocalDate, endDate: LocalDate?) {
         viewModelScope.launch {
             repository.insertPeriod(PeriodEntry(startDate = startDate, endDate = endDate))
         }
     }
 
-    fun updatePeriod(id: Int, startDate: LocalDate, endDate: LocalDate?) {
+    fun updatePeriod(id: String, startDate: LocalDate, endDate: LocalDate?) {
         viewModelScope.launch {
             repository.updatePeriod(PeriodEntry(id = id, startDate = startDate, endDate = endDate))
         }
@@ -119,7 +146,6 @@ class PeriodViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    // --- Calendar month state ---
     private val _currentMonth = MutableStateFlow(YearMonth.now())
     val currentMonth: StateFlow<YearMonth> = _currentMonth.asStateFlow()
 

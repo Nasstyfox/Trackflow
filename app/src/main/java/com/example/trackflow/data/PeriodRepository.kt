@@ -1,6 +1,13 @@
 package com.example.trackflow.data
 
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.ListenerRegistration
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 import kotlin.math.roundToInt
@@ -29,6 +36,72 @@ class PeriodRepository(
     private val moodDao: MoodDao,
     private val noteDao: NoteDao
 ) {
+    private val firestore = FirebaseFirestore.getInstance()
+    private val syncScope = CoroutineScope(Dispatchers.IO)
+    private val syncListeners = mutableListOf<ListenerRegistration>()
+
+    // Helper to get user's specific collection
+    private fun getUserCollection(collectionName: String) =
+        FirebaseAuth.getInstance().currentUser?.let { user ->
+            firestore.collection("users").document(user.uid).collection(collectionName)
+        }
+
+    // --- SYNC LISTENERS (PULL FROM CLOUD) ---
+    fun startSyncing() {
+        stopSyncing() // Clear existing listeners just in case
+
+        val periodsRef = getUserCollection("periods") ?: return
+        val symptomsRef = getUserCollection("symptoms") ?: return
+        val moodsRef = getUserCollection("moods") ?: return
+        val notesRef = getUserCollection("notes") ?: return
+
+        // 1. Sync Periods
+        syncListeners.add(periodsRef.addSnapshotListener { snapshot, error ->
+            if (error != null || snapshot == null) return@addSnapshotListener
+            syncScope.launch {
+                for (doc in snapshot.documents) {
+                    doc.data?.let { periodDao.insert(PeriodEntry.fromMap(it)) }
+                }
+            }
+        })
+
+        // 2. Sync Symptoms
+        syncListeners.add(symptomsRef.addSnapshotListener { snapshot, error ->
+            if (error != null || snapshot == null) return@addSnapshotListener
+            syncScope.launch {
+                for (doc in snapshot.documents) {
+                    doc.data?.let { symptomDao.insert(SymptomEntry.fromMap(it)) }
+                }
+            }
+        })
+
+        // 3. Sync Moods
+        syncListeners.add(moodsRef.addSnapshotListener { snapshot, error ->
+            if (error != null || snapshot == null) return@addSnapshotListener
+            syncScope.launch {
+                for (doc in snapshot.documents) {
+                    doc.data?.let { moodDao.insert(MoodEntry.fromMap(it)) }
+                }
+            }
+        })
+
+        // 4. Sync Notes
+        syncListeners.add(notesRef.addSnapshotListener { snapshot, error ->
+            if (error != null || snapshot == null) return@addSnapshotListener
+            syncScope.launch {
+                for (doc in snapshot.documents) {
+                    doc.data?.let { noteDao.insert(NoteEntry.fromMap(it)) }
+                }
+            }
+        })
+    }
+
+    fun stopSyncing() {
+        syncListeners.forEach { it.remove() }
+        syncListeners.clear()
+    }
+
+    // --- LOCAL & CLOUD WRITES ---
 
     fun getAllPeriods(): Flow<List<PeriodEntry>> = periodDao.getAllPeriods()
 
@@ -40,42 +113,87 @@ class PeriodRepository(
         val duration = period.endDate?.let {
             ChronoUnit.DAYS.between(period.startDate, it).toInt() + 1
         }
-        periodDao.insert(period.copy(cycleLength = cycleLength, periodDuration = duration))
+        val updatedPeriod = period.copy(cycleLength = cycleLength, periodDuration = duration)
+
+        periodDao.insert(updatedPeriod) // Local
+
+        // Cloud
+        try {
+            getUserCollection("periods")?.document(updatedPeriod.id)?.set(updatedPeriod.toMap())?.await()
+        } catch (e: Exception) { e.printStackTrace() }
     }
 
     suspend fun updatePeriod(period: PeriodEntry) {
         val duration = period.endDate?.let {
             ChronoUnit.DAYS.between(period.startDate, it).toInt() + 1
         }
-        periodDao.update(period.copy(periodDuration = duration))
+        val updatedPeriod = period.copy(periodDuration = duration)
+
+        periodDao.update(updatedPeriod) // Local
+
+        // Cloud
+        try {
+            getUserCollection("periods")?.document(updatedPeriod.id)?.set(updatedPeriod.toMap())?.await()
+        } catch (e: Exception) { e.printStackTrace() }
     }
 
-    suspend fun deletePeriod(period: PeriodEntry) = periodDao.delete(period)
+    suspend fun deletePeriod(period: PeriodEntry) {
+        periodDao.delete(period) // Local
+        try {
+            getUserCollection("periods")?.document(period.id)?.delete()?.await() // Cloud
+        } catch (e: Exception) { e.printStackTrace() }
+    }
 
     // --- Symptoms ---
-    suspend fun insertSymptom(symptom: SymptomEntry) = symptomDao.insert(symptom)
-    suspend fun updateSymptom(symptom: SymptomEntry) = symptomDao.update(symptom)
-    suspend fun deleteSymptom(symptom: SymptomEntry) = symptomDao.delete(symptom)
-    suspend fun getSymptomsForDate(date: LocalDate): List<SymptomEntry> =
-        symptomDao.getSymptomsForDate(date)
+    suspend fun insertSymptom(symptom: SymptomEntry) {
+        symptomDao.insert(symptom)
+        try { getUserCollection("symptoms")?.document(symptom.id)?.set(symptom.toMap())?.await() } catch (e: Exception) { e.printStackTrace() }
+    }
+    suspend fun updateSymptom(symptom: SymptomEntry) {
+        symptomDao.update(symptom)
+        try { getUserCollection("symptoms")?.document(symptom.id)?.set(symptom.toMap())?.await() } catch (e: Exception) { e.printStackTrace() }
+    }
+    suspend fun deleteSymptom(symptom: SymptomEntry) {
+        symptomDao.delete(symptom)
+        try { getUserCollection("symptoms")?.document(symptom.id)?.delete()?.await() } catch (e: Exception) { e.printStackTrace() }
+    }
+    suspend fun getSymptomsForDate(date: LocalDate): List<SymptomEntry> = symptomDao.getSymptomsForDate(date)
     fun getAllSymptoms(): Flow<List<SymptomEntry>> = symptomDao.getAllSymptoms()
 
     // --- Moods ---
-    suspend fun insertMood(mood: MoodEntry) = moodDao.insert(mood)
-    suspend fun updateMood(mood: MoodEntry) = moodDao.update(mood)
-    suspend fun deleteMood(mood: MoodEntry) = moodDao.delete(mood)
-    suspend fun getMoodForDate(date: LocalDate): MoodEntry? =
-        moodDao.getMoodForDate(date)
+    suspend fun insertMood(mood: MoodEntry) {
+        moodDao.insert(mood)
+        try { getUserCollection("moods")?.document(mood.id)?.set(mood.toMap())?.await() } catch (e: Exception) { e.printStackTrace() }
+    }
+    suspend fun updateMood(mood: MoodEntry) {
+        moodDao.update(mood)
+        try { getUserCollection("moods")?.document(mood.id)?.set(mood.toMap())?.await() } catch (e: Exception) { e.printStackTrace() }
+    }
+    suspend fun deleteMood(mood: MoodEntry) {
+        moodDao.delete(mood)
+        try { getUserCollection("moods")?.document(mood.id)?.delete()?.await() } catch (e: Exception) { e.printStackTrace() }
+    }
+    suspend fun getMoodForDate(date: LocalDate): MoodEntry? = moodDao.getMoodForDate(date)
     fun getAllMoods(): Flow<List<MoodEntry>> = moodDao.getAllMoods()
 
     // --- Notes ---
-    suspend fun insertNote(note: NoteEntry) = noteDao.insert(note)
-    suspend fun updateNote(note: NoteEntry) = noteDao.update(note)
-    suspend fun deleteNote(note: NoteEntry) = noteDao.delete(note)
-    suspend fun getNoteForDate(date: LocalDate): NoteEntry? =
-        noteDao.getNoteForDate(date)
+    suspend fun insertNote(note: NoteEntry) {
+        noteDao.insert(note)
+        try { getUserCollection("notes")?.document(note.id)?.set(note.toMap())?.await() } catch (e: Exception) { e.printStackTrace() }
+    }
+    suspend fun updateNote(note: NoteEntry) {
+        noteDao.update(note)
+        try { getUserCollection("notes")?.document(note.id)?.set(note.toMap())?.await() } catch (e: Exception) { e.printStackTrace() }
+    }
+    suspend fun deleteNote(note: NoteEntry) {
+        noteDao.delete(note)
+        try { getUserCollection("notes")?.document(note.id)?.delete()?.await() } catch (e: Exception) { e.printStackTrace() }
+    }
+    suspend fun getNoteForDate(date: LocalDate): NoteEntry? = noteDao.getNoteForDate(date)
     fun getAllNotes(): Flow<List<NoteEntry>> = noteDao.getAllNotes()
 
+
+    // --- Existing Math & Stats Logic ---
     data class DayDetails(
         val date: LocalDate,
         val isPeriod: Boolean,
@@ -94,54 +212,32 @@ class PeriodRepository(
 
     fun getPrediction(periods: List<PeriodEntry>): Prediction {
         if (periods.isEmpty()) {
-            return Prediction(
-                nextPeriodDate = null,
-                avgCycleLength = null,
-                avgPeriodDuration = null,
-                daysUntilNextPeriod = null,
-                confidence = "none",
-                message = "Start tracking by logging your first period!"
-            )
+            return Prediction(null, null, null, null, "none", "Start tracking by logging your first period!")
         }
-
         val completedPeriods = periods.filter { it.endDate != null }
         val cycleLengths = periods.mapNotNull { it.cycleLength }.filter { it > 0 }
         val durations = completedPeriods.mapNotNull { it.periodDuration }
-
         val avgCycle = if (cycleLengths.isEmpty()) 28.0 else cycleLengths.average()
         val avgDuration = if (durations.isEmpty()) 5.0 else durations.average()
-
         val confidence = calculateConfidence(cycleLengths)
-
         val lastStart = periods.first().startDate
         val predictedDate = lastStart.plusDays(avgCycle.roundToInt().toLong())
         val daysUntil = ChronoUnit.DAYS.between(LocalDate.now(), predictedDate)
-
         val message = when {
             daysUntil < 0 -> "Your period was expected ${-daysUntil} days ago"
             daysUntil == 0L -> "Your period is expected today"
             daysUntil == 1L -> "Your period is expected tomorrow"
             else -> "Your next period is predicted in $daysUntil days"
         }
-
-        return Prediction(
-            nextPeriodDate = predictedDate,
-            avgCycleLength = avgCycle,
-            avgPeriodDuration = avgDuration,
-            daysUntilNextPeriod = daysUntil,
-            confidence = confidence,
-            message = message
-        )
+        return Prediction(predictedDate, avgCycle, avgDuration, daysUntil, confidence, message)
     }
 
     private fun calculateConfidence(cycleLengths: List<Int>): String {
         val n = cycleLengths.size
         if (n < 2) return "low"
-
         val mean = cycleLengths.average()
         val variance = cycleLengths.map { (it - mean).let { d -> d * d } }.average()
         val stdDev = kotlin.math.sqrt(variance)
-
         return when {
             n <= 3 -> if (stdDev <= 2.0) "medium" else "low"
             n <= 5 -> when {
@@ -160,7 +256,6 @@ class PeriodRepository(
     fun getStats(periods: List<PeriodEntry>): Stats {
         val cycleLengths = periods.mapNotNull { it.cycleLength }.filter { it > 0 }
         val durations = periods.mapNotNull { it.periodDuration }
-
         return Stats(
             totalPeriods = periods.size,
             averageCycleLength = if (cycleLengths.isNotEmpty()) cycleLengths.average() else null,

@@ -6,7 +6,7 @@ import java.time.LocalDate
 
 @Dao
 interface SymptomDao {
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(symptom: SymptomEntry)
 
     @Update
@@ -27,7 +27,6 @@ interface SymptomDao {
     @Query("SELECT * FROM symptoms ORDER BY date DESC")
     fun getAllSymptoms(): Flow<List<SymptomEntry>>
 
-    // Optional: get distinct symptom names for autocomplete
     @Query("SELECT DISTINCT name FROM symptoms")
     suspend fun getAllSymptomNames(): List<String>
 }

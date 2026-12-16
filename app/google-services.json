@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "847938680934",
+    "project_id": "trackflow-9e973",
+    "storage_bucket": "trackflow-9e973.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:847938680934:android:1e48c524ed8f065d1995a7",
+        "android_client_info": {
+          "package_name": "com.example.trackflow"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD8TxZs52SeCaRkhy1D_vIHQjMERQT6ZEU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

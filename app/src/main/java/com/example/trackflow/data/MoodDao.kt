@@ -6,7 +6,7 @@ import java.time.LocalDate
 
 @Dao
 interface MoodDao {
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(mood: MoodEntry)
 
     @Update
