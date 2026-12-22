@@ -39,8 +39,8 @@ fun HomeScreen(viewModel: PeriodViewModel, onAddPeriod: () -> Unit) {
                 onClick = onAddPeriod,
                 icon = { Icon(Icons.Default.Add, contentDescription = null) },
                 text = { Text("Log Period") },
-                containerColor = Color(0xFFFF69B4),
-                contentColor = Color.White
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary
             )
         }
     ) { padding ->
@@ -70,7 +70,7 @@ fun HomeScreen(viewModel: PeriodViewModel, onAddPeriod: () -> Unit) {
                     elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
-                        Text("Last Period Started", style = MaterialTheme.typography.bodySmall, color = Color.Gray)
+                        Text("Last Period Started", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Text(
                             text = stats.lastPeriodDate!!.format(DateTimeFormatter.ofPattern("MMMM d, yyyy")),
                             style = MaterialTheme.typography.titleMedium,
@@ -100,6 +100,15 @@ fun PredictionCard(prediction: Prediction) {
         else -> "${prediction.daysUntilNextPeriod} days away"
     }
 
+    // The countdown changes colour when a period is near or overdue
+    val days = prediction.daysUntilNextPeriod
+    val statusColor = when {
+        days == null -> MaterialTheme.colorScheme.primary
+        days < 0 -> Color(0xFFB3261E)
+        days <= 3 -> Color(0xFF9A4600)
+        else -> MaterialTheme.colorScheme.primary
+    }
+
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -113,7 +122,7 @@ fun PredictionCard(prediction: Prediction) {
                 text = statusText,
                 style = MaterialTheme.typography.headlineLarge,
                 fontWeight = FontWeight.Bold,
-                color = Color(0xFFFF69B4)
+                color = statusColor
             )
             
             prediction.nextPeriodDate?.let {
@@ -161,9 +170,9 @@ fun StatCard(label: String, value: String, icon: ImageVector, modifier: Modifier
             modifier = Modifier.padding(12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Icon(icon, contentDescription = null, tint = Color(0xFFFF69B4), modifier = Modifier.size(20.dp))
+            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
             Text(value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-            Text(label, style = MaterialTheme.typography.labelSmall, color = Color.Gray)
+            Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

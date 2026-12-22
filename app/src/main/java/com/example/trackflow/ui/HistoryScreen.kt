@@ -34,7 +34,7 @@ fun HistoryScreen(viewModel: PeriodViewModel, onEditPeriod: (PeriodEntry) -> Uni
                 TextButton(onClick = {
                     viewModel.deletePeriod(period)
                     periodToDelete = null
-                }) { Text("Delete", color = Color.Red) }
+                }) { Text("Delete", color = MaterialTheme.colorScheme.error) }
             },
             dismissButton = {
                 TextButton(onClick = { periodToDelete = null }) { Text("Cancel") }
@@ -49,7 +49,7 @@ fun HistoryScreen(viewModel: PeriodViewModel, onEditPeriod: (PeriodEntry) -> Uni
     ) { padding ->
         if (periods.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
-                Text("No periods tracked yet", color = Color.Gray)
+                Text("No periods tracked yet", color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         } else {
             LazyColumn(
@@ -93,23 +93,23 @@ fun PeriodHistoryItem(period: PeriodEntry, onDelete: () -> Unit, onEdit: () -> U
                     Text(text = dateRange, fontWeight = FontWeight.Bold)
                     
                     period.periodDuration?.let {
-                        Text(text = "$it days duration", style = MaterialTheme.typography.bodySmall, color = Color(0xFFFF69B4))
+                        Text(text = "$it days duration", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                     }
                 }
                 
                 Row {
                     IconButton(onClick = onEdit) {
-                        Icon(Icons.Default.Edit, contentDescription = "Edit", tint = Color.Blue)
+                        Icon(Icons.Default.Edit, contentDescription = "Edit", tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     IconButton(onClick = onDelete) {
-                        Icon(Icons.Default.Delete, contentDescription = "Delete", tint = Color.Red)
+                        Icon(Icons.Default.Delete, contentDescription = "Delete", tint = MaterialTheme.colorScheme.error)
                     }
                 }
             }
             
             period.cycleLength?.let {
                 Divider(modifier = Modifier.padding(vertical = 8.dp), thickness = 0.5.dp)
-                Text(text = "Cycle length: $it days", style = MaterialTheme.typography.labelSmall, color = Color.Gray)
+                Text(text = "Cycle length: $it days", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }

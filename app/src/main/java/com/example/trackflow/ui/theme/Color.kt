@@ -3,6 +3,7 @@ package com.example.trackflow.ui.theme
 import androidx.compose.ui.graphics.Color
 
 val HotPink = Color(0xFFFF69B4)
+val DeepPink = Color(0xFFC2185B) // readable with white text, and as text on white
 val LightPink = Color(0xFFFFB6C1)
 val PinkBackground = Color(0xFFFFE8F0)
 

@@ -16,7 +16,10 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -25,6 +28,11 @@ import com.example.trackflow.data.Prediction
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
+
+// Marker colours dark enough to see on a light background
+private val SymptomDot = Color(0xFF2E7D32)
+private val MoodDot = Color(0xFF1565C0)
+private val NoteDot = Color(0xFFA85D00)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -69,7 +77,7 @@ fun CalendarScreen(
                         modifier = Modifier.weight(1f),
                         textAlign = TextAlign.Center,
                         style = MaterialTheme.typography.labelMedium,
-                        color = Color.Gray
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -88,15 +96,15 @@ fun CalendarScreen(
             Spacer(modifier = Modifier.height(24.dp))
             TodayLegendItem()
             Spacer(modifier = Modifier.height(8.dp))
-            LegendItem(color = Color(0xFFFF69B4), label = "Recorded Period")
+            LegendItem(color = MaterialTheme.colorScheme.primary, label = "Recorded Period")
             Spacer(modifier = Modifier.height(8.dp))
-            LegendItem(color = Color(0xFFFFB6C1), label = "Predicted Period")
+            PredictedLegendItem()
             Spacer(modifier = Modifier.height(8.dp))
-            LegendItem(color = Color.Green, label = "Has Symptoms")
+            LegendItem(color = SymptomDot, label = "Has Symptoms")
             Spacer(modifier = Modifier.height(8.dp))
-            LegendItem(color = Color.Blue, label = "Has Mood")
+            LegendItem(color = MoodDot, label = "Has Mood")
             Spacer(modifier = Modifier.height(8.dp))
-            LegendItem(color = Color.Yellow, label = "Has Note")
+            LegendItem(color = NoteDot, label = "Has Note")
         }
     }
 }
@@ -153,15 +161,13 @@ fun DayItem(
     hasNote: Boolean,
     onClick: () -> Unit
 ) {
-    val backgroundColor = when {
-        isPeriod -> Color(0xFFFF69B4)
-        isPredicted -> Color(0xFFFFB6C1)
-        else -> Color.Transparent
-    }
-    val contentColor = when {
-        isPeriod -> Color.White
-        isPredicted -> Color.Black
-        else -> Color.Black
+    // Recorded periods are filled; predicted periods have a dashed ring
+    val backgroundColor = if (isPeriod) MaterialTheme.colorScheme.primary else Color.Transparent
+    val contentColor = if (isPeriod) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
+    val predictedRing = if (isPredicted && !isPeriod) {
+        Modifier.dashedRing(MaterialTheme.colorScheme.primary)
+    } else {
+        Modifier
     }
     // An outline, so today stays visible on top of the period and prediction colours
     val isToday = date == LocalDate.now()
@@ -176,6 +182,7 @@ fun DayItem(
             .aspectRatio(1f)
             .clip(CircleShape)
             .background(backgroundColor)
+            .then(predictedRing)
             .then(todayOutline)
             .clickable { onClick() },
         contentAlignment = Alignment.Center
@@ -187,10 +194,16 @@ fun DayItem(
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = if (isToday || isPeriod || isPredicted) FontWeight.Bold else FontWeight.Normal
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                if (hasSymptoms) Dot(Color.Green)
-                if (hasMood) Dot(Color.Blue)
-                if (hasNote) Dot(Color.Yellow)
+            if (hasSymptoms || hasMood || hasNote) {
+                // A white backing keeps the dots visible on the filled period colour
+                Row(
+                    modifier = Modifier.clip(CircleShape).background(Color.White).padding(horizontal = 2.dp, vertical = 1.dp),
+                    horizontalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    if (hasSymptoms) Dot(SymptomDot)
+                    if (hasMood) Dot(MoodDot)
+                    if (hasNote) Dot(NoteDot)
+                }
             }
         }
     }
@@ -199,6 +212,26 @@ fun DayItem(
 @Composable
 fun Dot(color: Color) {
     Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(color))
+}
+
+private fun Modifier.dashedRing(color: Color, inset: Int = 4) = drawBehind {
+    drawCircle(
+        color = color,
+        radius = size.minDimension / 2 - inset.dp.toPx(),
+        style = Stroke(
+            width = 2.dp.toPx(),
+            pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 3.dp.toPx()))
+        )
+    )
+}
+
+@Composable
+fun PredictedLegendItem() {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(modifier = Modifier.size(16.dp).dashedRing(MaterialTheme.colorScheme.primary, inset = 1))
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(text = "Predicted Period", style = MaterialTheme.typography.bodySmall)
+    }
 }
 
 @Composable
