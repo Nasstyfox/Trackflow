@@ -1,0 +1,357 @@
+{
+  "format": "SimFusion diagram content snapshot",
+  "note": "This JSON preserves the diagram objects and their properties as read from SimFusion. It is not an original Mermaid or PlantUML source file.",
+  "diagram": {
+    "id": "01a27f19-3324-704e-b4bc-3a7484edd10c",
+    "name": "TrackFlow Screen Navigation",
+    "modelType": "UML",
+    "diagramType": "GenericDiagram",
+    "width": 1273,
+    "height": 377
+  },
+  "objects": [
+    {
+      "id": "01a27f22-64ac-74fc-9f16-7d5473d9ac8c",
+      "type": "shape",
+      "parent_id": null,
+      "bounds": {
+        "x": 77,
+        "y": 120,
+        "width": 240,
+        "height": 80
+      },
+      "name": "",
+      "description": "Shape: an object of the diagram",
+      "contents": {
+        "shape": {
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"77.09 120 240 80\"><path d=\"M78.67,128.84c0,-4.42 3.58,-8 8,-8h220.84c4.42,0 8,3.58 8,8v62.32c0,4.42 -3.58,8 -8,8h-220.84c-4.42,0 -8,-3.58 -8,-8z\"/></svg>"
+        },
+        "text": "LoginScreen (!isLoggedIn)"
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": true,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f22-6811-7298-9bfe-000a0fc43adf",
+      "type": "shape",
+      "parent_id": null,
+      "bounds": {
+        "x": 460,
+        "y": 120,
+        "width": 220,
+        "height": 80
+      },
+      "name": "",
+      "description": "Shape: an object of the diagram",
+      "contents": {
+        "shape": {
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"460 120 220 80\"><path d=\"M461.45,128.84c0,-4.42 3.58,-8 8,-8h201.11c4.42,0 8,3.58 8,8v62.32c0,4.42 -3.58,8 -8,8h-201.11c-4.42,0 -8,-3.58 -8,-8z\"/></svg>"
+        },
+        "text": "HomeScreen (route: home)"
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": true,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f22-696c-71e4-871b-32d6b25a8492",
+      "type": "shape",
+      "parent_id": null,
+      "bounds": {
+        "x": 120,
+        "y": 400,
+        "width": 240,
+        "height": 80
+      },
+      "name": "",
+      "description": "Shape: an object of the diagram",
+      "contents": {
+        "shape": {
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"120 400 240 80\"><path d=\"M121.58,408.84c0,-4.42 3.58,-8 8,-8h220.84c4.42,0 8,3.58 8,8v62.32c0,4.42 -3.58,8 -8,8h-220.84c-4.42,0 -8,-3.58 -8,-8z\"/></svg>"
+        },
+        "text": "CalendarScreen (route: calendar)"
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": true,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f22-6ab9-7749-a988-64382336abbb",
+      "type": "shape",
+      "parent_id": null,
+      "bounds": {
+        "x": 450,
+        "y": 260,
+        "width": 240,
+        "height": 80
+      },
+      "name": "",
+      "description": "Shape: an object of the diagram",
+      "contents": {
+        "shape": {
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"450 260 240 80\"><path d=\"M451.58,268.84c0,-4.42 3.58,-8 8,-8h220.84c4.42,0 8,3.58 8,8v62.32c0,4.42 -3.58,8 -8,8h-220.84c-4.42,0 -8,-3.58 -8,-8z\"/></svg>"
+        },
+        "text": "HistoryScreen (route: history)"
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": true,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f22-6e14-7466-ac43-8f38a3b6a28d",
+      "type": "shape",
+      "parent_id": null,
+      "bounds": {
+        "x": 1100,
+        "y": 300,
+        "width": 250,
+        "height": 80
+      },
+      "name": "",
+      "description": "Shape: an object of the diagram",
+      "contents": {
+        "shape": {
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"1100 300 250 80\"><path d=\"M1101.64,308.84c0,-4.42 3.58,-8 8,-8h230.71c4.42,0 8,3.58 8,8v62.32c0,4.42 -3.58,8 -8,8h-230.71c-4.42,0 -8,-3.58 -8,-8z\"/></svg>"
+        },
+        "text": "StatisticsScreen (route: statistics)"
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": true,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f22-7002-77aa-b677-1350d43a16f4",
+      "type": "shape",
+      "parent_id": null,
+      "bounds": {
+        "x": 440,
+        "y": 400,
+        "width": 260,
+        "height": 80
+      },
+      "name": "",
+      "description": "Shape: an object of the diagram",
+      "contents": {
+        "shape": {
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"440 400 260 80\"><path d=\"M441.71,408.84c0,-4.42 3.58,-8 8,-8h240.58c4.42,0 8,3.58 8,8v62.32c0,4.42 -3.58,8 -8,8h-240.58c-4.42,0 -8,-3.58 -8,-8z\"/></svg>"
+        },
+        "text": "DailyLogScreen (route: daily_log/{date})"
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": true,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f22-72f1-759b-ae3b-7632531587dd",
+      "type": "shape",
+      "parent_id": null,
+      "bounds": {
+        "x": 780,
+        "y": 208,
+        "width": 240,
+        "height": 62
+      },
+      "name": "",
+      "description": "Shape: an object of the diagram",
+      "contents": {
+        "shape": {
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"780 207.88 240 62.12\"><path d=\"M781.58,216.53c0,-4.42 3.58,-8 8,-8h220.84c4.42,0 8,3.58 8,8v44.82c0,4.42 -3.58,8 -8,8h-220.84c-4.42,0 -8,-3.58 -8,-8z\"/></svg>"
+        },
+        "text": "AddEditPeriodDialog (Modal)"
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": true,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f23-3659-7730-8a83-6bed97502df1",
+      "type": "connector",
+      "parent_id": null,
+      "bounds": {
+        "x": 313,
+        "y": 128,
+        "width": 162,
+        "height": 48
+      },
+      "connector_ends": [
+        {
+          "x": 317,
+          "y": 160
+        },
+        {
+          "x": 460,
+          "y": 160
+        }
+      ],
+      "name": "",
+      "description": "Connector: a line connecting two objects",
+      "contents": {
+        "text": "isLoggedIn == true"
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": true,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f22-64ac-74fc-9f16-7d5473d9ac8c",
+        "end2_object_id": "01a27f22-6811-7298-9bfe-000a0fc43adf"
+      }
+    },
+    {
+      "id": "01a27f23-386c-704f-be33-315a7b6a1e1d",
+      "type": "connector",
+      "parent_id": null,
+      "bounds": {
+        "x": 500,
+        "y": 200,
+        "width": 295,
+        "height": 54
+      },
+      "connector_ends": [
+        {
+          "x": 570,
+          "y": 200
+        },
+        {
+          "x": 780,
+          "y": 239
+        }
+      ],
+      "name": "",
+      "description": "Connector: a line connecting two objects",
+      "contents": {
+        "text": "onAddPeriod"
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": true,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f22-6811-7298-9bfe-000a0fc43adf",
+        "end2_object_id": "01a27f22-72f1-759b-ae3b-7632531587dd"
+      }
+    },
+    {
+      "id": "01a27f23-3c07-75ed-8443-4bf1ed6cdc7d",
+      "type": "connector",
+      "parent_id": null,
+      "bounds": {
+        "x": 325,
+        "y": 398,
+        "width": 150,
+        "height": 48
+      },
+      "connector_ends": [
+        {
+          "x": 360,
+          "y": 431
+        },
+        {
+          "x": 440,
+          "y": 431
+        }
+      ],
+      "name": "",
+      "description": "Connector: a line connecting two objects",
+      "contents": {
+        "text": "onDayClick(date)"
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": true,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f22-696c-71e4-871b-32d6b25a8492",
+        "end2_object_id": "01a27f22-7002-77aa-b677-1350d43a16f4"
+      }
+    },
+    {
+      "id": "01a27f23-3ccd-723e-a47c-569b660dd353",
+      "type": "connector",
+      "parent_id": null,
+      "bounds": {
+        "x": 324,
+        "y": 434,
+        "width": 150,
+        "height": 63
+      },
+      "connector_ends": [
+        {
+          "x": 440,
+          "y": 449
+        },
+        {
+          "x": 360,
+          "y": 449
+        }
+      ],
+      "name": "",
+      "description": "Connector: a line connecting two objects",
+      "contents": {
+        "text": "onBack / popBackStack()"
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": true,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f22-7002-77aa-b677-1350d43a16f4",
+        "end2_object_id": "01a27f22-696c-71e4-871b-32d6b25a8492"
+      }
+    },
+    {
+      "id": "01a27f23-3f32-735a-bd9b-dd784b0b8437",
+      "type": "connector",
+      "parent_id": null,
+      "bounds": {
+        "x": 690,
+        "y": 204,
+        "width": 281,
+        "height": 96
+      },
+      "connector_ends": [
+        {
+          "x": 690,
+          "y": 300
+        },
+        {
+          "x": 900,
+          "y": 270
+        }
+      ],
+      "name": "",
+      "description": "Connector: a line connecting two objects",
+      "contents": {
+        "text": "onEditPeriod"
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": true,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f22-6ab9-7749-a988-64382336abbb",
+        "end2_object_id": "01a27f22-72f1-759b-ae3b-7632531587dd"
+      }
+    }
+  ]
+}

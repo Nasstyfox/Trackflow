@@ -1,0 +1,322 @@
+{
+  "format": "SimFusion diagram content snapshot",
+  "note": "This JSON preserves the diagram objects and their properties as read from SimFusion. It is not an original Mermaid or PlantUML source file.",
+  "diagram": {
+    "id": "01a27f19-2b5b-708e-8781-3a886d3e88eb",
+    "name": "TrackFlow Room Database Schema",
+    "modelType": "ERD",
+    "diagramType": "PHYSICAL",
+    "width": 1140,
+    "height": 160
+  },
+  "objects": [
+    {
+      "id": "01a27f1c-ae75-76bd-a845-881d99ce23fb",
+      "type": "ERD_ENTITY_TABLE",
+      "parent_id": null,
+      "bounds": {
+        "x": 120,
+        "y": 120,
+        "width": 240,
+        "height": 160
+      },
+      "name": "periods",
+      "description": "Erd entity table: an object of the diagram, the view of a ErdEntity model element",
+      "contents": {
+        "element_id": "01a27f1c-ae8e-7082-aa79-423416c4e5cc",
+        "element_class": "ErdEntity",
+        "model": {
+          "description": "Room entity: PeriodEntry. DAO: PeriodDao. startDate is required; endDate, cycleLength and periodDuration are nullable. No foreign keys are defined.",
+          "tags": [],
+          "notation": "TABLE",
+          "children": [
+            {
+              "id": "01a27f1c-af35-72da-8706-fda1e139e5af",
+              "type": "ErdColumn",
+              "name": "id",
+              "contents": {
+                "data_type": "text",
+                "key": "PRIMARY",
+                "not_null": true,
+                "unique": false,
+                "default_value": ""
+              }
+            },
+            {
+              "id": "01a27f1c-af35-72da-8707-033673f263fa",
+              "type": "ErdColumn",
+              "name": "startDate",
+              "contents": {
+                "data_type": "text",
+                "key": "NONE",
+                "not_null": true,
+                "unique": false,
+                "default_value": ""
+              }
+            },
+            {
+              "id": "01a27f1c-af35-72da-8707-06e48ecc2d56",
+              "type": "ErdColumn",
+              "name": "endDate",
+              "contents": {
+                "data_type": "text",
+                "key": "NONE",
+                "not_null": false,
+                "unique": false,
+                "default_value": ""
+              }
+            },
+            {
+              "id": "01a27f1c-af35-72da-8707-0b8e4e924844",
+              "type": "ErdColumn",
+              "name": "cycleLength",
+              "contents": {
+                "data_type": "int",
+                "key": "NONE",
+                "not_null": false,
+                "unique": false,
+                "default_value": ""
+              }
+            },
+            {
+              "id": "01a27f1c-af35-72da-8707-0dd09418e2d7",
+              "type": "ErdColumn",
+              "name": "periodDuration",
+              "contents": {
+                "data_type": "int",
+                "key": "NONE",
+                "not_null": false,
+                "unique": false,
+                "default_value": ""
+              }
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-afb8-718b-8eb1-474a4619d632",
+      "type": "ERD_ENTITY_TABLE",
+      "parent_id": null,
+      "bounds": {
+        "x": 420,
+        "y": 120,
+        "width": 240,
+        "height": 160
+      },
+      "name": "symptoms",
+      "description": "Erd entity table: an object of the diagram, the view of a ErdEntity model element",
+      "contents": {
+        "element_id": "01a27f1c-afc9-7476-a3f3-a38f5b937bb4",
+        "element_class": "ErdEntity",
+        "model": {
+          "description": "Room entity: SymptomEntry. DAO: SymptomDao. date and name are required; intensity is nullable. custom is a non-null Boolean. No foreign keys are defined.",
+          "tags": [],
+          "notation": "TABLE",
+          "children": [
+            {
+              "id": "01a27f1c-b057-751b-a1d6-60be93ca3be4",
+              "type": "ErdColumn",
+              "name": "id",
+              "contents": {
+                "data_type": "text",
+                "key": "PRIMARY",
+                "not_null": true,
+                "unique": false,
+                "default_value": ""
+              }
+            },
+            {
+              "id": "01a27f1c-b057-751b-a1d6-648d464c9fae",
+              "type": "ErdColumn",
+              "name": "date",
+              "contents": {
+                "data_type": "text",
+                "key": "NONE",
+                "not_null": true,
+                "unique": false,
+                "default_value": ""
+              }
+            },
+            {
+              "id": "01a27f1c-b057-751b-a1d6-699afaff52d5",
+              "type": "ErdColumn",
+              "name": "name",
+              "contents": {
+                "data_type": "text",
+                "key": "NONE",
+                "not_null": true,
+                "unique": false,
+                "default_value": ""
+              }
+            },
+            {
+              "id": "01a27f1c-b057-751b-a1d6-6f1180a38865",
+              "type": "ErdColumn",
+              "name": "intensity",
+              "contents": {
+                "data_type": "text",
+                "key": "NONE",
+                "not_null": false,
+                "unique": false,
+                "default_value": ""
+              }
+            },
+            {
+              "id": "01a27f1c-b057-751b-a1d6-73dc9a10057a",
+              "type": "ErdColumn",
+              "name": "custom",
+              "contents": {
+                "data_type": "bool",
+                "key": "NONE",
+                "not_null": false,
+                "unique": false,
+                "default_value": ""
+              }
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-b0a3-7216-8da7-fd979c42ee4a",
+      "type": "ERD_ENTITY_TABLE",
+      "parent_id": null,
+      "bounds": {
+        "x": 720,
+        "y": 140,
+        "width": 240,
+        "height": 112
+      },
+      "name": "moods",
+      "description": "Erd entity table: an object of the diagram, the view of a ErdEntity model element",
+      "contents": {
+        "element_id": "01a27f1c-b0b3-7779-8eb9-a6b5f8cc2c57",
+        "element_class": "ErdEntity",
+        "model": {
+          "description": "Room entity: MoodEntry. DAO: MoodDao. date and mood are required. No foreign keys are defined.",
+          "tags": [],
+          "notation": "TABLE",
+          "children": [
+            {
+              "id": "01a27f1c-b17f-7466-bcdc-1562e5496c29",
+              "type": "ErdColumn",
+              "name": "id",
+              "contents": {
+                "data_type": "text",
+                "key": "PRIMARY",
+                "not_null": true,
+                "unique": false,
+                "default_value": ""
+              }
+            },
+            {
+              "id": "01a27f1c-b17f-7466-bcdc-1882918cdc38",
+              "type": "ErdColumn",
+              "name": "date",
+              "contents": {
+                "data_type": "text",
+                "key": "NONE",
+                "not_null": true,
+                "unique": false,
+                "default_value": ""
+              }
+            },
+            {
+              "id": "01a27f1c-b17f-7466-bcdc-1c08a79d3776",
+              "type": "ErdColumn",
+              "name": "mood",
+              "contents": {
+                "data_type": "text",
+                "key": "NONE",
+                "not_null": true,
+                "unique": false,
+                "default_value": ""
+              }
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-b1bb-71b7-b065-c47688b89306",
+      "type": "ERD_ENTITY_TABLE",
+      "parent_id": null,
+      "bounds": {
+        "x": 1020,
+        "y": 140,
+        "width": 240,
+        "height": 112
+      },
+      "name": "notes",
+      "description": "Erd entity table: an object of the diagram, the view of a ErdEntity model element",
+      "contents": {
+        "element_id": "01a27f1c-b1cc-7755-b173-401683094931",
+        "element_class": "ErdEntity",
+        "model": {
+          "description": "Room entity: NoteEntry. DAO: NoteDao. date and text are required. No foreign keys are defined.",
+          "tags": [],
+          "notation": "TABLE",
+          "children": [
+            {
+              "id": "01a27f1c-b266-735c-b1fe-b4c051602c8a",
+              "type": "ErdColumn",
+              "name": "id",
+              "contents": {
+                "data_type": "text",
+                "key": "PRIMARY",
+                "not_null": true,
+                "unique": false,
+                "default_value": ""
+              }
+            },
+            {
+              "id": "01a27f1c-b266-735c-b1fe-b9b32167e781",
+              "type": "ErdColumn",
+              "name": "date",
+              "contents": {
+                "data_type": "text",
+                "key": "NONE",
+                "not_null": true,
+                "unique": false,
+                "default_value": ""
+              }
+            },
+            {
+              "id": "01a27f1c-b266-735c-b1fe-bccf6056b16b",
+              "type": "ErdColumn",
+              "name": "text",
+              "contents": {
+                "data_type": "text",
+                "key": "NONE",
+                "not_null": true,
+                "unique": false,
+                "default_value": ""
+              }
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    }
+  ]
+}

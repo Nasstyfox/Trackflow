@@ -1,0 +1,2249 @@
+{
+  "format": "SimFusion diagram content snapshot",
+  "note": "This JSON preserves the diagram objects and their properties as read from SimFusion. It is not an original Mermaid or PlantUML source file.",
+  "diagram": {
+    "id": "01a27f19-2779-713c-a8d2-7579ca6eec04",
+    "name": "TrackFlow Use Cases",
+    "modelType": "UML",
+    "diagramType": "UseCaseDiagram",
+    "width": 1015,
+    "height": 1990
+  },
+  "objects": [
+    {
+      "id": "01a27f1c-1df3-7738-b838-f6e4d710bfc4",
+      "type": "UML_ACTOR",
+      "parent_id": null,
+      "bounds": {
+        "x": 120,
+        "y": 1072,
+        "width": 70,
+        "height": 117
+      },
+      "name": "User",
+      "description": "Uml actor: an object of the diagram, the view of a Actor model element",
+      "contents": {
+        "element_id": "01a27f1c-1e20-7253-b650-678f5b87cefc",
+        "element_class": "Actor",
+        "model": {
+          "visibility": "public"
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-1e43-73fa-b48e-8d2af9729d88",
+      "type": "UML_ACTOR",
+      "parent_id": null,
+      "bounds": {
+        "x": 1010,
+        "y": 138,
+        "width": 70,
+        "height": 117
+      },
+      "name": "Google Sign-In",
+      "description": "Uml actor: an object of the diagram, the view of a Actor model element",
+      "contents": {
+        "element_id": "01a27f1c-1e56-733c-aebc-b1f3978bd2dc",
+        "element_class": "Actor",
+        "model": {
+          "visibility": "public"
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-1e60-72a7-b6b3-175ebf012ab2",
+      "type": "UML_ACTOR",
+      "parent_id": null,
+      "bounds": {
+        "x": 1010,
+        "y": 325,
+        "width": 70,
+        "height": 117
+      },
+      "name": "Firebase Auth & Firestore",
+      "description": "Uml actor: an object of the diagram, the view of a Actor model element",
+      "contents": {
+        "element_id": "01a27f1c-1e6c-716c-81b3-aeb6bb843d4c",
+        "element_class": "Actor",
+        "model": {
+          "visibility": "public"
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-1e75-77cd-937e-d6b66107e263",
+      "type": "UML_SYS_BOUNDARY",
+      "parent_id": null,
+      "bounds": {
+        "x": 270,
+        "y": 120,
+        "width": 660,
+        "height": 1990
+      },
+      "name": "System",
+      "description": "Uml sys boundary: a container holding other objects",
+      "contents": {},
+      "container": true,
+      "connector": false,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-1ec5-74fe-ac6f-f7a113184626",
+      "type": "UML_USE_CASE",
+      "parent_id": "01a27f1c-1e75-77cd-937e-d6b66107e263",
+      "bounds": {
+        "x": 670,
+        "y": 190,
+        "width": 220,
+        "height": 120
+      },
+      "name": "Sign in with Google",
+      "description": "Uml use case: a container holding other objects, the view of a UseCase model element",
+      "contents": {
+        "element_id": "01a27f1c-1ef5-70cd-96b9-119fd84db829",
+        "element_class": "UseCase",
+        "model": {
+          "visibility": "public",
+          "subject": [
+            {
+              "id": "01a27f1c-1ea3-757c-bac7-81e57917634d",
+              "type": "Component",
+              "name": "TrackFlow"
+            }
+          ],
+          "children": [
+            {
+              "id": "01a27f1c-1f62-7459-ba41-4793e2939f66",
+              "type": "UseCase",
+              "name": "Sign out",
+              "contents": {
+                "visibility": "public",
+                "subject": [
+                  {
+                    "id": "01a27f1c-1ea3-757c-bac7-81e57917634d",
+                    "type": "Component",
+                    "name": "TrackFlow"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-1fda-767b-89c9-a09e15d90a58",
+              "type": "UseCase",
+              "name": "Log period",
+              "contents": {
+                "visibility": "public",
+                "subject": [
+                  {
+                    "id": "01a27f1c-1ea3-757c-bac7-81e57917634d",
+                    "type": "Component",
+                    "name": "TrackFlow"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-2015-75ed-9eb8-3306908781fb",
+              "type": "UseCase",
+              "name": "Edit period",
+              "contents": {
+                "visibility": "public",
+                "subject": [
+                  {
+                    "id": "01a27f1c-1ea3-757c-bac7-81e57917634d",
+                    "type": "Component",
+                    "name": "TrackFlow"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-204b-727f-82dc-765e65ff5de4",
+              "type": "UseCase",
+              "name": "Delete period",
+              "contents": {
+                "visibility": "public",
+                "subject": [
+                  {
+                    "id": "01a27f1c-1ea3-757c-bac7-81e57917634d",
+                    "type": "Component",
+                    "name": "TrackFlow"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-2083-719f-857e-2790021943c1",
+              "type": "UseCase",
+              "name": "View period history",
+              "contents": {
+                "visibility": "public",
+                "subject": [
+                  {
+                    "id": "01a27f1c-1ea3-757c-bac7-81e57917634d",
+                    "type": "Component",
+                    "name": "TrackFlow"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-20b9-70af-b60c-f3165c79f36e",
+              "type": "UseCase",
+              "name": "Log / delete symptom",
+              "contents": {
+                "visibility": "public",
+                "subject": [
+                  {
+                    "id": "01a27f1c-1ea3-757c-bac7-81e57917634d",
+                    "type": "Component",
+                    "name": "TrackFlow"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-20ee-737a-9d83-31726bcca46e",
+              "type": "UseCase",
+              "name": "Set daily mood",
+              "contents": {
+                "visibility": "public",
+                "subject": [
+                  {
+                    "id": "01a27f1c-1ea3-757c-bac7-81e57917634d",
+                    "type": "Component",
+                    "name": "TrackFlow"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-212c-7449-8165-125e027a542f",
+              "type": "UseCase",
+              "name": "Add / edit daily note",
+              "contents": {
+                "visibility": "public",
+                "subject": [
+                  {
+                    "id": "01a27f1c-1ea3-757c-bac7-81e57917634d",
+                    "type": "Component",
+                    "name": "TrackFlow"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-2163-71be-a1c6-33e82003e1cc",
+              "type": "UseCase",
+              "name": "View calendar & day indicators",
+              "contents": {
+                "visibility": "public",
+                "subject": [
+                  {
+                    "id": "01a27f1c-1ea3-757c-bac7-81e57917634d",
+                    "type": "Component",
+                    "name": "TrackFlow"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-2197-739f-8ff4-14bba764e333",
+              "type": "UseCase",
+              "name": "View cycle statistics & predictions",
+              "contents": {
+                "visibility": "public",
+                "subject": [
+                  {
+                    "id": "01a27f1c-1ea3-757c-bac7-81e57917634d",
+                    "type": "Component",
+                    "name": "TrackFlow"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-21d0-74ea-956a-b54dd92359dd",
+              "type": "UseCase",
+              "name": "Sync cycle & log data",
+              "contents": {
+                "visibility": "public",
+                "subject": [
+                  {
+                    "id": "01a27f1c-1ea3-757c-bac7-81e57917634d",
+                    "type": "Component",
+                    "name": "TrackFlow"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": true
+    },
+    {
+      "id": "01a27f1c-1f13-7109-ba7a-aa872c273926",
+      "type": "UML_USE_CASE",
+      "parent_id": "01a27f1c-1e75-77cd-937e-d6b66107e263",
+      "bounds": {
+        "x": 310,
+        "y": 510,
+        "width": 220,
+        "height": 120
+      },
+      "name": "Sign out",
+      "description": "Uml use case: a container holding other objects, the view of a UseCase model element",
+      "contents": {
+        "element_id": "01a27f1c-1f62-7459-ba41-4793e2939f66",
+        "element_class": "UseCase",
+        "model": {
+          "visibility": "public",
+          "subject": [
+            {
+              "id": "01a27f1c-1ea3-757c-bac7-81e57917634d",
+              "type": "Component",
+              "name": "TrackFlow"
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": true
+    },
+    {
+      "id": "01a27f1c-1f87-713e-8c54-ef8b14ef83c9",
+      "type": "UML_USE_CASE",
+      "parent_id": "01a27f1c-1e75-77cd-937e-d6b66107e263",
+      "bounds": {
+        "x": 310,
+        "y": 670,
+        "width": 220,
+        "height": 120
+      },
+      "name": "Log period",
+      "description": "Uml use case: a container holding other objects, the view of a UseCase model element",
+      "contents": {
+        "element_id": "01a27f1c-1fda-767b-89c9-a09e15d90a58",
+        "element_class": "UseCase",
+        "model": {
+          "visibility": "public",
+          "subject": [
+            {
+              "id": "01a27f1c-1ea3-757c-bac7-81e57917634d",
+              "type": "Component",
+              "name": "TrackFlow"
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": true
+    },
+    {
+      "id": "01a27f1c-1fec-77f0-b8d9-476f48100216",
+      "type": "UML_USE_CASE",
+      "parent_id": "01a27f1c-1e75-77cd-937e-d6b66107e263",
+      "bounds": {
+        "x": 310,
+        "y": 830,
+        "width": 220,
+        "height": 120
+      },
+      "name": "Edit period",
+      "description": "Uml use case: a container holding other objects, the view of a UseCase model element",
+      "contents": {
+        "element_id": "01a27f1c-2015-75ed-9eb8-3306908781fb",
+        "element_class": "UseCase",
+        "model": {
+          "visibility": "public",
+          "subject": [
+            {
+              "id": "01a27f1c-1ea3-757c-bac7-81e57917634d",
+              "type": "Component",
+              "name": "TrackFlow"
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": true
+    },
+    {
+      "id": "01a27f1c-201f-7539-81f4-7a0170fa1013",
+      "type": "UML_USE_CASE",
+      "parent_id": "01a27f1c-1e75-77cd-937e-d6b66107e263",
+      "bounds": {
+        "x": 310,
+        "y": 990,
+        "width": 220,
+        "height": 120
+      },
+      "name": "Delete period",
+      "description": "Uml use case: a container holding other objects, the view of a UseCase model element",
+      "contents": {
+        "element_id": "01a27f1c-204b-727f-82dc-765e65ff5de4",
+        "element_class": "UseCase",
+        "model": {
+          "visibility": "public",
+          "subject": [
+            {
+              "id": "01a27f1c-1ea3-757c-bac7-81e57917634d",
+              "type": "Component",
+              "name": "TrackFlow"
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": true
+    },
+    {
+      "id": "01a27f1c-2056-7454-b442-f4961e80d1a0",
+      "type": "UML_USE_CASE",
+      "parent_id": "01a27f1c-1e75-77cd-937e-d6b66107e263",
+      "bounds": {
+        "x": 310,
+        "y": 1150,
+        "width": 220,
+        "height": 120
+      },
+      "name": "View period history",
+      "description": "Uml use case: a container holding other objects, the view of a UseCase model element",
+      "contents": {
+        "element_id": "01a27f1c-2083-719f-857e-2790021943c1",
+        "element_class": "UseCase",
+        "model": {
+          "visibility": "public",
+          "subject": [
+            {
+              "id": "01a27f1c-1ea3-757c-bac7-81e57917634d",
+              "type": "Component",
+              "name": "TrackFlow"
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": true
+    },
+    {
+      "id": "01a27f1c-208e-760f-b0b9-9d8d3127c7c8",
+      "type": "UML_USE_CASE",
+      "parent_id": "01a27f1c-1e75-77cd-937e-d6b66107e263",
+      "bounds": {
+        "x": 310,
+        "y": 1310,
+        "width": 220,
+        "height": 120
+      },
+      "name": "Log / delete symptom",
+      "description": "Uml use case: a container holding other objects, the view of a UseCase model element",
+      "contents": {
+        "element_id": "01a27f1c-20b9-70af-b60c-f3165c79f36e",
+        "element_class": "UseCase",
+        "model": {
+          "visibility": "public",
+          "subject": [
+            {
+              "id": "01a27f1c-1ea3-757c-bac7-81e57917634d",
+              "type": "Component",
+              "name": "TrackFlow"
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": true
+    },
+    {
+      "id": "01a27f1c-20c2-7508-ab8a-ee723b2bd5c9",
+      "type": "UML_USE_CASE",
+      "parent_id": "01a27f1c-1e75-77cd-937e-d6b66107e263",
+      "bounds": {
+        "x": 310,
+        "y": 1470,
+        "width": 220,
+        "height": 120
+      },
+      "name": "Set daily mood",
+      "description": "Uml use case: a container holding other objects, the view of a UseCase model element",
+      "contents": {
+        "element_id": "01a27f1c-20ee-737a-9d83-31726bcca46e",
+        "element_class": "UseCase",
+        "model": {
+          "visibility": "public",
+          "subject": [
+            {
+              "id": "01a27f1c-1ea3-757c-bac7-81e57917634d",
+              "type": "Component",
+              "name": "TrackFlow"
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": true
+    },
+    {
+      "id": "01a27f1c-20fb-72c7-b55d-ab5211380ec5",
+      "type": "UML_USE_CASE",
+      "parent_id": "01a27f1c-1e75-77cd-937e-d6b66107e263",
+      "bounds": {
+        "x": 310,
+        "y": 1630,
+        "width": 220,
+        "height": 120
+      },
+      "name": "Add / edit daily note",
+      "description": "Uml use case: a container holding other objects, the view of a UseCase model element",
+      "contents": {
+        "element_id": "01a27f1c-212c-7449-8165-125e027a542f",
+        "element_class": "UseCase",
+        "model": {
+          "visibility": "public",
+          "subject": [
+            {
+              "id": "01a27f1c-1ea3-757c-bac7-81e57917634d",
+              "type": "Component",
+              "name": "TrackFlow"
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": true
+    },
+    {
+      "id": "01a27f1c-2137-74e9-83eb-43b5f08bc888",
+      "type": "UML_USE_CASE",
+      "parent_id": "01a27f1c-1e75-77cd-937e-d6b66107e263",
+      "bounds": {
+        "x": 310,
+        "y": 1790,
+        "width": 220,
+        "height": 120
+      },
+      "name": "View calendar & day indicators",
+      "description": "Uml use case: a container holding other objects, the view of a UseCase model element",
+      "contents": {
+        "element_id": "01a27f1c-2163-71be-a1c6-33e82003e1cc",
+        "element_class": "UseCase",
+        "model": {
+          "visibility": "public",
+          "subject": [
+            {
+              "id": "01a27f1c-1ea3-757c-bac7-81e57917634d",
+              "type": "Component",
+              "name": "TrackFlow"
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": true
+    },
+    {
+      "id": "01a27f1c-216e-76df-8d5e-955b1bf66a33",
+      "type": "UML_USE_CASE",
+      "parent_id": "01a27f1c-1e75-77cd-937e-d6b66107e263",
+      "bounds": {
+        "x": 310,
+        "y": 1950,
+        "width": 220,
+        "height": 120
+      },
+      "name": "View cycle statistics & predictions",
+      "description": "Uml use case: a container holding other objects, the view of a UseCase model element",
+      "contents": {
+        "element_id": "01a27f1c-2197-739f-8ff4-14bba764e333",
+        "element_class": "UseCase",
+        "model": {
+          "visibility": "public",
+          "subject": [
+            {
+              "id": "01a27f1c-1ea3-757c-bac7-81e57917634d",
+              "type": "Component",
+              "name": "TrackFlow"
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": true
+    },
+    {
+      "id": "01a27f1c-21a0-715c-acae-6b170a0bc088",
+      "type": "UML_USE_CASE",
+      "parent_id": "01a27f1c-1e75-77cd-937e-d6b66107e263",
+      "bounds": {
+        "x": 670,
+        "y": 350,
+        "width": 220,
+        "height": 120
+      },
+      "name": "Sync cycle & log data",
+      "description": "Uml use case: a container holding other objects, the view of a UseCase model element",
+      "contents": {
+        "element_id": "01a27f1c-21d0-74ea-956a-b54dd92359dd",
+        "element_class": "UseCase",
+        "model": {
+          "visibility": "public",
+          "subject": [
+            {
+              "id": "01a27f1c-1ea3-757c-bac7-81e57917634d",
+              "type": "Component",
+              "name": "TrackFlow"
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": true
+    },
+    {
+      "id": "01a27f1c-21e2-721f-812e-b7f9d2ea5676",
+      "type": "UML_ASSOCIATION",
+      "parent_id": null,
+      "bounds": {
+        "x": 155,
+        "y": 250,
+        "width": 515,
+        "height": 822
+      },
+      "connector_ends": [
+        {
+          "x": 155,
+          "y": 1072
+        },
+        {
+          "x": 670,
+          "y": 250
+        }
+      ],
+      "name": "",
+      "description": "Uml association: a line connecting two objects, the view of a Association model element",
+      "contents": {
+        "element_id": "01a27f1c-221b-7104-a98b-856f46bb1a35",
+        "element_class": "Association",
+        "model": {
+          "visibility": "public",
+          "package": {
+            "id": "01a27f19-1c64-70ed-9f03-11d169e00203",
+            "type": "Model",
+            "name": "TrackFlow UML Model"
+          },
+          "ends": [
+            {
+              "id": "01a27f1c-22ca-722e-9df7-87c348fa8334",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-1e20-7253-b650-678f5b87cefc",
+                "type": "Actor",
+                "name": "User"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            },
+            {
+              "id": "01a27f1c-22cc-77cb-81f6-4829ebdebe81",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-1ef5-70cd-96b9-119fd84db829",
+                "type": "UseCase",
+                "name": "Sign in with Google"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            }
+          ],
+          "children": [
+            {
+              "id": "01a27f1c-22ca-722e-9df7-87c348fa8334",
+              "type": "Property",
+              "name": ": User",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-1e20-7253-b650-678f5b87cefc",
+                  "type": "Actor",
+                  "name": "User"
+                },
+                "aggregation": "none",
+                "notation": "+  : User",
+                "isNavigable": false
+              }
+            },
+            {
+              "id": "01a27f1c-22cc-77cb-81f6-4829ebdebe81",
+              "type": "Property",
+              "name": ": Sign in with Google",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-1ef5-70cd-96b9-119fd84db829",
+                  "type": "UseCase",
+                  "name": "Sign in with Google"
+                },
+                "aggregation": "none",
+                "notation": "+  : Sign in with Google",
+                "isNavigable": false
+              }
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-1df3-7738-b838-f6e4d710bfc4",
+        "end2_object_id": "01a27f1c-1ec5-74fe-ac6f-f7a113184626"
+      }
+    },
+    {
+      "id": "01a27f1c-2301-72a6-b439-6a56f8d0ff51",
+      "type": "UML_ASSOCIATION",
+      "parent_id": null,
+      "bounds": {
+        "x": 190,
+        "y": 570,
+        "width": 120,
+        "height": 540
+      },
+      "connector_ends": [
+        {
+          "x": 190,
+          "y": 1110
+        },
+        {
+          "x": 310,
+          "y": 570
+        }
+      ],
+      "name": "",
+      "description": "Uml association: a line connecting two objects, the view of a Association model element",
+      "contents": {
+        "element_id": "01a27f1c-2318-77a2-b6c3-b3a9146f4ffb",
+        "element_class": "Association",
+        "model": {
+          "visibility": "public",
+          "package": {
+            "id": "01a27f19-1c64-70ed-9f03-11d169e00203",
+            "type": "Model",
+            "name": "TrackFlow UML Model"
+          },
+          "ends": [
+            {
+              "id": "01a27f1c-2350-704b-b31f-eddfbd59da0f",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-1e20-7253-b650-678f5b87cefc",
+                "type": "Actor",
+                "name": "User"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            },
+            {
+              "id": "01a27f1c-2352-7278-8331-28635facdbf1",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-1f62-7459-ba41-4793e2939f66",
+                "type": "UseCase",
+                "name": "Sign out"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            }
+          ],
+          "children": [
+            {
+              "id": "01a27f1c-2350-704b-b31f-eddfbd59da0f",
+              "type": "Property",
+              "name": ": User",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-1e20-7253-b650-678f5b87cefc",
+                  "type": "Actor",
+                  "name": "User"
+                },
+                "aggregation": "none",
+                "notation": "+  : User",
+                "isNavigable": false
+              }
+            },
+            {
+              "id": "01a27f1c-2352-7278-8331-28635facdbf1",
+              "type": "Property",
+              "name": ": Sign out",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-1f62-7459-ba41-4793e2939f66",
+                  "type": "UseCase",
+                  "name": "Sign out"
+                },
+                "aggregation": "none",
+                "notation": "+  : Sign out",
+                "isNavigable": false
+              }
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-1df3-7738-b838-f6e4d710bfc4",
+        "end2_object_id": "01a27f1c-1f13-7109-ba7a-aa872c273926"
+      }
+    },
+    {
+      "id": "01a27f1c-2385-722c-81c6-2039f39e34f1",
+      "type": "UML_ASSOCIATION",
+      "parent_id": null,
+      "bounds": {
+        "x": 190,
+        "y": 730,
+        "width": 120,
+        "height": 390
+      },
+      "connector_ends": [
+        {
+          "x": 190,
+          "y": 1120
+        },
+        {
+          "x": 310,
+          "y": 730
+        }
+      ],
+      "name": "",
+      "description": "Uml association: a line connecting two objects, the view of a Association model element",
+      "contents": {
+        "element_id": "01a27f1c-2392-776a-815c-2d17a597c74c",
+        "element_class": "Association",
+        "model": {
+          "visibility": "public",
+          "package": {
+            "id": "01a27f19-1c64-70ed-9f03-11d169e00203",
+            "type": "Model",
+            "name": "TrackFlow UML Model"
+          },
+          "ends": [
+            {
+              "id": "01a27f1c-23bf-7297-b7d2-c612a0021283",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-1e20-7253-b650-678f5b87cefc",
+                "type": "Actor",
+                "name": "User"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            },
+            {
+              "id": "01a27f1c-23c0-77a8-a3be-da3bd4c35482",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-1fda-767b-89c9-a09e15d90a58",
+                "type": "UseCase",
+                "name": "Log period"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            }
+          ],
+          "children": [
+            {
+              "id": "01a27f1c-23bf-7297-b7d2-c612a0021283",
+              "type": "Property",
+              "name": ": User",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-1e20-7253-b650-678f5b87cefc",
+                  "type": "Actor",
+                  "name": "User"
+                },
+                "aggregation": "none",
+                "notation": "+  : User",
+                "isNavigable": false
+              }
+            },
+            {
+              "id": "01a27f1c-23c0-77a8-a3be-da3bd4c35482",
+              "type": "Property",
+              "name": ": Log period",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-1fda-767b-89c9-a09e15d90a58",
+                  "type": "UseCase",
+                  "name": "Log period"
+                },
+                "aggregation": "none",
+                "notation": "+  : Log period",
+                "isNavigable": false
+              }
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-1df3-7738-b838-f6e4d710bfc4",
+        "end2_object_id": "01a27f1c-1f87-713e-8c54-ef8b14ef83c9"
+      }
+    },
+    {
+      "id": "01a27f1c-23f4-72f9-9d71-da017a02db4c",
+      "type": "UML_ASSOCIATION",
+      "parent_id": null,
+      "bounds": {
+        "x": 190,
+        "y": 943,
+        "width": 177,
+        "height": 178
+      },
+      "connector_ends": [
+        {
+          "x": 190,
+          "y": 1121
+        },
+        {
+          "x": 367,
+          "y": 943
+        }
+      ],
+      "name": "",
+      "description": "Uml association: a line connecting two objects, the view of a Association model element",
+      "contents": {
+        "element_id": "01a27f1c-23ff-7268-9cdf-d95d9dc23fe0",
+        "element_class": "Association",
+        "model": {
+          "visibility": "public",
+          "package": {
+            "id": "01a27f19-1c64-70ed-9f03-11d169e00203",
+            "type": "Model",
+            "name": "TrackFlow UML Model"
+          },
+          "ends": [
+            {
+              "id": "01a27f1c-242e-7157-bdda-e271ce05da46",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-1e20-7253-b650-678f5b87cefc",
+                "type": "Actor",
+                "name": "User"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            },
+            {
+              "id": "01a27f1c-242f-75fa-af1c-b7d92a5de308",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-2015-75ed-9eb8-3306908781fb",
+                "type": "UseCase",
+                "name": "Edit period"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            }
+          ],
+          "children": [
+            {
+              "id": "01a27f1c-242e-7157-bdda-e271ce05da46",
+              "type": "Property",
+              "name": ": User",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-1e20-7253-b650-678f5b87cefc",
+                  "type": "Actor",
+                  "name": "User"
+                },
+                "aggregation": "none",
+                "notation": "+  : User",
+                "isNavigable": false
+              }
+            },
+            {
+              "id": "01a27f1c-242f-75fa-af1c-b7d92a5de308",
+              "type": "Property",
+              "name": ": Edit period",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-2015-75ed-9eb8-3306908781fb",
+                  "type": "UseCase",
+                  "name": "Edit period"
+                },
+                "aggregation": "none",
+                "notation": "+  : Edit period",
+                "isNavigable": false
+              }
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-1df3-7738-b838-f6e4d710bfc4",
+        "end2_object_id": "01a27f1c-1fec-77f0-b8d9-476f48100216"
+      }
+    },
+    {
+      "id": "01a27f1c-2473-72e0-a339-28846927e528",
+      "type": "UML_ASSOCIATION",
+      "parent_id": null,
+      "bounds": {
+        "x": 190,
+        "y": 1081,
+        "width": 136,
+        "height": 46
+      },
+      "connector_ends": [
+        {
+          "x": 190,
+          "y": 1127
+        },
+        {
+          "x": 326,
+          "y": 1081
+        }
+      ],
+      "name": "",
+      "description": "Uml association: a line connecting two objects, the view of a Association model element",
+      "contents": {
+        "element_id": "01a27f1c-2487-753e-bc7b-e49558e5c459",
+        "element_class": "Association",
+        "model": {
+          "visibility": "public",
+          "package": {
+            "id": "01a27f19-1c64-70ed-9f03-11d169e00203",
+            "type": "Model",
+            "name": "TrackFlow UML Model"
+          },
+          "ends": [
+            {
+              "id": "01a27f1c-24df-72f2-a3f0-5ce5994ece85",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-1e20-7253-b650-678f5b87cefc",
+                "type": "Actor",
+                "name": "User"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            },
+            {
+              "id": "01a27f1c-24e1-72dc-ac36-186af7e5e889",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-204b-727f-82dc-765e65ff5de4",
+                "type": "UseCase",
+                "name": "Delete period"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            }
+          ],
+          "children": [
+            {
+              "id": "01a27f1c-24df-72f2-a3f0-5ce5994ece85",
+              "type": "Property",
+              "name": ": User",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-1e20-7253-b650-678f5b87cefc",
+                  "type": "Actor",
+                  "name": "User"
+                },
+                "aggregation": "none",
+                "notation": "+  : User",
+                "isNavigable": false
+              }
+            },
+            {
+              "id": "01a27f1c-24e1-72dc-ac36-186af7e5e889",
+              "type": "Property",
+              "name": ": Delete period",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-204b-727f-82dc-765e65ff5de4",
+                  "type": "UseCase",
+                  "name": "Delete period"
+                },
+                "aggregation": "none",
+                "notation": "+  : Delete period",
+                "isNavigable": false
+              }
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-1df3-7738-b838-f6e4d710bfc4",
+        "end2_object_id": "01a27f1c-201f-7539-81f4-7a0170fa1013"
+      }
+    },
+    {
+      "id": "01a27f1c-2518-73fb-886b-2d1f549acefa",
+      "type": "UML_ASSOCIATION",
+      "parent_id": null,
+      "bounds": {
+        "x": 190,
+        "y": 1133,
+        "width": 136,
+        "height": 46
+      },
+      "connector_ends": [
+        {
+          "x": 190,
+          "y": 1133
+        },
+        {
+          "x": 326,
+          "y": 1179
+        }
+      ],
+      "name": "",
+      "description": "Uml association: a line connecting two objects, the view of a Association model element",
+      "contents": {
+        "element_id": "01a27f1c-2525-70a1-9cd8-bf7fb691a322",
+        "element_class": "Association",
+        "model": {
+          "visibility": "public",
+          "package": {
+            "id": "01a27f19-1c64-70ed-9f03-11d169e00203",
+            "type": "Model",
+            "name": "TrackFlow UML Model"
+          },
+          "ends": [
+            {
+              "id": "01a27f1c-2555-707c-97b5-e665ed326dd1",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-1e20-7253-b650-678f5b87cefc",
+                "type": "Actor",
+                "name": "User"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            },
+            {
+              "id": "01a27f1c-2556-76bc-9f2f-f744fb0f6d70",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-2083-719f-857e-2790021943c1",
+                "type": "UseCase",
+                "name": "View period history"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            }
+          ],
+          "children": [
+            {
+              "id": "01a27f1c-2555-707c-97b5-e665ed326dd1",
+              "type": "Property",
+              "name": ": User",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-1e20-7253-b650-678f5b87cefc",
+                  "type": "Actor",
+                  "name": "User"
+                },
+                "aggregation": "none",
+                "notation": "+  : User",
+                "isNavigable": false
+              }
+            },
+            {
+              "id": "01a27f1c-2556-76bc-9f2f-f744fb0f6d70",
+              "type": "Property",
+              "name": ": View period history",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-2083-719f-857e-2790021943c1",
+                  "type": "UseCase",
+                  "name": "View period history"
+                },
+                "aggregation": "none",
+                "notation": "+  : View period history",
+                "isNavigable": false
+              }
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-1df3-7738-b838-f6e4d710bfc4",
+        "end2_object_id": "01a27f1c-2056-7454-b442-f4961e80d1a0"
+      }
+    },
+    {
+      "id": "01a27f1c-2584-75dd-a11a-5eb9b120c37b",
+      "type": "UML_ASSOCIATION",
+      "parent_id": null,
+      "bounds": {
+        "x": 190,
+        "y": 1139,
+        "width": 177,
+        "height": 178
+      },
+      "connector_ends": [
+        {
+          "x": 190,
+          "y": 1139
+        },
+        {
+          "x": 367,
+          "y": 1317
+        }
+      ],
+      "name": "",
+      "description": "Uml association: a line connecting two objects, the view of a Association model element",
+      "contents": {
+        "element_id": "01a27f1c-2590-716b-916d-2b2ef10d1906",
+        "element_class": "Association",
+        "model": {
+          "visibility": "public",
+          "package": {
+            "id": "01a27f19-1c64-70ed-9f03-11d169e00203",
+            "type": "Model",
+            "name": "TrackFlow UML Model"
+          },
+          "ends": [
+            {
+              "id": "01a27f1c-2663-7674-8010-fe5b9c3e5f3f",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-1e20-7253-b650-678f5b87cefc",
+                "type": "Actor",
+                "name": "User"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            },
+            {
+              "id": "01a27f1c-2663-7674-8011-01a11706fca0",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-20b9-70af-b60c-f3165c79f36e",
+                "type": "UseCase",
+                "name": "Log / delete symptom"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            }
+          ],
+          "children": [
+            {
+              "id": "01a27f1c-2663-7674-8010-fe5b9c3e5f3f",
+              "type": "Property",
+              "name": ": User",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-1e20-7253-b650-678f5b87cefc",
+                  "type": "Actor",
+                  "name": "User"
+                },
+                "aggregation": "none",
+                "notation": "+  : User",
+                "isNavigable": false
+              }
+            },
+            {
+              "id": "01a27f1c-2663-7674-8011-01a11706fca0",
+              "type": "Property",
+              "name": ": Log / delete symptom",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-20b9-70af-b60c-f3165c79f36e",
+                  "type": "UseCase",
+                  "name": "Log / delete symptom"
+                },
+                "aggregation": "none",
+                "notation": "+  : Log / delete symptom",
+                "isNavigable": false
+              }
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-1df3-7738-b838-f6e4d710bfc4",
+        "end2_object_id": "01a27f1c-208e-760f-b0b9-9d8d3127c7c8"
+      }
+    },
+    {
+      "id": "01a27f1c-2683-71c8-8dc3-5ec8d6d17b2c",
+      "type": "UML_ASSOCIATION",
+      "parent_id": null,
+      "bounds": {
+        "x": 190,
+        "y": 1130,
+        "width": 120,
+        "height": 400
+      },
+      "connector_ends": [
+        {
+          "x": 190,
+          "y": 1130
+        },
+        {
+          "x": 310,
+          "y": 1530
+        }
+      ],
+      "name": "",
+      "description": "Uml association: a line connecting two objects, the view of a Association model element",
+      "contents": {
+        "element_id": "01a27f1c-268b-71ca-bd3b-9751579c6195",
+        "element_class": "Association",
+        "model": {
+          "visibility": "public",
+          "package": {
+            "id": "01a27f19-1c64-70ed-9f03-11d169e00203",
+            "type": "Model",
+            "name": "TrackFlow UML Model"
+          },
+          "ends": [
+            {
+              "id": "01a27f1c-26b6-7688-8381-33d310e7fc7e",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-1e20-7253-b650-678f5b87cefc",
+                "type": "Actor",
+                "name": "User"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            },
+            {
+              "id": "01a27f1c-26b7-7799-a7a2-108176b7e51c",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-20ee-737a-9d83-31726bcca46e",
+                "type": "UseCase",
+                "name": "Set daily mood"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            }
+          ],
+          "children": [
+            {
+              "id": "01a27f1c-26b6-7688-8381-33d310e7fc7e",
+              "type": "Property",
+              "name": ": User",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-1e20-7253-b650-678f5b87cefc",
+                  "type": "Actor",
+                  "name": "User"
+                },
+                "aggregation": "none",
+                "notation": "+  : User",
+                "isNavigable": false
+              }
+            },
+            {
+              "id": "01a27f1c-26b7-7799-a7a2-108176b7e51c",
+              "type": "Property",
+              "name": ": Set daily mood",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-20ee-737a-9d83-31726bcca46e",
+                  "type": "UseCase",
+                  "name": "Set daily mood"
+                },
+                "aggregation": "none",
+                "notation": "+  : Set daily mood",
+                "isNavigable": false
+              }
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-1df3-7738-b838-f6e4d710bfc4",
+        "end2_object_id": "01a27f1c-20c2-7508-ab8a-ee723b2bd5c9"
+      }
+    },
+    {
+      "id": "01a27f1c-26db-73a5-a0a5-d793b2656d23",
+      "type": "UML_ASSOCIATION",
+      "parent_id": null,
+      "bounds": {
+        "x": 190,
+        "y": 1140,
+        "width": 120,
+        "height": 550
+      },
+      "connector_ends": [
+        {
+          "x": 190,
+          "y": 1140
+        },
+        {
+          "x": 310,
+          "y": 1690
+        }
+      ],
+      "name": "",
+      "description": "Uml association: a line connecting two objects, the view of a Association model element",
+      "contents": {
+        "element_id": "01a27f1c-26e1-7561-80a9-bd675aaeffcd",
+        "element_class": "Association",
+        "model": {
+          "visibility": "public",
+          "package": {
+            "id": "01a27f19-1c64-70ed-9f03-11d169e00203",
+            "type": "Model",
+            "name": "TrackFlow UML Model"
+          },
+          "ends": [
+            {
+              "id": "01a27f1c-2710-740d-8a22-d63907d01cdf",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-1e20-7253-b650-678f5b87cefc",
+                "type": "Actor",
+                "name": "User"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            },
+            {
+              "id": "01a27f1c-2710-740d-8a22-dba93459d127",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-212c-7449-8165-125e027a542f",
+                "type": "UseCase",
+                "name": "Add / edit daily note"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            }
+          ],
+          "children": [
+            {
+              "id": "01a27f1c-2710-740d-8a22-d63907d01cdf",
+              "type": "Property",
+              "name": ": User",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-1e20-7253-b650-678f5b87cefc",
+                  "type": "Actor",
+                  "name": "User"
+                },
+                "aggregation": "none",
+                "notation": "+  : User",
+                "isNavigable": false
+              }
+            },
+            {
+              "id": "01a27f1c-2710-740d-8a22-dba93459d127",
+              "type": "Property",
+              "name": ": Add / edit daily note",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-212c-7449-8165-125e027a542f",
+                  "type": "UseCase",
+                  "name": "Add / edit daily note"
+                },
+                "aggregation": "none",
+                "notation": "+  : Add / edit daily note",
+                "isNavigable": false
+              }
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-1df3-7738-b838-f6e4d710bfc4",
+        "end2_object_id": "01a27f1c-20fb-72c7-b55d-ab5211380ec5"
+      }
+    },
+    {
+      "id": "01a27f1c-273f-75fb-ac60-fcea6dbf3bb5",
+      "type": "UML_ASSOCIATION",
+      "parent_id": null,
+      "bounds": {
+        "x": 190,
+        "y": 1150,
+        "width": 120,
+        "height": 700
+      },
+      "connector_ends": [
+        {
+          "x": 190,
+          "y": 1150
+        },
+        {
+          "x": 310,
+          "y": 1850
+        }
+      ],
+      "name": "",
+      "description": "Uml association: a line connecting two objects, the view of a Association model element",
+      "contents": {
+        "element_id": "01a27f1c-2747-7222-839f-7b1b9e820a62",
+        "element_class": "Association",
+        "model": {
+          "visibility": "public",
+          "package": {
+            "id": "01a27f19-1c64-70ed-9f03-11d169e00203",
+            "type": "Model",
+            "name": "TrackFlow UML Model"
+          },
+          "ends": [
+            {
+              "id": "01a27f1c-27ba-7032-beae-f8843aacf366",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-1e20-7253-b650-678f5b87cefc",
+                "type": "Actor",
+                "name": "User"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            },
+            {
+              "id": "01a27f1c-27bb-757f-9288-ad51ef6ba796",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-2163-71be-a1c6-33e82003e1cc",
+                "type": "UseCase",
+                "name": "View calendar & day indicators"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            }
+          ],
+          "children": [
+            {
+              "id": "01a27f1c-27ba-7032-beae-f8843aacf366",
+              "type": "Property",
+              "name": ": User",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-1e20-7253-b650-678f5b87cefc",
+                  "type": "Actor",
+                  "name": "User"
+                },
+                "aggregation": "none",
+                "notation": "+  : User",
+                "isNavigable": false
+              }
+            },
+            {
+              "id": "01a27f1c-27bb-757f-9288-ad51ef6ba796",
+              "type": "Property",
+              "name": ": View calendar & day indicators",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-2163-71be-a1c6-33e82003e1cc",
+                  "type": "UseCase",
+                  "name": "View calendar & day indicators"
+                },
+                "aggregation": "none",
+                "notation": "+  : View calendar & day indicators",
+                "isNavigable": false
+              }
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-1df3-7738-b838-f6e4d710bfc4",
+        "end2_object_id": "01a27f1c-2137-74e9-83eb-43b5f08bc888"
+      }
+    },
+    {
+      "id": "01a27f1c-2809-75ea-8cb5-3bbf282abd8a",
+      "type": "UML_ASSOCIATION",
+      "parent_id": null,
+      "bounds": {
+        "x": 190,
+        "y": 1161,
+        "width": 120,
+        "height": 849
+      },
+      "connector_ends": [
+        {
+          "x": 190,
+          "y": 1161
+        },
+        {
+          "x": 310,
+          "y": 2010
+        }
+      ],
+      "name": "",
+      "description": "Uml association: a line connecting two objects, the view of a Association model element",
+      "contents": {
+        "element_id": "01a27f1c-2810-76ea-9a48-7e1f3cb9b2b7",
+        "element_class": "Association",
+        "model": {
+          "visibility": "public",
+          "package": {
+            "id": "01a27f19-1c64-70ed-9f03-11d169e00203",
+            "type": "Model",
+            "name": "TrackFlow UML Model"
+          },
+          "ends": [
+            {
+              "id": "01a27f1c-2844-73e5-8018-7649bdb2543c",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-1e20-7253-b650-678f5b87cefc",
+                "type": "Actor",
+                "name": "User"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            },
+            {
+              "id": "01a27f1c-2845-748e-a6f1-0f88d72fe8b1",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-2197-739f-8ff4-14bba764e333",
+                "type": "UseCase",
+                "name": "View cycle statistics & predictions"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            }
+          ],
+          "children": [
+            {
+              "id": "01a27f1c-2844-73e5-8018-7649bdb2543c",
+              "type": "Property",
+              "name": ": User",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-1e20-7253-b650-678f5b87cefc",
+                  "type": "Actor",
+                  "name": "User"
+                },
+                "aggregation": "none",
+                "notation": "+  : User",
+                "isNavigable": false
+              }
+            },
+            {
+              "id": "01a27f1c-2845-748e-a6f1-0f88d72fe8b1",
+              "type": "Property",
+              "name": ": View cycle statistics & predictions",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-2197-739f-8ff4-14bba764e333",
+                  "type": "UseCase",
+                  "name": "View cycle statistics & predictions"
+                },
+                "aggregation": "none",
+                "notation": "+  : View cycle statistics & predictions",
+                "isNavigable": false
+              }
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-1df3-7738-b838-f6e4d710bfc4",
+        "end2_object_id": "01a27f1c-216e-76df-8d5e-955b1bf66a33"
+      }
+    },
+    {
+      "id": "01a27f1c-287c-70dd-93c8-b3106f60bede",
+      "type": "UML_ASSOCIATION",
+      "parent_id": null,
+      "bounds": {
+        "x": 190,
+        "y": 470,
+        "width": 590,
+        "height": 629
+      },
+      "connector_ends": [
+        {
+          "x": 190,
+          "y": 1099
+        },
+        {
+          "x": 780,
+          "y": 470
+        }
+      ],
+      "name": "",
+      "description": "Uml association: a line connecting two objects, the view of a Association model element",
+      "contents": {
+        "element_id": "01a27f1c-2883-7207-8a10-875e9011cd3f",
+        "element_class": "Association",
+        "model": {
+          "visibility": "public",
+          "package": {
+            "id": "01a27f19-1c64-70ed-9f03-11d169e00203",
+            "type": "Model",
+            "name": "TrackFlow UML Model"
+          },
+          "ends": [
+            {
+              "id": "01a27f1c-2a15-77d5-8e10-a84028949898",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-1e20-7253-b650-678f5b87cefc",
+                "type": "Actor",
+                "name": "User"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            },
+            {
+              "id": "01a27f1c-2a16-75f8-885b-6abf86383a2c",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-21d0-74ea-956a-b54dd92359dd",
+                "type": "UseCase",
+                "name": "Sync cycle & log data"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            }
+          ],
+          "children": [
+            {
+              "id": "01a27f1c-2a15-77d5-8e10-a84028949898",
+              "type": "Property",
+              "name": ": User",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-1e20-7253-b650-678f5b87cefc",
+                  "type": "Actor",
+                  "name": "User"
+                },
+                "aggregation": "none",
+                "notation": "+  : User",
+                "isNavigable": false
+              }
+            },
+            {
+              "id": "01a27f1c-2a16-75f8-885b-6abf86383a2c",
+              "type": "Property",
+              "name": ": Sync cycle & log data",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-21d0-74ea-956a-b54dd92359dd",
+                  "type": "UseCase",
+                  "name": "Sync cycle & log data"
+                },
+                "aggregation": "none",
+                "notation": "+  : Sync cycle & log data",
+                "isNavigable": false
+              }
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-1df3-7738-b838-f6e4d710bfc4",
+        "end2_object_id": "01a27f1c-21a0-715c-acae-6b170a0bc088"
+      }
+    },
+    {
+      "id": "01a27f1c-2aeb-771a-b2e4-3fab3079ba1b",
+      "type": "UML_ASSOCIATION",
+      "parent_id": null,
+      "bounds": {
+        "x": 881,
+        "y": 197,
+        "width": 129,
+        "height": 30
+      },
+      "connector_ends": [
+        {
+          "x": 881,
+          "y": 227
+        },
+        {
+          "x": 1010,
+          "y": 197
+        }
+      ],
+      "name": "",
+      "description": "Uml association: a line connecting two objects, the view of a Association model element",
+      "contents": {
+        "element_id": "01a27f1c-2af2-77e8-af5a-43d59bb2c47d",
+        "element_class": "Association",
+        "model": {
+          "visibility": "public",
+          "package": {
+            "id": "01a27f19-1c64-70ed-9f03-11d169e00203",
+            "type": "Model",
+            "name": "TrackFlow UML Model"
+          },
+          "ends": [
+            {
+              "id": "01a27f1c-2c5e-73be-9a4b-a3168c96b215",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-1ef5-70cd-96b9-119fd84db829",
+                "type": "UseCase",
+                "name": "Sign in with Google"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            },
+            {
+              "id": "01a27f1c-2c5e-73be-9a4b-a41f132db26a",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-1e56-733c-aebc-b1f3978bd2dc",
+                "type": "Actor",
+                "name": "Google Sign-In"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            }
+          ],
+          "children": [
+            {
+              "id": "01a27f1c-2c5e-73be-9a4b-a3168c96b215",
+              "type": "Property",
+              "name": ": Sign in with Google",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-1ef5-70cd-96b9-119fd84db829",
+                  "type": "UseCase",
+                  "name": "Sign in with Google"
+                },
+                "aggregation": "none",
+                "notation": "+  : Sign in with Google",
+                "isNavigable": false
+              }
+            },
+            {
+              "id": "01a27f1c-2c5e-73be-9a4b-a41f132db26a",
+              "type": "Property",
+              "name": ": Google Sign-In",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-1e56-733c-aebc-b1f3978bd2dc",
+                  "type": "Actor",
+                  "name": "Google Sign-In"
+                },
+                "aggregation": "none",
+                "notation": "+  : Google Sign-In",
+                "isNavigable": false
+              }
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-1ec5-74fe-ac6f-f7a113184626",
+        "end2_object_id": "01a27f1c-1e43-73fa-b48e-8d2af9729d88"
+      }
+    },
+    {
+      "id": "01a27f1c-2cdb-7640-9c57-5474f44e9351",
+      "type": "UML_ASSOCIATION",
+      "parent_id": null,
+      "bounds": {
+        "x": 860,
+        "y": 291,
+        "width": 150,
+        "height": 78
+      },
+      "connector_ends": [
+        {
+          "x": 860,
+          "y": 291
+        },
+        {
+          "x": 1010,
+          "y": 370
+        }
+      ],
+      "name": "",
+      "description": "Uml association: a line connecting two objects, the view of a Association model element",
+      "contents": {
+        "element_id": "01a27f1c-2ce6-73c1-87a8-70efe407c145",
+        "element_class": "Association",
+        "model": {
+          "visibility": "public",
+          "package": {
+            "id": "01a27f19-1c64-70ed-9f03-11d169e00203",
+            "type": "Model",
+            "name": "TrackFlow UML Model"
+          },
+          "ends": [
+            {
+              "id": "01a27f1c-2d31-755a-9b1d-6a91f509df7d",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-1ef5-70cd-96b9-119fd84db829",
+                "type": "UseCase",
+                "name": "Sign in with Google"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            },
+            {
+              "id": "01a27f1c-2d33-70ad-a75b-3d9d35d71a4e",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-1e6c-716c-81b3-aeb6bb843d4c",
+                "type": "Actor",
+                "name": "Firebase Auth & Firestore"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            }
+          ],
+          "children": [
+            {
+              "id": "01a27f1c-2d31-755a-9b1d-6a91f509df7d",
+              "type": "Property",
+              "name": ": Sign in with Google",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-1ef5-70cd-96b9-119fd84db829",
+                  "type": "UseCase",
+                  "name": "Sign in with Google"
+                },
+                "aggregation": "none",
+                "notation": "+  : Sign in with Google",
+                "isNavigable": false
+              }
+            },
+            {
+              "id": "01a27f1c-2d33-70ad-a75b-3d9d35d71a4e",
+              "type": "Property",
+              "name": ": Firebase Auth & Firestore",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-1e6c-716c-81b3-aeb6bb843d4c",
+                  "type": "Actor",
+                  "name": "Firebase Auth & Firestore"
+                },
+                "aggregation": "none",
+                "notation": "+  : Firebase Auth & Firestore",
+                "isNavigable": false
+              }
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-1ec5-74fe-ac6f-f7a113184626",
+        "end2_object_id": "01a27f1c-1e60-72a7-b6b3-175ebf012ab2"
+      }
+    },
+    {
+      "id": "01a27f1c-2d81-77fc-966b-699106951807",
+      "type": "UML_ASSOCIATION",
+      "parent_id": null,
+      "bounds": {
+        "x": 889,
+        "y": 397,
+        "width": 121,
+        "height": 7
+      },
+      "connector_ends": [
+        {
+          "x": 889,
+          "y": 404
+        },
+        {
+          "x": 1010,
+          "y": 397
+        }
+      ],
+      "name": "",
+      "description": "Uml association: a line connecting two objects, the view of a Association model element",
+      "contents": {
+        "element_id": "01a27f1c-2d88-75cc-8b7d-7569960d17ee",
+        "element_class": "Association",
+        "model": {
+          "visibility": "public",
+          "package": {
+            "id": "01a27f19-1c64-70ed-9f03-11d169e00203",
+            "type": "Model",
+            "name": "TrackFlow UML Model"
+          },
+          "ends": [
+            {
+              "id": "01a27f1c-2dc4-7219-ba46-d8afbfb7d2cd",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-21d0-74ea-956a-b54dd92359dd",
+                "type": "UseCase",
+                "name": "Sync cycle & log data"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            },
+            {
+              "id": "01a27f1c-2dc5-77b8-a1b2-fcdf3af6a318",
+              "name": "",
+              "type": {
+                "id": "01a27f1c-1e6c-716c-81b3-aeb6bb843d4c",
+                "type": "Actor",
+                "name": "Firebase Auth & Firestore"
+              },
+              "multiplicity": "1",
+              "aggregation": "none",
+              "isNavigable": false,
+              "owned_by": "association"
+            }
+          ],
+          "children": [
+            {
+              "id": "01a27f1c-2dc4-7219-ba46-d8afbfb7d2cd",
+              "type": "Property",
+              "name": ": Sync cycle & log data",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-21d0-74ea-956a-b54dd92359dd",
+                  "type": "UseCase",
+                  "name": "Sync cycle & log data"
+                },
+                "aggregation": "none",
+                "notation": "+  : Sync cycle & log data",
+                "isNavigable": false
+              }
+            },
+            {
+              "id": "01a27f1c-2dc5-77b8-a1b2-fcdf3af6a318",
+              "type": "Property",
+              "name": ": Firebase Auth & Firestore",
+              "contents": {
+                "visibility": "public",
+                "type": {
+                  "id": "01a27f1c-1e6c-716c-81b3-aeb6bb843d4c",
+                  "type": "Actor",
+                  "name": "Firebase Auth & Firestore"
+                },
+                "aggregation": "none",
+                "notation": "+  : Firebase Auth & Firestore",
+                "isNavigable": false
+              }
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-21a0-715c-acae-6b170a0bc088",
+        "end2_object_id": "01a27f1c-1e60-72a7-b6b3-175ebf012ab2"
+      }
+    }
+  ]
+}

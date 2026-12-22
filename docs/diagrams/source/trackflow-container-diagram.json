@@ -1,0 +1,564 @@
+{
+  "format": "SimFusion diagram content snapshot",
+  "note": "This JSON preserves the diagram objects and their properties as read from SimFusion. It is not an original Mermaid or PlantUML source file.",
+  "diagram": {
+    "id": "01a27f27-da5a-776d-be34-a9cd0b90fc14",
+    "name": "TrackFlow Container Diagram",
+    "modelType": "C4",
+    "diagramType": "CONTAINER",
+    "width": 1235,
+    "height": 838
+  },
+  "objects": [
+    {
+      "id": "01a27f27-dbf3-734f-9491-d5e7013a87be",
+      "type": "C4_SYSTEM_BOX",
+      "parent_id": null,
+      "bounds": {
+        "x": -195,
+        "y": 140,
+        "width": 917,
+        "height": 639
+      },
+      "name": "TrackFlow",
+      "description": "C4 system box: a container holding other objects, the view of a C4System model element",
+      "contents": {
+        "element_id": "01a27f27-48dc-733e-91f6-f25a3cf2bd7b",
+        "element_class": "C4System",
+        "model": {
+          "technology": "",
+          "description": "Android cycle and daily log tracking app with local Room storage and optional Firebase sync",
+          "status": "UNSET",
+          "tags": [],
+          "kind": "GENERIC",
+          "children": [
+            {
+              "id": "01a27f27-d0a6-741f-a9a3-36e7c6d76cf8",
+              "type": "C4Diagram",
+              "name": "TrackFlow Containers",
+              "contents": {
+                "kind": "CONTAINER",
+                "diagram_id": "01a27f27-d0ab-765d-9a0c-d57b45136859"
+              }
+            },
+            {
+              "id": "01a27f27-da59-730d-8041-36a9e714acca",
+              "type": "C4Diagram",
+              "name": "TrackFlow Container Diagram",
+              "contents": {
+                "kind": "CONTAINER",
+                "diagram_id": "01a27f27-da5a-776d-be34-a9cd0b90fc14"
+              }
+            },
+            {
+              "id": "01a27f27-ee25-72f9-94ed-6b9cfcabe80a",
+              "type": "C4Container",
+              "name": "Compose UI & ViewModel",
+              "contents": {
+                "technology": "Kotlin, Jetpack Compose, StateFlow",
+                "description": "Renders screens and manages UI state and CRUD actions",
+                "status": "UNSET",
+                "tags": [],
+                "kind": "GENERIC"
+              }
+            },
+            {
+              "id": "01a27f27-ee4e-74ed-89b1-8ff5f4db1775",
+              "type": "C4Container",
+              "name": "PeriodRepository",
+              "contents": {
+                "technology": "Kotlin Coroutines, Flow",
+                "description": "Coordinates local Room storage, cycle predictions, and cloud sync",
+                "status": "UNSET",
+                "tags": [],
+                "kind": "GENERIC"
+              }
+            },
+            {
+              "id": "01a27f27-ee74-73cf-a128-188abb87e880",
+              "type": "C4Container",
+              "name": "PeriodDatabase",
+              "contents": {
+                "technology": "Android Room v3, SQLite",
+                "description": "Stores periods, symptoms, moods, and notes locally",
+                "status": "UNSET",
+                "tags": [],
+                "kind": "DATABASE"
+              }
+            },
+            {
+              "id": "01a27f27-ee9a-7320-b078-eb3de36984ce",
+              "type": "C4Container",
+              "name": "FirebaseAuthManager",
+              "contents": {
+                "technology": "Kotlin, Firebase SDK",
+                "description": "Manages user sign-in, sign-out, and active UID state",
+                "status": "UNSET",
+                "tags": [],
+                "kind": "GENERIC"
+              }
+            },
+            {
+              "id": "01a27f27-fa97-752e-b110-79352dbafbe2",
+              "type": "C4Container",
+              "name": "Compose UI & Navigation",
+              "contents": {
+                "technology": "Kotlin / Jetpack Compose",
+                "description": "Android app UI built with Jetpack Compose screens, navigation, and modals",
+                "status": "UNSET",
+                "tags": [],
+                "kind": "MOBILE_APP"
+              }
+            },
+            {
+              "id": "01a27f28-01a0-764c-8dda-dd83864d28cd",
+              "type": "C4Container",
+              "name": "PeriodDatabase (Room v3)",
+              "contents": {
+                "technology": "SQLite / Room",
+                "description": "Local SQLite database with periods, symptoms, moods, and notes tables/DAOs",
+                "status": "UNSET",
+                "tags": [],
+                "kind": "DATABASE"
+              }
+            },
+            {
+              "id": "01a27f28-1861-7099-9762-135f09d11a9b",
+              "type": "C4Container",
+              "name": "PeriodViewModel & Repository",
+              "contents": {
+                "technology": "Kotlin / StateFlow & Coroutines",
+                "description": "Manages UI StateFlows, CRUD actions, cycle calculations, and authentication state",
+                "status": "UNSET",
+                "tags": [],
+                "kind": "GENERIC"
+              }
+            },
+            {
+              "id": "01a27f28-3025-76dc-8a34-33f6f57128dc",
+              "type": "C4Container",
+              "name": "FirebaseAuthManager & Sync Client",
+              "contents": {
+                "technology": "Firebase SDK / Kotlin",
+                "description": "Handles Google sign-in flow and Firebase Auth / Firestore sync under users/{uid}",
+                "status": "UNSET",
+                "tags": [],
+                "kind": "GENERIC"
+              }
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f27-ee1b-73ea-8733-91e7c3ddaf0e",
+      "type": "C4_CONTAINER",
+      "parent_id": "01a27f27-dbf3-734f-9491-d5e7013a87be",
+      "bounds": {
+        "x": -129,
+        "y": 182,
+        "width": 230,
+        "height": 117
+      },
+      "name": "Compose UI & ViewModel",
+      "description": "C4 container: an object of the diagram, the view of a C4Container model element",
+      "contents": {
+        "element_id": "01a27f27-ee25-72f9-94ed-6b9cfcabe80a",
+        "element_class": "C4Container",
+        "model": {
+          "technology": "Kotlin, Jetpack Compose, StateFlow",
+          "description": "Renders screens and manages UI state and CRUD actions",
+          "status": "UNSET",
+          "tags": [],
+          "kind": "GENERIC"
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": true
+    },
+    {
+      "id": "01a27f27-ee44-73d8-8302-c72ffdd427f7",
+      "type": "C4_CONTAINER",
+      "parent_id": "01a27f27-dbf3-734f-9491-d5e7013a87be",
+      "bounds": {
+        "x": 142,
+        "y": 370,
+        "width": 230,
+        "height": 117
+      },
+      "name": "PeriodRepository",
+      "description": "C4 container: an object of the diagram, the view of a C4Container model element",
+      "contents": {
+        "element_id": "01a27f27-ee4e-74ed-89b1-8ff5f4db1775",
+        "element_class": "C4Container",
+        "model": {
+          "technology": "Kotlin Coroutines, Flow",
+          "description": "Coordinates local Room storage, cycle predictions, and cloud sync",
+          "status": "UNSET",
+          "tags": [],
+          "kind": "GENERIC"
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": true
+    },
+    {
+      "id": "01a27f27-ee6a-73fc-b634-8226e81f38c4",
+      "type": "C4_DATABASE",
+      "parent_id": "01a27f27-dbf3-734f-9491-d5e7013a87be",
+      "bounds": {
+        "x": 152,
+        "y": 570,
+        "width": 210,
+        "height": 169
+      },
+      "name": "PeriodDatabase",
+      "description": "C4 database: an object of the diagram, the view of a C4Container model element",
+      "contents": {
+        "element_id": "01a27f27-ee74-73cf-a128-188abb87e880",
+        "element_class": "C4Container",
+        "model": {
+          "technology": "Android Room v3, SQLite",
+          "description": "Stores periods, symptoms, moods, and notes locally",
+          "status": "UNSET",
+          "tags": [],
+          "kind": "DATABASE"
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": true
+    },
+    {
+      "id": "01a27f27-ee8f-7608-a365-a72ff80be68a",
+      "type": "C4_CONTAINER",
+      "parent_id": "01a27f27-dbf3-734f-9491-d5e7013a87be",
+      "bounds": {
+        "x": 425,
+        "y": 182,
+        "width": 230,
+        "height": 117
+      },
+      "name": "FirebaseAuthManager",
+      "description": "C4 container: an object of the diagram, the view of a C4Container model element",
+      "contents": {
+        "element_id": "01a27f27-ee9a-7320-b078-eb3de36984ce",
+        "element_class": "C4Container",
+        "model": {
+          "technology": "Kotlin, Firebase SDK",
+          "description": "Manages user sign-in, sign-out, and active UID state",
+          "status": "UNSET",
+          "tags": [],
+          "kind": "GENERIC"
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": true
+    },
+    {
+      "id": "01a27f27-eeb7-73df-be9d-3867c54e9756",
+      "type": "C4_RELATIONSHIP",
+      "parent_id": "01a27f27-dbf3-734f-9491-d5e7013a87be",
+      "bounds": {
+        "x": -14,
+        "y": 299,
+        "width": 286,
+        "height": 86
+      },
+      "connector_ends": [
+        {
+          "x": -14,
+          "y": 299
+        },
+        {
+          "x": 257,
+          "y": 370
+        }
+      ],
+      "name": "",
+      "description": "C4 relationship: a line connecting two objects, the view of a C4Relationship model element",
+      "contents": {
+        "element_id": "01a27f27-eebb-714a-ba71-e7301a359086",
+        "element_class": "C4Relationship",
+        "label_bounds": [
+          33,
+          313,
+          179,
+          14
+        ],
+        "model": {
+          "label": "Delegates CRUD, stats, and sync",
+          "description": "",
+          "technology": "Kotlin call / Flow",
+          "direction": "FORWARD",
+          "asynchronous": false,
+          "source": "01a27f27-ee25-72f9-94ed-6b9cfcabe80a",
+          "target": "01a27f27-ee4e-74ed-89b1-8ff5f4db1775",
+          "derived_from": ""
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f27-ee1b-73ea-8733-91e7c3ddaf0e",
+        "end2_object_id": "01a27f27-ee44-73d8-8302-c72ffdd427f7"
+      }
+    },
+    {
+      "id": "01a27f27-ef2c-7040-acd5-dd73f0af0850",
+      "type": "C4_RELATIONSHIP",
+      "parent_id": "01a27f27-dbf3-734f-9491-d5e7013a87be",
+      "bounds": {
+        "x": 101,
+        "y": 219,
+        "width": 339,
+        "height": 36
+      },
+      "connector_ends": [
+        {
+          "x": 101,
+          "y": 240
+        },
+        {
+          "x": 425,
+          "y": 240
+        }
+      ],
+      "name": "",
+      "description": "C4 relationship: a line connecting two objects, the view of a C4Relationship model element",
+      "contents": {
+        "element_id": "01a27f27-ef31-775e-a824-384b59fcc044",
+        "element_class": "C4Relationship",
+        "label_bounds": [
+          155,
+          219,
+          216,
+          14
+        ],
+        "model": {
+          "label": "Reads auth state and triggers sign-in/out",
+          "description": "",
+          "technology": "StateFlow / Kotlin call",
+          "direction": "FORWARD",
+          "asynchronous": false,
+          "source": "01a27f27-ee25-72f9-94ed-6b9cfcabe80a",
+          "target": "01a27f27-ee9a-7320-b078-eb3de36984ce",
+          "derived_from": ""
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f27-ee1b-73ea-8733-91e7c3ddaf0e",
+        "end2_object_id": "01a27f27-ee8f-7608-a365-a72ff80be68a"
+      }
+    },
+    {
+      "id": "01a27f27-efa1-7291-92db-baf659fce3b0",
+      "type": "C4_RELATIONSHIP",
+      "parent_id": "01a27f27-dbf3-734f-9491-d5e7013a87be",
+      "bounds": {
+        "x": 242,
+        "y": 487,
+        "width": 187,
+        "height": 98
+      },
+      "connector_ends": [
+        {
+          "x": 257,
+          "y": 487
+        },
+        {
+          "x": 257,
+          "y": 570
+        }
+      ],
+      "name": "",
+      "description": "C4 relationship: a line connecting two objects, the view of a C4Relationship model element",
+      "contents": {
+        "element_id": "01a27f27-efa4-7447-a42c-22473db87178",
+        "element_class": "C4Relationship",
+        "label_bounds": [
+          267,
+          521,
+          162,
+          14
+        ],
+        "model": {
+          "label": "Reads and writes local entities",
+          "description": "",
+          "technology": "Room DAO",
+          "direction": "FORWARD",
+          "asynchronous": false,
+          "source": "01a27f27-ee4e-74ed-89b1-8ff5f4db1775",
+          "target": "01a27f27-ee74-73cf-a128-188abb87e880",
+          "derived_from": ""
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f27-ee44-73d8-8302-c72ffdd427f7",
+        "end2_object_id": "01a27f27-ee6a-73fc-b634-8226e81f38c4"
+      }
+    },
+    {
+      "id": "01a27f28-fa66-72dd-b361-e5c70c25ddc1",
+      "type": "C4_RELATIONSHIP",
+      "parent_id": "01a27f27-dbf3-734f-9491-d5e7013a87be",
+      "bounds": {
+        "x": 372,
+        "y": 394,
+        "width": 543,
+        "height": 226
+      },
+      "connector_ends": [
+        {
+          "x": 372,
+          "y": 415
+        },
+        {
+          "x": 900,
+          "y": 605
+        }
+      ],
+      "name": "",
+      "description": "C4 relationship: a line connecting two objects, the view of a C4Relationship model element",
+      "contents": {
+        "element_id": "01a27f28-9ef5-716b-96ad-24b39f735981",
+        "element_class": "C4Relationship",
+        "label_bounds": [
+          578,
+          394,
+          299,
+          14
+        ],
+        "model": {
+          "label": "Reads and writes cycle/log documents under users/{uid}",
+          "description": "Reads and writes cycle and daily log documents under users/{uid}",
+          "technology": "HTTPS / Cloud Firestore SDK",
+          "direction": "FORWARD",
+          "asynchronous": false,
+          "source": "01a27f27-ee4e-74ed-89b1-8ff5f4db1775",
+          "target": "01a27f27-4934-76f0-ac2f-2071e64826f4",
+          "derived_from": ""
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f27-ee44-73d8-8302-c72ffdd427f7",
+        "end2_object_id": "01a27f28-9159-7469-99c5-db3adb9e46b6"
+      }
+    },
+    {
+      "id": "01a27f28-fd7c-70bb-9779-db661aab56c7",
+      "type": "C4_RELATIONSHIP",
+      "parent_id": "01a27f27-dbf3-734f-9491-d5e7013a87be",
+      "bounds": {
+        "x": 655,
+        "y": 240,
+        "width": 385,
+        "height": 738
+      },
+      "connector_ends": [
+        {
+          "x": 655,
+          "y": 240
+        },
+        {
+          "x": 940,
+          "y": 722
+        }
+      ],
+      "name": "",
+      "description": "C4 relationship: a line connecting two objects, the view of a C4Relationship model element",
+      "contents": {
+        "element_id": "01a27f28-b71e-7748-8bbd-e969b9d27083",
+        "element_class": "C4Relationship",
+        "label_bounds": [
+          764,
+          769,
+          276,
+          14
+        ],
+        "model": {
+          "label": "Authenticates session and manages user auth state",
+          "description": "Authenticates session and manages user auth state with Firebase Auth",
+          "technology": "Firebase Auth SDK",
+          "direction": "FORWARD",
+          "asynchronous": false,
+          "source": "01a27f27-ee9a-7320-b078-eb3de36984ce",
+          "target": "01a27f27-4934-76f0-ac2f-2071e64826f4",
+          "derived_from": ""
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f27-ee8f-7608-a365-a72ff80be68a",
+        "end2_object_id": "01a27f28-9159-7469-99c5-db3adb9e46b6"
+      }
+    },
+    {
+      "id": "01a27f28-9159-7469-99c5-db3adb9e46b6",
+      "type": "C4_SYSTEM",
+      "parent_id": null,
+      "bounds": {
+        "x": 785,
+        "y": 605,
+        "width": 230,
+        "height": 117
+      },
+      "name": "Firebase Auth & Firestore",
+      "description": "C4 system: an object of the diagram, the view of a C4System model element",
+      "contents": {
+        "element_id": "01a27f27-4934-76f0-ac2f-2071e64826f4",
+        "element_class": "C4System",
+        "model": {
+          "technology": "",
+          "description": "Handles authentication and cloud backup/sync under users/{uid}",
+          "status": "UNSET",
+          "tags": [],
+          "kind": "GENERIC"
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": true
+    }
+  ]
+}

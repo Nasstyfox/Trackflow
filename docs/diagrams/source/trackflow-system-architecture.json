@@ -1,0 +1,368 @@
+{
+  "format": "SimFusion diagram content snapshot",
+  "note": "This JSON preserves the diagram objects and their properties as read from SimFusion. It is not an original Mermaid or PlantUML source file.",
+  "diagram": {
+    "id": "01a27f19-23eb-7289-b904-b2668839ed25",
+    "name": "TrackFlow System Architecture",
+    "modelType": "GENERIC",
+    "diagramType": "GENERIC",
+    "width": 1304,
+    "height": 608
+  },
+  "objects": [
+    {
+      "id": "01a27f21-bad6-72b8-8d3e-f7e0e1ab4ffd",
+      "type": "shape",
+      "parent_id": null,
+      "bounds": {
+        "x": 120,
+        "y": 300,
+        "width": 320,
+        "height": 90
+      },
+      "name": "",
+      "description": "Shape: an object of the diagram",
+      "contents": {
+        "shape": {
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"120 300 320 90\"><path d=\"M122.11,308.95c0,-4.42 3.58,-8 8,-8h299.79c4.42,0 8,3.58 8,8v72.11c0,4.42 -3.58,8 -8,8h-299.79c-4.42,0 -8,-3.58 -8,-8z\"/></svg>"
+        },
+        "text": "MainActivity & Compose Screens (Home, Calendar, History, Stats, DailyLog, Login)"
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": true,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f21-d46a-7141-a0d7-b6a8ea2f7265",
+      "type": "shape",
+      "parent_id": null,
+      "bounds": {
+        "x": 494,
+        "y": 109,
+        "width": 320,
+        "height": 90
+      },
+      "name": "",
+      "description": "Shape: an object of the diagram",
+      "contents": {
+        "shape": {
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"494.42 109.23 320 90\"><path d=\"M496.52,118.18c0,-4.42 3.58,-8 8,-8h299.79c4.42,0 8,3.58 8,8v72.11c0,4.42 -3.58,8 -8,8h-299.79c-4.42,0 -8,-3.58 -8,-8z\"/></svg>"
+        },
+        "text": "PeriodViewModel & Factory (StateFlows, CRUD, Auth state)"
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": true,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f21-df39-74ad-a5c5-d195d3ecdf8b",
+      "type": "shape",
+      "parent_id": null,
+      "bounds": {
+        "x": 927,
+        "y": -47,
+        "width": 340,
+        "height": 90
+      },
+      "name": "",
+      "description": "Shape: an object of the diagram",
+      "contents": {
+        "shape": {
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"927.36 -46.81 340 90\"><path d=\"M929.6,-37.87c0,-4.42 3.58,-8 8,-8h319.53c4.42,0 8,3.58 8,8v72.11c0,4.42 -3.58,8 -8,8h-319.53c-4.42,0 -8,-3.58 -8,-8z\"/></svg>"
+        },
+        "text": "PeriodRepository.kt (Room + Firestore Sync + Prediction/Stats)"
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": true,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f22-0587-739b-a65d-2cf973f69973",
+      "type": "shape",
+      "parent_id": null,
+      "bounds": {
+        "x": 1029,
+        "y": 291,
+        "width": 300,
+        "height": 90
+      },
+      "name": "",
+      "description": "Shape: an object of the diagram",
+      "contents": {
+        "shape": {
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"1029.24 290.84 300 90\"><path d=\"M1031.21,299.79c0,-4.42 3.58,-8 8,-8h280.05c4.42,0 8,3.58 8,8v72.11c0,4.42 -3.58,8 -8,8h-280.05c-4.42,0 -8,-3.58 -8,-8z\"/></svg>"
+        },
+        "text": "PeriodDatabase (Room v3: PeriodDao, SymptomDao, MoodDao, NoteDao)"
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": true,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f22-12ca-756e-8824-c02d6c391cf9",
+      "type": "shape",
+      "parent_id": null,
+      "bounds": {
+        "x": 939,
+        "y": 109,
+        "width": 300,
+        "height": 90
+      },
+      "name": "",
+      "description": "Shape: an object of the diagram",
+      "contents": {
+        "shape": {
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"939.4 109.23 300 90\"><path d=\"M941.37,118.18c0,-4.42 3.58,-8 8,-8h280.05c4.42,0 8,3.58 8,8v72.11c0,4.42 -3.58,8 -8,8h-280.05c-4.42,0 -8,-3.58 -8,-8z\"/></svg>"
+        },
+        "text": "FirebaseAuthManager & Firebase Auth / Cloud Firestore"
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": true,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f22-2452-7065-9f19-0986179da2a7",
+      "type": "shape",
+      "parent_id": null,
+      "bounds": {
+        "x": 554,
+        "y": 482,
+        "width": 260,
+        "height": 80
+      },
+      "name": "",
+      "description": "Shape: an object of the diagram",
+      "contents": {
+        "shape": {
+          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"554.42 481.62 260 80\"><path d=\"M556.13,490.46c0,-4.42 3.58,-8 8,-8h240.58c4.42,0 8,3.58 8,8v62.32c0,4.42 -3.58,8 -8,8h-240.58c-4.42,0 -8,-3.58 -8,-8z\"/></svg>"
+        },
+        "text": "Google Sign-In (GoogleSignInClient ID Token)"
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": true,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f22-3ef5-7786-b903-58d8485e2d0b",
+      "type": "connector",
+      "parent_id": null,
+      "bounds": {
+        "x": 440,
+        "y": 184,
+        "width": 284,
+        "height": 163
+      },
+      "connector_ends": [
+        {
+          "x": 440,
+          "y": 335
+        },
+        {
+          "x": 654,
+          "y": 199
+        }
+      ],
+      "name": "",
+      "description": "Connector: a line connecting two objects",
+      "contents": {
+        "text": "observes StateFlow / triggers events"
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": true,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f21-bad6-72b8-8d3e-f7e0e1ab4ffd",
+        "end2_object_id": "01a27f21-d46a-7141-a0d7-b6a8ea2f7265"
+      }
+    },
+    {
+      "id": "01a27f22-4092-7037-9a3c-2afd56b4a7d9",
+      "type": "connector",
+      "parent_id": null,
+      "bounds": {
+        "x": 584,
+        "y": -35,
+        "width": 358,
+        "height": 144
+      },
+      "connector_ends": [
+        {
+          "x": 654,
+          "y": 109
+        },
+        {
+          "x": 927,
+          "y": -2
+        }
+      ],
+      "name": "",
+      "description": "Connector: a line connecting two objects",
+      "contents": {
+        "text": "delegates CRUD & sync"
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": true,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f21-d46a-7141-a0d7-b6a8ea2f7265",
+        "end2_object_id": "01a27f21-df39-74ad-a5c5-d195d3ecdf8b"
+      }
+    },
+    {
+      "id": "01a27f22-430f-76a7-88d8-fa08ecd47fce",
+      "type": "connector",
+      "parent_id": null,
+      "bounds": {
+        "x": 1267,
+        "y": -2,
+        "width": 157,
+        "height": 353
+      },
+      "connector_ends": [
+        {
+          "x": 1267,
+          "y": -2
+        },
+        {
+          "x": 1327,
+          "y": 336
+        }
+      ],
+      "name": "",
+      "description": "Connector: a line connecting two objects",
+      "contents": {
+        "text": "reads/writes local tables & Flows"
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": true,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f21-df39-74ad-a5c5-d195d3ecdf8b",
+        "end2_object_id": "01a27f22-0587-739b-a65d-2cf973f69973"
+      }
+    },
+    {
+      "id": "01a27f22-44d9-7279-937f-24539b810d79",
+      "type": "connector",
+      "parent_id": null,
+      "bounds": {
+        "x": 1018,
+        "y": 38,
+        "width": 150,
+        "height": 86
+      },
+      "connector_ends": [
+        {
+          "x": 1097,
+          "y": 43
+        },
+        {
+          "x": 1089,
+          "y": 109
+        }
+      ],
+      "name": "",
+      "description": "Connector: a line connecting two objects",
+      "contents": {
+        "text": "snapshot pull & set/delete push"
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": true,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f21-df39-74ad-a5c5-d195d3ecdf8b",
+        "end2_object_id": "01a27f22-12ca-756e-8824-c02d6c391cf9"
+      }
+    },
+    {
+      "id": "01a27f22-46dc-7274-99bf-33b74f6c308b",
+      "type": "connector",
+      "parent_id": null,
+      "bounds": {
+        "x": 440,
+        "y": 356,
+        "width": 314,
+        "height": 141
+      },
+      "connector_ends": [
+        {
+          "x": 440,
+          "y": 356
+        },
+        {
+          "x": 684,
+          "y": 482
+        }
+      ],
+      "name": "",
+      "description": "Connector: a line connecting two objects",
+      "contents": {
+        "text": "ID token -> Firebase credential"
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": true,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f21-bad6-72b8-8d3e-f7e0e1ab4ffd",
+        "end2_object_id": "01a27f22-2452-7065-9f19-0986179da2a7"
+      }
+    },
+    {
+      "id": "01a27f22-4921-70bd-bb23-c88f8309fa75",
+      "type": "connector",
+      "parent_id": null,
+      "bounds": {
+        "x": 801,
+        "y": 2,
+        "width": 153,
+        "height": 168
+      },
+      "connector_ends": [
+        {
+          "x": 814,
+          "y": 154
+        },
+        {
+          "x": 939,
+          "y": 154
+        }
+      ],
+      "name": "",
+      "description": "Connector: a line connecting two objects",
+      "contents": {
+        "text": "signs in / signs out"
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": true,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f21-d46a-7141-a0d7-b6a8ea2f7265",
+        "end2_object_id": "01a27f22-12ca-756e-8824-c02d6c391cf9"
+      }
+    }
+  ]
+}

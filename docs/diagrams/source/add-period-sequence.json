@@ -1,0 +1,3052 @@
+{
+  "format": "SimFusion diagram content snapshot",
+  "note": "This JSON preserves the diagram objects and their properties as read from SimFusion. It is not an original Mermaid or PlantUML source file.",
+  "diagram": {
+    "id": "01a27f19-2963-779e-95db-58d29c960b11",
+    "name": "Add Period Sequence",
+    "modelType": "UML",
+    "diagramType": "SequenceDiagram",
+    "width": 2290,
+    "height": 147944
+  },
+  "objects": [
+    {
+      "id": "01a27f1c-2ff3-7781-a653-d7b70f7162e8",
+      "type": "UML_INTERACTION",
+      "parent_id": null,
+      "bounds": {
+        "x": 680,
+        "y": -70,
+        "width": 2290,
+        "height": 940
+      },
+      "name": "Add Period Sequence",
+      "description": "Uml interaction: a container holding other objects, the view of a Interaction model element",
+      "contents": {
+        "element_id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+        "element_class": "Interaction",
+        "model": {
+          "visibility": "public",
+          "children": [
+            {
+              "id": "01a27f1c-3031-74b0-93b0-ff73cf13b313",
+              "type": "Lifeline",
+              "name": "User",
+              "contents": {
+                "coveredBy": [
+                  {
+                    "id": "01a27f1c-32ff-7748-837b-3c68bf136c89",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "send_Log period (startDate, endDate)"
+                  },
+                  {
+                    "id": "01a27f1c-5eda-7436-a882-e80ba9eb3e33",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "receive_Show updated cycle & prediction"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-30c4-7748-bf98-c2132a51fa97",
+              "type": "Lifeline",
+              "name": "HomeScreen / AddEditPeriodDialog",
+              "contents": {
+                "coveredBy": [
+                  {
+                    "id": "01a27f1c-3339-70cf-85d3-9a318de00b48",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "receive_Log period (startDate, endDate)"
+                  },
+                  {
+                    "id": "01a27f1c-3618-70ad-8fa3-57a757799dc8",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "send_addPeriod(startDate, endDate)"
+                  },
+                  {
+                    "id": "01a27f1c-5d5e-74fb-a2c4-723fe8b24bfa",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "receive_StateFlow updated"
+                  },
+                  {
+                    "id": "01a27f1c-5eb8-736c-ae17-0bb007464815",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "send_Show updated cycle & prediction"
+                  },
+                  {
+                    "id": "01a27f1c-5fb6-7668-8510-0d7ae1452937",
+                    "type": "BehaviorExecutionSpecification",
+                    "name": ""
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-3152-76ca-bfca-607672b99c8d",
+              "type": "Lifeline",
+              "name": "PeriodViewModel",
+              "contents": {
+                "coveredBy": [
+                  {
+                    "id": "01a27f1c-3675-709d-85cb-3ea5e2e884d6",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "receive_addPeriod(startDate, endDate)"
+                  },
+                  {
+                    "id": "01a27f1c-38e9-713b-9700-8a43b655c77a",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "send_insertPeriod(PeriodEntry)"
+                  },
+                  {
+                    "id": "01a27f1c-57a8-730d-ac1d-e7a282e8f0c9",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "receive_done"
+                  },
+                  {
+                    "id": "01a27f1c-5a12-73ca-b4d0-403f0f195508",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "receive_allPeriods Flow emission"
+                  },
+                  {
+                    "id": "01a27f1c-5d23-72aa-b0d0-241384e1ed23",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "send_StateFlow updated"
+                  },
+                  {
+                    "id": "01a27f1c-64fe-7128-9024-1c550459f571",
+                    "type": "BehaviorExecutionSpecification",
+                    "name": ""
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-31a6-72d1-9971-715e5a7ba823",
+              "type": "Lifeline",
+              "name": "PeriodRepository",
+              "contents": {
+                "coveredBy": [
+                  {
+                    "id": "01a27f1c-393e-725d-92fe-0e4665afeb70",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "receive_insertPeriod(PeriodEntry)"
+                  },
+                  {
+                    "id": "01a27f1c-3b57-7167-a05b-e80a3ae0daba",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "send_getPreviousPeriod(startDate)"
+                  },
+                  {
+                    "id": "01a27f1c-3f6e-7158-8604-717e69014ee5",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "receive_previousPeriod"
+                  },
+                  {
+                    "id": "01a27f1c-40b5-731c-aa96-3c2fe9c25ea1",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "send_insert(updatedPeriod)"
+                  },
+                  {
+                    "id": "01a27f1c-4314-759f-85ae-3f95fb30ddf4",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "receive_ok"
+                  },
+                  {
+                    "id": "01a27f1c-45b0-75cc-83b1-2f0e3fddd5f1",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "send_currentUser?.uid"
+                  },
+                  {
+                    "id": "01a27f1c-511b-7111-b33f-ea1aef6ca09f",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "send_document(id).set(updatedPeriod.toMap())"
+                  },
+                  {
+                    "id": "01a27f1c-5309-7434-9694-536c67d8c5da",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "receive_ack"
+                  },
+                  {
+                    "id": "01a27f1c-5446-7443-82ce-c69435ee7b5b",
+                    "type": "CombinedFragment",
+                    "name": ""
+                  },
+                  {
+                    "id": "01a27f1c-5754-777d-829d-63b2f9ae9b35",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "send_done"
+                  },
+                  {
+                    "id": "01a27f1c-6a1a-71ee-82ab-cbe2b48e2714",
+                    "type": "BehaviorExecutionSpecification",
+                    "name": ""
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-31ec-737d-82f1-28bb8c528461",
+              "type": "Lifeline",
+              "name": "Room (PeriodDao)",
+              "contents": {
+                "coveredBy": [
+                  {
+                    "id": "01a27f1c-3c1c-7070-a118-92165f9a90c6",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "receive_getPreviousPeriod(startDate)"
+                  },
+                  {
+                    "id": "01a27f1c-3f37-745c-84da-8735831af7f0",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "send_previousPeriod"
+                  },
+                  {
+                    "id": "01a27f1c-40db-745d-8a14-6478c06e4298",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "receive_insert(updatedPeriod)"
+                  },
+                  {
+                    "id": "01a27f1c-42d5-7013-b056-f5cd855d8474",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "send_ok"
+                  },
+                  {
+                    "id": "01a27f1c-59c5-74f3-8657-6ddd96ef6b58",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "send_allPeriods Flow emission"
+                  },
+                  {
+                    "id": "01a27f1c-6c84-72ac-9c78-132b3320b268",
+                    "type": "BehaviorExecutionSpecification",
+                    "name": ""
+                  },
+                  {
+                    "id": "01a27f1c-6f82-718c-b68b-9ef8d632e025",
+                    "type": "BehaviorExecutionSpecification",
+                    "name": ""
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-322e-73b9-9479-de265876dad5",
+              "type": "Lifeline",
+              "name": "FirebaseAuth",
+              "contents": {
+                "coveredBy": [
+                  {
+                    "id": "01a27f1c-4607-7264-9eec-84d0846a4d1f",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "receive_currentUser?.uid"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-4748-718f-b7fa-276367cd1aad",
+              "type": "Lifeline",
+              "name": "Firestore",
+              "contents": {
+                "coveredBy": [
+                  {
+                    "id": "01a27f1c-515e-77ca-95bd-d6e4d2ff1b29",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "receive_document(id).set(updatedPeriod.toMap())"
+                  },
+                  {
+                    "id": "01a27f1c-52df-72d9-bfbc-0284b8e8a11b",
+                    "type": "MessageOccurrenceSpecification",
+                    "name": "send_ack"
+                  },
+                  {
+                    "id": "01a27f1c-5446-7443-82ce-c69435ee7b5b",
+                    "type": "CombinedFragment",
+                    "name": ""
+                  },
+                  {
+                    "id": "01a27f1c-7465-7448-b13f-a95d106d13fb",
+                    "type": "BehaviorExecutionSpecification",
+                    "name": ""
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-32ff-7748-837b-3c68bf136c89",
+              "type": "MessageOccurrenceSpecification",
+              "name": "send_Log period (startDate, endDate)",
+              "contents": {
+                "message": {
+                  "id": "01a27f1c-327f-755d-97f3-00991c80193c",
+                  "type": "Message",
+                  "name": "Log period (startDate, endDate)"
+                },
+                "covered": [
+                  {
+                    "id": "01a27f1c-3031-74b0-93b0-ff73cf13b313",
+                    "type": "Lifeline",
+                    "name": "User"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-3339-70cf-85d3-9a318de00b48",
+              "type": "MessageOccurrenceSpecification",
+              "name": "receive_Log period (startDate, endDate)",
+              "contents": {
+                "message": {
+                  "id": "01a27f1c-327f-755d-97f3-00991c80193c",
+                  "type": "Message",
+                  "name": "Log period (startDate, endDate)"
+                },
+                "covered": [
+                  {
+                    "id": "01a27f1c-30c4-7748-bf98-c2132a51fa97",
+                    "type": "Lifeline",
+                    "name": "HomeScreen / AddEditPeriodDialog"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-3618-70ad-8fa3-57a757799dc8",
+              "type": "MessageOccurrenceSpecification",
+              "name": "send_addPeriod(startDate, endDate)",
+              "contents": {
+                "message": {
+                  "id": "01a27f1c-3479-7558-b8e2-f09fb59f6907",
+                  "type": "Message",
+                  "name": "addPeriod(startDate, endDate)"
+                },
+                "covered": [
+                  {
+                    "id": "01a27f1c-30c4-7748-bf98-c2132a51fa97",
+                    "type": "Lifeline",
+                    "name": "HomeScreen / AddEditPeriodDialog"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-3675-709d-85cb-3ea5e2e884d6",
+              "type": "MessageOccurrenceSpecification",
+              "name": "receive_addPeriod(startDate, endDate)",
+              "contents": {
+                "message": {
+                  "id": "01a27f1c-3479-7558-b8e2-f09fb59f6907",
+                  "type": "Message",
+                  "name": "addPeriod(startDate, endDate)"
+                },
+                "covered": [
+                  {
+                    "id": "01a27f1c-3152-76ca-bfca-607672b99c8d",
+                    "type": "Lifeline",
+                    "name": "PeriodViewModel"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-38e9-713b-9700-8a43b655c77a",
+              "type": "MessageOccurrenceSpecification",
+              "name": "send_insertPeriod(PeriodEntry)",
+              "contents": {
+                "message": {
+                  "id": "01a27f1c-378d-76b1-a642-cc26b08ce22c",
+                  "type": "Message",
+                  "name": "insertPeriod(PeriodEntry)"
+                },
+                "covered": [
+                  {
+                    "id": "01a27f1c-3152-76ca-bfca-607672b99c8d",
+                    "type": "Lifeline",
+                    "name": "PeriodViewModel"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-40b5-731c-aa96-3c2fe9c25ea1",
+              "type": "MessageOccurrenceSpecification",
+              "name": "send_insert(updatedPeriod)",
+              "contents": {
+                "message": {
+                  "id": "01a27f1c-3ff5-7413-a017-953e0bc0366c",
+                  "type": "Message",
+                  "name": "insert(updatedPeriod)"
+                },
+                "covered": [
+                  {
+                    "id": "01a27f1c-31a6-72d1-9971-715e5a7ba823",
+                    "type": "Lifeline",
+                    "name": "PeriodRepository"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-40db-745d-8a14-6478c06e4298",
+              "type": "MessageOccurrenceSpecification",
+              "name": "receive_insert(updatedPeriod)",
+              "contents": {
+                "message": {
+                  "id": "01a27f1c-3ff5-7413-a017-953e0bc0366c",
+                  "type": "Message",
+                  "name": "insert(updatedPeriod)"
+                },
+                "covered": [
+                  {
+                    "id": "01a27f1c-31ec-737d-82f1-28bb8c528461",
+                    "type": "Lifeline",
+                    "name": "Room (PeriodDao)"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-42d5-7013-b056-f5cd855d8474",
+              "type": "MessageOccurrenceSpecification",
+              "name": "send_ok",
+              "contents": {
+                "message": {
+                  "id": "01a27f1c-41b7-74f1-8e34-4e38e0a4fc28",
+                  "type": "Message",
+                  "name": "ok"
+                },
+                "covered": [
+                  {
+                    "id": "01a27f1c-31ec-737d-82f1-28bb8c528461",
+                    "type": "Lifeline",
+                    "name": "Room (PeriodDao)"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-4314-759f-85ae-3f95fb30ddf4",
+              "type": "MessageOccurrenceSpecification",
+              "name": "receive_ok",
+              "contents": {
+                "message": {
+                  "id": "01a27f1c-41b7-74f1-8e34-4e38e0a4fc28",
+                  "type": "Message",
+                  "name": "ok"
+                },
+                "covered": [
+                  {
+                    "id": "01a27f1c-31a6-72d1-9971-715e5a7ba823",
+                    "type": "Lifeline",
+                    "name": "PeriodRepository"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-5446-7443-82ce-c69435ee7b5b",
+              "type": "CombinedFragment",
+              "name": "",
+              "contents": {
+                "covered": [
+                  {
+                    "id": "01a27f1c-31a6-72d1-9971-715e5a7ba823",
+                    "type": "Lifeline",
+                    "name": "PeriodRepository"
+                  },
+                  {
+                    "id": "01a27f1c-4748-718f-b7fa-276367cd1aad",
+                    "type": "Lifeline",
+                    "name": "Firestore"
+                  }
+                ],
+                "interactionOperator": "alt",
+                "operands": [
+                  {
+                    "id": "01a27f1c-5482-731f-aead-3545ae1b0409",
+                    "guard": "signed in"
+                  },
+                  {
+                    "id": "01a27f1c-5486-74ba-9c9e-c75bd10131fc",
+                    "guard": ""
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-57a8-730d-ac1d-e7a282e8f0c9",
+              "type": "MessageOccurrenceSpecification",
+              "name": "receive_done",
+              "contents": {
+                "message": {
+                  "id": "01a27f1c-55d5-757f-ab0d-62fb29fb0c48",
+                  "type": "Message",
+                  "name": "done"
+                },
+                "covered": [
+                  {
+                    "id": "01a27f1c-3152-76ca-bfca-607672b99c8d",
+                    "type": "Lifeline",
+                    "name": "PeriodViewModel"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-5a12-73ca-b4d0-403f0f195508",
+              "type": "MessageOccurrenceSpecification",
+              "name": "receive_allPeriods Flow emission",
+              "contents": {
+                "message": {
+                  "id": "01a27f1c-5886-749c-b983-2387f232a7cb",
+                  "type": "Message",
+                  "name": "allPeriods Flow emission"
+                },
+                "covered": [
+                  {
+                    "id": "01a27f1c-3152-76ca-bfca-607672b99c8d",
+                    "type": "Lifeline",
+                    "name": "PeriodViewModel"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-5d23-72aa-b0d0-241384e1ed23",
+              "type": "MessageOccurrenceSpecification",
+              "name": "send_StateFlow updated",
+              "contents": {
+                "message": {
+                  "id": "01a27f1c-5b0c-72fa-b881-b7f7ba8d98e4",
+                  "type": "Message",
+                  "name": "StateFlow updated"
+                },
+                "covered": [
+                  {
+                    "id": "01a27f1c-3152-76ca-bfca-607672b99c8d",
+                    "type": "Lifeline",
+                    "name": "PeriodViewModel"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-5d5e-74fb-a2c4-723fe8b24bfa",
+              "type": "MessageOccurrenceSpecification",
+              "name": "receive_StateFlow updated",
+              "contents": {
+                "message": {
+                  "id": "01a27f1c-5b0c-72fa-b881-b7f7ba8d98e4",
+                  "type": "Message",
+                  "name": "StateFlow updated"
+                },
+                "covered": [
+                  {
+                    "id": "01a27f1c-30c4-7748-bf98-c2132a51fa97",
+                    "type": "Lifeline",
+                    "name": "HomeScreen / AddEditPeriodDialog"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-5eb8-736c-ae17-0bb007464815",
+              "type": "MessageOccurrenceSpecification",
+              "name": "send_Show updated cycle & prediction",
+              "contents": {
+                "message": {
+                  "id": "01a27f1c-5dfe-76ad-bef8-f4507476e34a",
+                  "type": "Message",
+                  "name": "Show updated cycle & prediction"
+                },
+                "covered": [
+                  {
+                    "id": "01a27f1c-30c4-7748-bf98-c2132a51fa97",
+                    "type": "Lifeline",
+                    "name": "HomeScreen / AddEditPeriodDialog"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-5eda-7436-a882-e80ba9eb3e33",
+              "type": "MessageOccurrenceSpecification",
+              "name": "receive_Show updated cycle & prediction",
+              "contents": {
+                "message": {
+                  "id": "01a27f1c-5dfe-76ad-bef8-f4507476e34a",
+                  "type": "Message",
+                  "name": "Show updated cycle & prediction"
+                },
+                "covered": [
+                  {
+                    "id": "01a27f1c-3031-74b0-93b0-ff73cf13b313",
+                    "type": "Lifeline",
+                    "name": "User"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-5fb6-7668-8510-0d7ae1452937",
+              "type": "BehaviorExecutionSpecification",
+              "name": "",
+              "contents": {
+                "covered": [
+                  {
+                    "id": "01a27f1c-30c4-7748-bf98-c2132a51fa97",
+                    "type": "Lifeline",
+                    "name": "HomeScreen / AddEditPeriodDialog"
+                  }
+                ],
+                "start": {
+                  "id": "01a27f1c-3339-70cf-85d3-9a318de00b48",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "receive_Log period (startDate, endDate)"
+                },
+                "finish": {
+                  "id": "01a27f1c-5eb8-736c-ae17-0bb007464815",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "send_Show updated cycle & prediction"
+                }
+              }
+            },
+            {
+              "id": "01a27f1c-64fe-7128-9024-1c550459f571",
+              "type": "BehaviorExecutionSpecification",
+              "name": "",
+              "contents": {
+                "covered": [
+                  {
+                    "id": "01a27f1c-3152-76ca-bfca-607672b99c8d",
+                    "type": "Lifeline",
+                    "name": "PeriodViewModel"
+                  }
+                ],
+                "start": {
+                  "id": "01a27f1c-3675-709d-85cb-3ea5e2e884d6",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "receive_addPeriod(startDate, endDate)"
+                },
+                "finish": {
+                  "id": "01a27f1c-5d23-72aa-b0d0-241384e1ed23",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "send_StateFlow updated"
+                }
+              }
+            },
+            {
+              "id": "01a27f1c-6a1a-71ee-82ab-cbe2b48e2714",
+              "type": "BehaviorExecutionSpecification",
+              "name": "",
+              "contents": {
+                "covered": [
+                  {
+                    "id": "01a27f1c-31a6-72d1-9971-715e5a7ba823",
+                    "type": "Lifeline",
+                    "name": "PeriodRepository"
+                  }
+                ],
+                "start": {
+                  "id": "01a27f1c-393e-725d-92fe-0e4665afeb70",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "receive_insertPeriod(PeriodEntry)"
+                },
+                "finish": {
+                  "id": "01a27f1c-5754-777d-829d-63b2f9ae9b35",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "send_done"
+                }
+              }
+            },
+            {
+              "id": "01a27f1c-6c84-72ac-9c78-132b3320b268",
+              "type": "BehaviorExecutionSpecification",
+              "name": "",
+              "contents": {
+                "covered": [
+                  {
+                    "id": "01a27f1c-31ec-737d-82f1-28bb8c528461",
+                    "type": "Lifeline",
+                    "name": "Room (PeriodDao)"
+                  }
+                ],
+                "start": {
+                  "id": "01a27f1c-3c1c-7070-a118-92165f9a90c6",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "receive_getPreviousPeriod(startDate)"
+                },
+                "finish": {
+                  "id": "01a27f1c-3f37-745c-84da-8735831af7f0",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "send_previousPeriod"
+                }
+              }
+            },
+            {
+              "id": "01a27f1c-6f82-718c-b68b-9ef8d632e025",
+              "type": "BehaviorExecutionSpecification",
+              "name": "",
+              "contents": {
+                "covered": [
+                  {
+                    "id": "01a27f1c-31ec-737d-82f1-28bb8c528461",
+                    "type": "Lifeline",
+                    "name": "Room (PeriodDao)"
+                  }
+                ],
+                "start": {
+                  "id": "01a27f1c-40db-745d-8a14-6478c06e4298",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "receive_insert(updatedPeriod)"
+                },
+                "finish": {
+                  "id": "01a27f1c-42d5-7013-b056-f5cd855d8474",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "send_ok"
+                }
+              }
+            },
+            {
+              "id": "01a27f1c-7465-7448-b13f-a95d106d13fb",
+              "type": "BehaviorExecutionSpecification",
+              "name": "",
+              "contents": {
+                "covered": [
+                  {
+                    "id": "01a27f1c-4748-718f-b7fa-276367cd1aad",
+                    "type": "Lifeline",
+                    "name": "Firestore"
+                  }
+                ],
+                "start": {
+                  "id": "01a27f1c-515e-77ca-95bd-d6e4d2ff1b29",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "receive_document(id).set(updatedPeriod.toMap())"
+                },
+                "finish": {
+                  "id": "01a27f1c-52df-72d9-bfbc-0284b8e8a11b",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "send_ack"
+                }
+              }
+            },
+            {
+              "id": "01a27f1c-3f37-745c-84da-8735831af7f0",
+              "type": "MessageOccurrenceSpecification",
+              "name": "send_previousPeriod",
+              "contents": {
+                "message": {
+                  "id": "01a27f1c-3e61-7742-adfd-edf7346a9c04",
+                  "type": "Message",
+                  "name": "previousPeriod"
+                },
+                "covered": [
+                  {
+                    "id": "01a27f1c-31ec-737d-82f1-28bb8c528461",
+                    "type": "Lifeline",
+                    "name": "Room (PeriodDao)"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-3f6e-7158-8604-717e69014ee5",
+              "type": "MessageOccurrenceSpecification",
+              "name": "receive_previousPeriod",
+              "contents": {
+                "message": {
+                  "id": "01a27f1c-3e61-7742-adfd-edf7346a9c04",
+                  "type": "Message",
+                  "name": "previousPeriod"
+                },
+                "covered": [
+                  {
+                    "id": "01a27f1c-31a6-72d1-9971-715e5a7ba823",
+                    "type": "Lifeline",
+                    "name": "PeriodRepository"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-393e-725d-92fe-0e4665afeb70",
+              "type": "MessageOccurrenceSpecification",
+              "name": "receive_insertPeriod(PeriodEntry)",
+              "contents": {
+                "message": {
+                  "id": "01a27f1c-378d-76b1-a642-cc26b08ce22c",
+                  "type": "Message",
+                  "name": "insertPeriod(PeriodEntry)"
+                },
+                "covered": [
+                  {
+                    "id": "01a27f1c-31a6-72d1-9971-715e5a7ba823",
+                    "type": "Lifeline",
+                    "name": "PeriodRepository"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-3b57-7167-a05b-e80a3ae0daba",
+              "type": "MessageOccurrenceSpecification",
+              "name": "send_getPreviousPeriod(startDate)",
+              "contents": {
+                "message": {
+                  "id": "01a27f1c-3a30-71af-b235-c5378fab19c2",
+                  "type": "Message",
+                  "name": "getPreviousPeriod(startDate)"
+                },
+                "covered": [
+                  {
+                    "id": "01a27f1c-31a6-72d1-9971-715e5a7ba823",
+                    "type": "Lifeline",
+                    "name": "PeriodRepository"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-3c1c-7070-a118-92165f9a90c6",
+              "type": "MessageOccurrenceSpecification",
+              "name": "receive_getPreviousPeriod(startDate)",
+              "contents": {
+                "message": {
+                  "id": "01a27f1c-3a30-71af-b235-c5378fab19c2",
+                  "type": "Message",
+                  "name": "getPreviousPeriod(startDate)"
+                },
+                "covered": [
+                  {
+                    "id": "01a27f1c-31ec-737d-82f1-28bb8c528461",
+                    "type": "Lifeline",
+                    "name": "Room (PeriodDao)"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-52df-72d9-bfbc-0284b8e8a11b",
+              "type": "MessageOccurrenceSpecification",
+              "name": "send_ack",
+              "contents": {
+                "message": {
+                  "id": "01a27f1c-521d-741f-97d1-95cb318d32e9",
+                  "type": "Message",
+                  "name": "ack"
+                },
+                "covered": [
+                  {
+                    "id": "01a27f1c-4748-718f-b7fa-276367cd1aad",
+                    "type": "Lifeline",
+                    "name": "Firestore"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-515e-77ca-95bd-d6e4d2ff1b29",
+              "type": "MessageOccurrenceSpecification",
+              "name": "receive_document(id).set(updatedPeriod.toMap())",
+              "contents": {
+                "message": {
+                  "id": "01a27f1c-47e8-751f-ba4a-a6a9ae65837c",
+                  "type": "Message",
+                  "name": "document(id).set(updatedPeriod.toMap())"
+                },
+                "covered": [
+                  {
+                    "id": "01a27f1c-4748-718f-b7fa-276367cd1aad",
+                    "type": "Lifeline",
+                    "name": "Firestore"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-327f-755d-97f3-00991c80193c",
+              "type": "Message",
+              "name": "Log period (startDate, endDate)",
+              "contents": {
+                "interaction": {
+                  "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+                  "type": "Interaction",
+                  "name": "Add Period Sequence"
+                },
+                "messageSort": "synchCall",
+                "receiveEvent": {
+                  "id": "01a27f1c-3339-70cf-85d3-9a318de00b48",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "receive_Log period (startDate, endDate)"
+                },
+                "sendEvent": {
+                  "id": "01a27f1c-32ff-7748-837b-3c68bf136c89",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "send_Log period (startDate, endDate)"
+                },
+                "label": "Log period (startDate, endDate)",
+                "send_lifeline": "User",
+                "receive_lifeline": "HomeScreen / AddEditPeriodDialog"
+              }
+            },
+            {
+              "id": "01a27f1c-3479-7558-b8e2-f09fb59f6907",
+              "type": "Message",
+              "name": "addPeriod(startDate, endDate)",
+              "contents": {
+                "interaction": {
+                  "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+                  "type": "Interaction",
+                  "name": "Add Period Sequence"
+                },
+                "messageSort": "synchCall",
+                "receiveEvent": {
+                  "id": "01a27f1c-3675-709d-85cb-3ea5e2e884d6",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "receive_addPeriod(startDate, endDate)"
+                },
+                "sendEvent": {
+                  "id": "01a27f1c-3618-70ad-8fa3-57a757799dc8",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "send_addPeriod(startDate, endDate)"
+                },
+                "label": "addPeriod(startDate, endDate)",
+                "send_lifeline": "HomeScreen / AddEditPeriodDialog",
+                "receive_lifeline": "PeriodViewModel"
+              }
+            },
+            {
+              "id": "01a27f1c-378d-76b1-a642-cc26b08ce22c",
+              "type": "Message",
+              "name": "insertPeriod(PeriodEntry)",
+              "contents": {
+                "interaction": {
+                  "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+                  "type": "Interaction",
+                  "name": "Add Period Sequence"
+                },
+                "messageSort": "synchCall",
+                "receiveEvent": {
+                  "id": "01a27f1c-393e-725d-92fe-0e4665afeb70",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "receive_insertPeriod(PeriodEntry)"
+                },
+                "sendEvent": {
+                  "id": "01a27f1c-38e9-713b-9700-8a43b655c77a",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "send_insertPeriod(PeriodEntry)"
+                },
+                "label": "insertPeriod(PeriodEntry)",
+                "send_lifeline": "PeriodViewModel",
+                "receive_lifeline": "PeriodRepository"
+              }
+            },
+            {
+              "id": "01a27f1c-3a30-71af-b235-c5378fab19c2",
+              "type": "Message",
+              "name": "getPreviousPeriod(startDate)",
+              "contents": {
+                "interaction": {
+                  "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+                  "type": "Interaction",
+                  "name": "Add Period Sequence"
+                },
+                "messageSort": "synchCall",
+                "receiveEvent": {
+                  "id": "01a27f1c-3c1c-7070-a118-92165f9a90c6",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "receive_getPreviousPeriod(startDate)"
+                },
+                "sendEvent": {
+                  "id": "01a27f1c-3b57-7167-a05b-e80a3ae0daba",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "send_getPreviousPeriod(startDate)"
+                },
+                "label": "getPreviousPeriod(startDate)",
+                "send_lifeline": "PeriodRepository",
+                "receive_lifeline": "Room (PeriodDao)"
+              }
+            },
+            {
+              "id": "01a27f1c-3e61-7742-adfd-edf7346a9c04",
+              "type": "Message",
+              "name": "previousPeriod",
+              "contents": {
+                "interaction": {
+                  "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+                  "type": "Interaction",
+                  "name": "Add Period Sequence"
+                },
+                "messageSort": "reply",
+                "receiveEvent": {
+                  "id": "01a27f1c-3f6e-7158-8604-717e69014ee5",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "receive_previousPeriod"
+                },
+                "sendEvent": {
+                  "id": "01a27f1c-3f37-745c-84da-8735831af7f0",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "send_previousPeriod"
+                },
+                "label": "previousPeriod",
+                "send_lifeline": "Room (PeriodDao)",
+                "receive_lifeline": "PeriodRepository"
+              }
+            },
+            {
+              "id": "01a27f1c-3ff5-7413-a017-953e0bc0366c",
+              "type": "Message",
+              "name": "insert(updatedPeriod)",
+              "contents": {
+                "interaction": {
+                  "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+                  "type": "Interaction",
+                  "name": "Add Period Sequence"
+                },
+                "messageSort": "synchCall",
+                "receiveEvent": {
+                  "id": "01a27f1c-40db-745d-8a14-6478c06e4298",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "receive_insert(updatedPeriod)"
+                },
+                "sendEvent": {
+                  "id": "01a27f1c-40b5-731c-aa96-3c2fe9c25ea1",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "send_insert(updatedPeriod)"
+                },
+                "label": "insert(updatedPeriod)",
+                "send_lifeline": "PeriodRepository",
+                "receive_lifeline": "Room (PeriodDao)"
+              }
+            },
+            {
+              "id": "01a27f1c-41b7-74f1-8e34-4e38e0a4fc28",
+              "type": "Message",
+              "name": "ok",
+              "contents": {
+                "interaction": {
+                  "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+                  "type": "Interaction",
+                  "name": "Add Period Sequence"
+                },
+                "messageSort": "reply",
+                "receiveEvent": {
+                  "id": "01a27f1c-4314-759f-85ae-3f95fb30ddf4",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "receive_ok"
+                },
+                "sendEvent": {
+                  "id": "01a27f1c-42d5-7013-b056-f5cd855d8474",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "send_ok"
+                },
+                "label": "ok",
+                "send_lifeline": "Room (PeriodDao)",
+                "receive_lifeline": "PeriodRepository"
+              }
+            },
+            {
+              "id": "01a27f1c-443b-7696-a419-65b5a90af2ca",
+              "type": "Message",
+              "name": "currentUser?.uid",
+              "contents": {
+                "interaction": {
+                  "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+                  "type": "Interaction",
+                  "name": "Add Period Sequence"
+                },
+                "messageSort": "synchCall",
+                "receiveEvent": {
+                  "id": "01a27f1c-4607-7264-9eec-84d0846a4d1f",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "receive_currentUser?.uid"
+                },
+                "sendEvent": {
+                  "id": "01a27f1c-45b0-75cc-83b1-2f0e3fddd5f1",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "send_currentUser?.uid"
+                },
+                "label": "currentUser?.uid",
+                "send_lifeline": "PeriodRepository",
+                "receive_lifeline": "FirebaseAuth"
+              }
+            },
+            {
+              "id": "01a27f1c-47e8-751f-ba4a-a6a9ae65837c",
+              "type": "Message",
+              "name": "document(id).set(updatedPeriod.toMap())",
+              "contents": {
+                "interaction": {
+                  "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+                  "type": "Interaction",
+                  "name": "Add Period Sequence"
+                },
+                "messageSort": "synchCall",
+                "receiveEvent": {
+                  "id": "01a27f1c-515e-77ca-95bd-d6e4d2ff1b29",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "receive_document(id).set(updatedPeriod.toMap())"
+                },
+                "sendEvent": {
+                  "id": "01a27f1c-511b-7111-b33f-ea1aef6ca09f",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "send_document(id).set(updatedPeriod.toMap())"
+                },
+                "label": "document(id).set(updatedPeriod.toMap())",
+                "send_lifeline": "PeriodRepository",
+                "receive_lifeline": "Firestore"
+              }
+            },
+            {
+              "id": "01a27f1c-521d-741f-97d1-95cb318d32e9",
+              "type": "Message",
+              "name": "ack",
+              "contents": {
+                "interaction": {
+                  "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+                  "type": "Interaction",
+                  "name": "Add Period Sequence"
+                },
+                "messageSort": "reply",
+                "receiveEvent": {
+                  "id": "01a27f1c-5309-7434-9694-536c67d8c5da",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "receive_ack"
+                },
+                "sendEvent": {
+                  "id": "01a27f1c-52df-72d9-bfbc-0284b8e8a11b",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "send_ack"
+                },
+                "label": "ack",
+                "send_lifeline": "Firestore",
+                "receive_lifeline": "PeriodRepository"
+              }
+            },
+            {
+              "id": "01a27f1c-55d5-757f-ab0d-62fb29fb0c48",
+              "type": "Message",
+              "name": "done",
+              "contents": {
+                "interaction": {
+                  "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+                  "type": "Interaction",
+                  "name": "Add Period Sequence"
+                },
+                "messageSort": "reply",
+                "receiveEvent": {
+                  "id": "01a27f1c-57a8-730d-ac1d-e7a282e8f0c9",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "receive_done"
+                },
+                "sendEvent": {
+                  "id": "01a27f1c-5754-777d-829d-63b2f9ae9b35",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "send_done"
+                },
+                "label": "done",
+                "send_lifeline": "PeriodRepository",
+                "receive_lifeline": "PeriodViewModel"
+              }
+            },
+            {
+              "id": "01a27f1c-5886-749c-b983-2387f232a7cb",
+              "type": "Message",
+              "name": "allPeriods Flow emission",
+              "contents": {
+                "interaction": {
+                  "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+                  "type": "Interaction",
+                  "name": "Add Period Sequence"
+                },
+                "messageSort": "reply",
+                "receiveEvent": {
+                  "id": "01a27f1c-5a12-73ca-b4d0-403f0f195508",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "receive_allPeriods Flow emission"
+                },
+                "sendEvent": {
+                  "id": "01a27f1c-59c5-74f3-8657-6ddd96ef6b58",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "send_allPeriods Flow emission"
+                },
+                "label": "allPeriods Flow emission",
+                "send_lifeline": "Room (PeriodDao)",
+                "receive_lifeline": "PeriodViewModel"
+              }
+            },
+            {
+              "id": "01a27f1c-5b0c-72fa-b881-b7f7ba8d98e4",
+              "type": "Message",
+              "name": "StateFlow updated",
+              "contents": {
+                "interaction": {
+                  "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+                  "type": "Interaction",
+                  "name": "Add Period Sequence"
+                },
+                "messageSort": "reply",
+                "receiveEvent": {
+                  "id": "01a27f1c-5d5e-74fb-a2c4-723fe8b24bfa",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "receive_StateFlow updated"
+                },
+                "sendEvent": {
+                  "id": "01a27f1c-5d23-72aa-b0d0-241384e1ed23",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "send_StateFlow updated"
+                },
+                "label": "StateFlow updated",
+                "send_lifeline": "PeriodViewModel",
+                "receive_lifeline": "HomeScreen / AddEditPeriodDialog"
+              }
+            },
+            {
+              "id": "01a27f1c-5dfe-76ad-bef8-f4507476e34a",
+              "type": "Message",
+              "name": "Show updated cycle & prediction",
+              "contents": {
+                "interaction": {
+                  "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+                  "type": "Interaction",
+                  "name": "Add Period Sequence"
+                },
+                "messageSort": "reply",
+                "receiveEvent": {
+                  "id": "01a27f1c-5eda-7436-a882-e80ba9eb3e33",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "receive_Show updated cycle & prediction"
+                },
+                "sendEvent": {
+                  "id": "01a27f1c-5eb8-736c-ae17-0bb007464815",
+                  "type": "MessageOccurrenceSpecification",
+                  "name": "send_Show updated cycle & prediction"
+                },
+                "label": "Show updated cycle & prediction",
+                "send_lifeline": "HomeScreen / AddEditPeriodDialog",
+                "receive_lifeline": "User"
+              }
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-3008-7531-b494-82bf739f8255",
+      "type": "UML_LIFELINE",
+      "parent_id": "01a27f1c-2ff3-7781-a653-d7b70f7162e8",
+      "bounds": {
+        "x": 720,
+        "y": 0,
+        "width": 29,
+        "height": 830
+      },
+      "name": "User",
+      "description": "Uml lifeline: a container holding other objects, the view of a Lifeline model element",
+      "contents": {
+        "element_id": "01a27f1c-3031-74b0-93b0-ff73cf13b313",
+        "element_class": "Lifeline",
+        "head": "actor",
+        "model": {
+          "coveredBy": [
+            {
+              "id": "01a27f1c-32ff-7748-837b-3c68bf136c89",
+              "type": "MessageOccurrenceSpecification",
+              "name": "send_Log period (startDate, endDate)"
+            },
+            {
+              "id": "01a27f1c-5eda-7436-a882-e80ba9eb3e33",
+              "type": "MessageOccurrenceSpecification",
+              "name": "receive_Show updated cycle & prediction"
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-300a-7382-9521-a15aff30ea42",
+      "type": "UML_LIFELINE_HEAD",
+      "parent_id": "01a27f1c-3008-7531-b494-82bf739f8255",
+      "bounds": {
+        "x": 720,
+        "y": 0,
+        "width": 30,
+        "height": 70
+      },
+      "name": "",
+      "description": "Uml lifeline head: an object of the diagram",
+      "contents": {},
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-301e-774f-b971-5101ff550ee9",
+      "type": "UML_LIFELINE_LINE",
+      "parent_id": "01a27f1c-3008-7531-b494-82bf739f8255",
+      "bounds": {
+        "x": 735,
+        "y": 69,
+        "width": 0,
+        "height": 761
+      },
+      "connector_ends": [
+        {
+          "x": 735,
+          "y": 69
+        },
+        {
+          "x": 735,
+          "y": 830
+        }
+      ],
+      "name": "",
+      "description": "Uml lifeline line: a line connecting two objects",
+      "contents": {},
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-309b-7351-a64c-dd577838cc7a",
+      "type": "UML_LIFELINE",
+      "parent_id": "01a27f1c-2ff3-7781-a653-d7b70f7162e8",
+      "bounds": {
+        "x": 970,
+        "y": 0,
+        "width": 231,
+        "height": 830
+      },
+      "name": "HomeScreen / AddEditPeriodDialog",
+      "description": "Uml lifeline: a container holding other objects, the view of a Lifeline model element",
+      "contents": {
+        "element_id": "01a27f1c-30c4-7748-bf98-c2132a51fa97",
+        "element_class": "Lifeline",
+        "head": "box",
+        "model": {
+          "coveredBy": [
+            {
+              "id": "01a27f1c-3339-70cf-85d3-9a318de00b48",
+              "type": "MessageOccurrenceSpecification",
+              "name": "receive_Log period (startDate, endDate)"
+            },
+            {
+              "id": "01a27f1c-3618-70ad-8fa3-57a757799dc8",
+              "type": "MessageOccurrenceSpecification",
+              "name": "send_addPeriod(startDate, endDate)"
+            },
+            {
+              "id": "01a27f1c-5d5e-74fb-a2c4-723fe8b24bfa",
+              "type": "MessageOccurrenceSpecification",
+              "name": "receive_StateFlow updated"
+            },
+            {
+              "id": "01a27f1c-5eb8-736c-ae17-0bb007464815",
+              "type": "MessageOccurrenceSpecification",
+              "name": "send_Show updated cycle & prediction"
+            },
+            {
+              "id": "01a27f1c-5fb6-7668-8510-0d7ae1452937",
+              "type": "BehaviorExecutionSpecification",
+              "name": ""
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-30a7-75b9-b097-a4aeda08c7d2",
+      "type": "UML_LIFELINE_HEAD",
+      "parent_id": "01a27f1c-309b-7351-a64c-dd577838cc7a",
+      "bounds": {
+        "x": 970,
+        "y": 0,
+        "width": 231,
+        "height": 90
+      },
+      "name": "",
+      "description": "Uml lifeline head: an object of the diagram",
+      "contents": {},
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-30b9-7435-8542-74fe913b2705",
+      "type": "UML_LIFELINE_LINE",
+      "parent_id": "01a27f1c-309b-7351-a64c-dd577838cc7a",
+      "bounds": {
+        "x": 1085,
+        "y": 90,
+        "width": 0,
+        "height": 740
+      },
+      "connector_ends": [
+        {
+          "x": 1085,
+          "y": 90
+        },
+        {
+          "x": 1085,
+          "y": 830
+        }
+      ],
+      "name": "",
+      "description": "Uml lifeline line: a line connecting two objects",
+      "contents": {},
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-5f72-708a-9e72-be10fe117a4e",
+      "type": "UML_BEHAVIOR_EXECUTION_SPECIFICATION",
+      "parent_id": "01a27f1c-309b-7351-a64c-dd577838cc7a",
+      "bounds": {
+        "x": 1077,
+        "y": 120,
+        "width": 16,
+        "height": 650
+      },
+      "name": "",
+      "description": "Uml behavior execution specification: an object of the diagram, the view of a BehaviorExecutionSpecification model element",
+      "contents": {
+        "element_id": "01a27f1c-5fb6-7668-8510-0d7ae1452937",
+        "element_class": "BehaviorExecutionSpecification",
+        "model": {
+          "covered": [
+            {
+              "id": "01a27f1c-30c4-7748-bf98-c2132a51fa97",
+              "type": "Lifeline",
+              "name": "HomeScreen / AddEditPeriodDialog"
+            }
+          ],
+          "start": {
+            "id": "01a27f1c-3339-70cf-85d3-9a318de00b48",
+            "type": "MessageOccurrenceSpecification",
+            "name": "receive_Log period (startDate, endDate)"
+          },
+          "finish": {
+            "id": "01a27f1c-5eb8-736c-ae17-0bb007464815",
+            "type": "MessageOccurrenceSpecification",
+            "name": "send_Show updated cycle & prediction"
+          }
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-3135-7226-8d84-858d867c398a",
+      "type": "UML_LIFELINE",
+      "parent_id": "01a27f1c-2ff3-7781-a653-d7b70f7162e8",
+      "bounds": {
+        "x": 1350,
+        "y": 0,
+        "width": 180,
+        "height": 830
+      },
+      "name": "PeriodViewModel",
+      "description": "Uml lifeline: a container holding other objects, the view of a Lifeline model element",
+      "contents": {
+        "element_id": "01a27f1c-3152-76ca-bfca-607672b99c8d",
+        "element_class": "Lifeline",
+        "head": "box",
+        "model": {
+          "coveredBy": [
+            {
+              "id": "01a27f1c-3675-709d-85cb-3ea5e2e884d6",
+              "type": "MessageOccurrenceSpecification",
+              "name": "receive_addPeriod(startDate, endDate)"
+            },
+            {
+              "id": "01a27f1c-38e9-713b-9700-8a43b655c77a",
+              "type": "MessageOccurrenceSpecification",
+              "name": "send_insertPeriod(PeriodEntry)"
+            },
+            {
+              "id": "01a27f1c-57a8-730d-ac1d-e7a282e8f0c9",
+              "type": "MessageOccurrenceSpecification",
+              "name": "receive_done"
+            },
+            {
+              "id": "01a27f1c-5a12-73ca-b4d0-403f0f195508",
+              "type": "MessageOccurrenceSpecification",
+              "name": "receive_allPeriods Flow emission"
+            },
+            {
+              "id": "01a27f1c-5d23-72aa-b0d0-241384e1ed23",
+              "type": "MessageOccurrenceSpecification",
+              "name": "send_StateFlow updated"
+            },
+            {
+              "id": "01a27f1c-64fe-7128-9024-1c550459f571",
+              "type": "BehaviorExecutionSpecification",
+              "name": ""
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-3141-70b9-9e82-4c71047900c3",
+      "type": "UML_LIFELINE_HEAD",
+      "parent_id": "01a27f1c-3135-7226-8d84-858d867c398a",
+      "bounds": {
+        "x": 1350,
+        "y": 0,
+        "width": 180,
+        "height": 90
+      },
+      "name": "",
+      "description": "Uml lifeline head: an object of the diagram",
+      "contents": {},
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-314b-70d9-aeaa-fa442b5306d7",
+      "type": "UML_LIFELINE_LINE",
+      "parent_id": "01a27f1c-3135-7226-8d84-858d867c398a",
+      "bounds": {
+        "x": 1440,
+        "y": 90,
+        "width": 0,
+        "height": 740
+      },
+      "connector_ends": [
+        {
+          "x": 1440,
+          "y": 90
+        },
+        {
+          "x": 1440,
+          "y": 830
+        }
+      ],
+      "name": "",
+      "description": "Uml lifeline line: a line connecting two objects",
+      "contents": {},
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-641b-7337-830d-5b5863088dd8",
+      "type": "UML_BEHAVIOR_EXECUTION_SPECIFICATION",
+      "parent_id": "01a27f1c-3135-7226-8d84-858d867c398a",
+      "bounds": {
+        "x": 1432,
+        "y": 170,
+        "width": 16,
+        "height": 550
+      },
+      "name": "",
+      "description": "Uml behavior execution specification: an object of the diagram, the view of a BehaviorExecutionSpecification model element",
+      "contents": {
+        "element_id": "01a27f1c-64fe-7128-9024-1c550459f571",
+        "element_class": "BehaviorExecutionSpecification",
+        "model": {
+          "covered": [
+            {
+              "id": "01a27f1c-3152-76ca-bfca-607672b99c8d",
+              "type": "Lifeline",
+              "name": "PeriodViewModel"
+            }
+          ],
+          "start": {
+            "id": "01a27f1c-3675-709d-85cb-3ea5e2e884d6",
+            "type": "MessageOccurrenceSpecification",
+            "name": "receive_addPeriod(startDate, endDate)"
+          },
+          "finish": {
+            "id": "01a27f1c-5d23-72aa-b0d0-241384e1ed23",
+            "type": "MessageOccurrenceSpecification",
+            "name": "send_StateFlow updated"
+          }
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-3194-74d8-b2fe-d60077f6d410",
+      "type": "UML_LIFELINE",
+      "parent_id": "01a27f1c-2ff3-7781-a653-d7b70f7162e8",
+      "bounds": {
+        "x": 1700,
+        "y": 0,
+        "width": 180,
+        "height": 830
+      },
+      "name": "PeriodRepository",
+      "description": "Uml lifeline: a container holding other objects, the view of a Lifeline model element",
+      "contents": {
+        "element_id": "01a27f1c-31a6-72d1-9971-715e5a7ba823",
+        "element_class": "Lifeline",
+        "head": "box",
+        "model": {
+          "coveredBy": [
+            {
+              "id": "01a27f1c-393e-725d-92fe-0e4665afeb70",
+              "type": "MessageOccurrenceSpecification",
+              "name": "receive_insertPeriod(PeriodEntry)"
+            },
+            {
+              "id": "01a27f1c-3b57-7167-a05b-e80a3ae0daba",
+              "type": "MessageOccurrenceSpecification",
+              "name": "send_getPreviousPeriod(startDate)"
+            },
+            {
+              "id": "01a27f1c-3f6e-7158-8604-717e69014ee5",
+              "type": "MessageOccurrenceSpecification",
+              "name": "receive_previousPeriod"
+            },
+            {
+              "id": "01a27f1c-40b5-731c-aa96-3c2fe9c25ea1",
+              "type": "MessageOccurrenceSpecification",
+              "name": "send_insert(updatedPeriod)"
+            },
+            {
+              "id": "01a27f1c-4314-759f-85ae-3f95fb30ddf4",
+              "type": "MessageOccurrenceSpecification",
+              "name": "receive_ok"
+            },
+            {
+              "id": "01a27f1c-45b0-75cc-83b1-2f0e3fddd5f1",
+              "type": "MessageOccurrenceSpecification",
+              "name": "send_currentUser?.uid"
+            },
+            {
+              "id": "01a27f1c-511b-7111-b33f-ea1aef6ca09f",
+              "type": "MessageOccurrenceSpecification",
+              "name": "send_document(id).set(updatedPeriod.toMap())"
+            },
+            {
+              "id": "01a27f1c-5309-7434-9694-536c67d8c5da",
+              "type": "MessageOccurrenceSpecification",
+              "name": "receive_ack"
+            },
+            {
+              "id": "01a27f1c-5446-7443-82ce-c69435ee7b5b",
+              "type": "CombinedFragment",
+              "name": ""
+            },
+            {
+              "id": "01a27f1c-5754-777d-829d-63b2f9ae9b35",
+              "type": "MessageOccurrenceSpecification",
+              "name": "send_done"
+            },
+            {
+              "id": "01a27f1c-6a1a-71ee-82ab-cbe2b48e2714",
+              "type": "BehaviorExecutionSpecification",
+              "name": ""
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-3198-776d-9269-d447051f4c13",
+      "type": "UML_LIFELINE_HEAD",
+      "parent_id": "01a27f1c-3194-74d8-b2fe-d60077f6d410",
+      "bounds": {
+        "x": 1700,
+        "y": 0,
+        "width": 180,
+        "height": 90
+      },
+      "name": "",
+      "description": "Uml lifeline head: an object of the diagram",
+      "contents": {},
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-31a1-773c-a07c-370c74e07d40",
+      "type": "UML_LIFELINE_LINE",
+      "parent_id": "01a27f1c-3194-74d8-b2fe-d60077f6d410",
+      "bounds": {
+        "x": 1790,
+        "y": 90,
+        "width": 0,
+        "height": 740
+      },
+      "connector_ends": [
+        {
+          "x": 1790,
+          "y": 90
+        },
+        {
+          "x": 1790,
+          "y": 830
+        }
+      ],
+      "name": "",
+      "description": "Uml lifeline line: a line connecting two objects",
+      "contents": {},
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-69c2-746f-b484-338d06f4d9e3",
+      "type": "UML_BEHAVIOR_EXECUTION_SPECIFICATION",
+      "parent_id": "01a27f1c-3194-74d8-b2fe-d60077f6d410",
+      "bounds": {
+        "x": 1782,
+        "y": 220,
+        "width": 16,
+        "height": 400
+      },
+      "name": "",
+      "description": "Uml behavior execution specification: an object of the diagram, the view of a BehaviorExecutionSpecification model element",
+      "contents": {
+        "element_id": "01a27f1c-6a1a-71ee-82ab-cbe2b48e2714",
+        "element_class": "BehaviorExecutionSpecification",
+        "model": {
+          "covered": [
+            {
+              "id": "01a27f1c-31a6-72d1-9971-715e5a7ba823",
+              "type": "Lifeline",
+              "name": "PeriodRepository"
+            }
+          ],
+          "start": {
+            "id": "01a27f1c-393e-725d-92fe-0e4665afeb70",
+            "type": "MessageOccurrenceSpecification",
+            "name": "receive_insertPeriod(PeriodEntry)"
+          },
+          "finish": {
+            "id": "01a27f1c-5754-777d-829d-63b2f9ae9b35",
+            "type": "MessageOccurrenceSpecification",
+            "name": "send_done"
+          }
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-31d9-74e3-8910-134f4277eb4c",
+      "type": "UML_LIFELINE",
+      "parent_id": "01a27f1c-2ff3-7781-a653-d7b70f7162e8",
+      "bounds": {
+        "x": 2080,
+        "y": 0,
+        "width": 108,
+        "height": 830
+      },
+      "name": "Room (PeriodDao)",
+      "description": "Uml lifeline: a container holding other objects, the view of a Lifeline model element",
+      "contents": {
+        "element_id": "01a27f1c-31ec-737d-82f1-28bb8c528461",
+        "element_class": "Lifeline",
+        "head": "database",
+        "model": {
+          "coveredBy": [
+            {
+              "id": "01a27f1c-3c1c-7070-a118-92165f9a90c6",
+              "type": "MessageOccurrenceSpecification",
+              "name": "receive_getPreviousPeriod(startDate)"
+            },
+            {
+              "id": "01a27f1c-3f37-745c-84da-8735831af7f0",
+              "type": "MessageOccurrenceSpecification",
+              "name": "send_previousPeriod"
+            },
+            {
+              "id": "01a27f1c-40db-745d-8a14-6478c06e4298",
+              "type": "MessageOccurrenceSpecification",
+              "name": "receive_insert(updatedPeriod)"
+            },
+            {
+              "id": "01a27f1c-42d5-7013-b056-f5cd855d8474",
+              "type": "MessageOccurrenceSpecification",
+              "name": "send_ok"
+            },
+            {
+              "id": "01a27f1c-59c5-74f3-8657-6ddd96ef6b58",
+              "type": "MessageOccurrenceSpecification",
+              "name": "send_allPeriods Flow emission"
+            },
+            {
+              "id": "01a27f1c-6c84-72ac-9c78-132b3320b268",
+              "type": "BehaviorExecutionSpecification",
+              "name": ""
+            },
+            {
+              "id": "01a27f1c-6f82-718c-b68b-9ef8d632e025",
+              "type": "BehaviorExecutionSpecification",
+              "name": ""
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-31df-72ec-8681-2fc6a0d586f3",
+      "type": "UML_LIFELINE_HEAD",
+      "parent_id": "01a27f1c-31d9-74e3-8910-134f4277eb4c",
+      "bounds": {
+        "x": 2080,
+        "y": 0,
+        "width": 108,
+        "height": 68
+      },
+      "name": "",
+      "description": "Uml lifeline head: an object of the diagram",
+      "contents": {},
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-31e8-71ba-a65f-0da039f93c90",
+      "type": "UML_LIFELINE_LINE",
+      "parent_id": "01a27f1c-31d9-74e3-8910-134f4277eb4c",
+      "bounds": {
+        "x": 2134,
+        "y": 68,
+        "width": 0,
+        "height": 762
+      },
+      "connector_ends": [
+        {
+          "x": 2134,
+          "y": 68
+        },
+        {
+          "x": 2134,
+          "y": 830
+        }
+      ],
+      "name": "",
+      "description": "Uml lifeline line: a line connecting two objects",
+      "contents": {},
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-6c27-756f-937a-b5baaef66aa2",
+      "type": "UML_BEHAVIOR_EXECUTION_SPECIFICATION",
+      "parent_id": "01a27f1c-31d9-74e3-8910-134f4277eb4c",
+      "bounds": {
+        "x": 2126,
+        "y": 270,
+        "width": 16,
+        "height": 50
+      },
+      "name": "",
+      "description": "Uml behavior execution specification: an object of the diagram, the view of a BehaviorExecutionSpecification model element",
+      "contents": {
+        "element_id": "01a27f1c-6c84-72ac-9c78-132b3320b268",
+        "element_class": "BehaviorExecutionSpecification",
+        "model": {
+          "covered": [
+            {
+              "id": "01a27f1c-31ec-737d-82f1-28bb8c528461",
+              "type": "Lifeline",
+              "name": "Room (PeriodDao)"
+            }
+          ],
+          "start": {
+            "id": "01a27f1c-3c1c-7070-a118-92165f9a90c6",
+            "type": "MessageOccurrenceSpecification",
+            "name": "receive_getPreviousPeriod(startDate)"
+          },
+          "finish": {
+            "id": "01a27f1c-3f37-745c-84da-8735831af7f0",
+            "type": "MessageOccurrenceSpecification",
+            "name": "send_previousPeriod"
+          }
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-6f05-70fc-a0cc-28e0e0c4fadc",
+      "type": "UML_BEHAVIOR_EXECUTION_SPECIFICATION",
+      "parent_id": "01a27f1c-31d9-74e3-8910-134f4277eb4c",
+      "bounds": {
+        "x": 2126,
+        "y": 370,
+        "width": 16,
+        "height": 50
+      },
+      "name": "",
+      "description": "Uml behavior execution specification: an object of the diagram, the view of a BehaviorExecutionSpecification model element",
+      "contents": {
+        "element_id": "01a27f1c-6f82-718c-b68b-9ef8d632e025",
+        "element_class": "BehaviorExecutionSpecification",
+        "model": {
+          "covered": [
+            {
+              "id": "01a27f1c-31ec-737d-82f1-28bb8c528461",
+              "type": "Lifeline",
+              "name": "Room (PeriodDao)"
+            }
+          ],
+          "start": {
+            "id": "01a27f1c-40db-745d-8a14-6478c06e4298",
+            "type": "MessageOccurrenceSpecification",
+            "name": "receive_insert(updatedPeriod)"
+          },
+          "finish": {
+            "id": "01a27f1c-42d5-7013-b056-f5cd855d8474",
+            "type": "MessageOccurrenceSpecification",
+            "name": "send_ok"
+          }
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-321a-72ea-8eed-9283b0a7f181",
+      "type": "UML_LIFELINE",
+      "parent_id": "01a27f1c-2ff3-7781-a653-d7b70f7162e8",
+      "bounds": {
+        "x": 2400,
+        "y": 0,
+        "width": 180,
+        "height": 830
+      },
+      "name": "FirebaseAuth",
+      "description": "Uml lifeline: a container holding other objects, the view of a Lifeline model element",
+      "contents": {
+        "element_id": "01a27f1c-322e-73b9-9479-de265876dad5",
+        "element_class": "Lifeline",
+        "head": "box",
+        "model": {
+          "coveredBy": [
+            {
+              "id": "01a27f1c-4607-7264-9eec-84d0846a4d1f",
+              "type": "MessageOccurrenceSpecification",
+              "name": "receive_currentUser?.uid"
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-321f-762f-a19a-1b37ba1e3eac",
+      "type": "UML_LIFELINE_HEAD",
+      "parent_id": "01a27f1c-321a-72ea-8eed-9283b0a7f181",
+      "bounds": {
+        "x": 2400,
+        "y": 0,
+        "width": 180,
+        "height": 90
+      },
+      "name": "",
+      "description": "Uml lifeline head: an object of the diagram",
+      "contents": {},
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-3229-7598-8d3d-be066c33787c",
+      "type": "UML_LIFELINE_LINE",
+      "parent_id": "01a27f1c-321a-72ea-8eed-9283b0a7f181",
+      "bounds": {
+        "x": 2490,
+        "y": 90,
+        "width": 0,
+        "height": 740
+      },
+      "connector_ends": [
+        {
+          "x": 2490,
+          "y": 90
+        },
+        {
+          "x": 2490,
+          "y": 830
+        }
+      ],
+      "name": "",
+      "description": "Uml lifeline line: a line connecting two objects",
+      "contents": {},
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-3264-76dd-a642-1b70748940cc",
+      "type": "UML_MESSAGE",
+      "parent_id": "01a27f1c-2ff3-7781-a653-d7b70f7162e8",
+      "bounds": {
+        "x": 735,
+        "y": 100,
+        "width": 358,
+        "height": 35
+      },
+      "connector_ends": [
+        {
+          "x": 735,
+          "y": 120
+        },
+        {
+          "x": 1077,
+          "y": 120
+        }
+      ],
+      "name": "Log period (startDate, endDate)",
+      "description": "Uml message: a line connecting two objects, the view of a Message model element",
+      "contents": {
+        "element_id": "01a27f1c-327f-755d-97f3-00991c80193c",
+        "element_class": "Message",
+        "model": {
+          "interaction": {
+            "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+            "type": "Interaction",
+            "name": "Add Period Sequence"
+          },
+          "messageSort": "synchCall",
+          "receiveEvent": {
+            "id": "01a27f1c-3339-70cf-85d3-9a318de00b48",
+            "type": "MessageOccurrenceSpecification",
+            "name": "receive_Log period (startDate, endDate)"
+          },
+          "sendEvent": {
+            "id": "01a27f1c-32ff-7748-837b-3c68bf136c89",
+            "type": "MessageOccurrenceSpecification",
+            "name": "send_Log period (startDate, endDate)"
+          },
+          "label": "Log period (startDate, endDate)",
+          "send_lifeline": "User",
+          "receive_lifeline": "HomeScreen / AddEditPeriodDialog"
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-3008-7531-b494-82bf739f8255",
+        "end2_object_id": "01a27f1c-5f72-708a-9e72-be10fe117a4e"
+      }
+    },
+    {
+      "id": "01a27f1c-3462-745b-bcce-5132332ef106",
+      "type": "UML_MESSAGE",
+      "parent_id": "01a27f1c-2ff3-7781-a653-d7b70f7162e8",
+      "bounds": {
+        "x": 1093,
+        "y": 150,
+        "width": 354,
+        "height": 35
+      },
+      "connector_ends": [
+        {
+          "x": 1093,
+          "y": 170
+        },
+        {
+          "x": 1432,
+          "y": 170
+        }
+      ],
+      "name": "addPeriod(startDate, endDate)",
+      "description": "Uml message: a line connecting two objects, the view of a Message model element",
+      "contents": {
+        "element_id": "01a27f1c-3479-7558-b8e2-f09fb59f6907",
+        "element_class": "Message",
+        "model": {
+          "interaction": {
+            "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+            "type": "Interaction",
+            "name": "Add Period Sequence"
+          },
+          "messageSort": "synchCall",
+          "receiveEvent": {
+            "id": "01a27f1c-3675-709d-85cb-3ea5e2e884d6",
+            "type": "MessageOccurrenceSpecification",
+            "name": "receive_addPeriod(startDate, endDate)"
+          },
+          "sendEvent": {
+            "id": "01a27f1c-3618-70ad-8fa3-57a757799dc8",
+            "type": "MessageOccurrenceSpecification",
+            "name": "send_addPeriod(startDate, endDate)"
+          },
+          "label": "addPeriod(startDate, endDate)",
+          "send_lifeline": "HomeScreen / AddEditPeriodDialog",
+          "receive_lifeline": "PeriodViewModel"
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-5f72-708a-9e72-be10fe117a4e",
+        "end2_object_id": "01a27f1c-641b-7337-830d-5b5863088dd8"
+      }
+    },
+    {
+      "id": "01a27f1c-3771-707c-8316-8258c390ade2",
+      "type": "UML_MESSAGE",
+      "parent_id": "01a27f1c-2ff3-7781-a653-d7b70f7162e8",
+      "bounds": {
+        "x": 1448,
+        "y": 200,
+        "width": 349,
+        "height": 35
+      },
+      "connector_ends": [
+        {
+          "x": 1448,
+          "y": 220
+        },
+        {
+          "x": 1782,
+          "y": 220
+        }
+      ],
+      "name": "insertPeriod(PeriodEntry)",
+      "description": "Uml message: a line connecting two objects, the view of a Message model element",
+      "contents": {
+        "element_id": "01a27f1c-378d-76b1-a642-cc26b08ce22c",
+        "element_class": "Message",
+        "model": {
+          "interaction": {
+            "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+            "type": "Interaction",
+            "name": "Add Period Sequence"
+          },
+          "messageSort": "synchCall",
+          "receiveEvent": {
+            "id": "01a27f1c-393e-725d-92fe-0e4665afeb70",
+            "type": "MessageOccurrenceSpecification",
+            "name": "receive_insertPeriod(PeriodEntry)"
+          },
+          "sendEvent": {
+            "id": "01a27f1c-38e9-713b-9700-8a43b655c77a",
+            "type": "MessageOccurrenceSpecification",
+            "name": "send_insertPeriod(PeriodEntry)"
+          },
+          "label": "insertPeriod(PeriodEntry)",
+          "send_lifeline": "PeriodViewModel",
+          "receive_lifeline": "PeriodRepository"
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-641b-7337-830d-5b5863088dd8",
+        "end2_object_id": "01a27f1c-69c2-746f-b484-338d06f4d9e3"
+      }
+    },
+    {
+      "id": "01a27f1c-3a19-73e9-8924-cd46783dacaf",
+      "type": "UML_MESSAGE",
+      "parent_id": "01a27f1c-2ff3-7781-a653-d7b70f7162e8",
+      "bounds": {
+        "x": 1798,
+        "y": 250,
+        "width": 343,
+        "height": 35
+      },
+      "connector_ends": [
+        {
+          "x": 1798,
+          "y": 270
+        },
+        {
+          "x": 2126,
+          "y": 270
+        }
+      ],
+      "name": "getPreviousPeriod(startDate)",
+      "description": "Uml message: a line connecting two objects, the view of a Message model element",
+      "contents": {
+        "element_id": "01a27f1c-3a30-71af-b235-c5378fab19c2",
+        "element_class": "Message",
+        "model": {
+          "interaction": {
+            "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+            "type": "Interaction",
+            "name": "Add Period Sequence"
+          },
+          "messageSort": "synchCall",
+          "receiveEvent": {
+            "id": "01a27f1c-3c1c-7070-a118-92165f9a90c6",
+            "type": "MessageOccurrenceSpecification",
+            "name": "receive_getPreviousPeriod(startDate)"
+          },
+          "sendEvent": {
+            "id": "01a27f1c-3b57-7167-a05b-e80a3ae0daba",
+            "type": "MessageOccurrenceSpecification",
+            "name": "send_getPreviousPeriod(startDate)"
+          },
+          "label": "getPreviousPeriod(startDate)",
+          "send_lifeline": "PeriodRepository",
+          "receive_lifeline": "Room (PeriodDao)"
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-69c2-746f-b484-338d06f4d9e3",
+        "end2_object_id": "01a27f1c-6c27-756f-937a-b5baaef66aa2"
+      }
+    },
+    {
+      "id": "01a27f1c-3e50-732e-95f3-b04eb33a11bd",
+      "type": "UML_MESSAGE",
+      "parent_id": "01a27f1c-2ff3-7781-a653-d7b70f7162e8",
+      "bounds": {
+        "x": 1783,
+        "y": 300,
+        "width": 343,
+        "height": 35
+      },
+      "connector_ends": [
+        {
+          "x": 2126,
+          "y": 320
+        },
+        {
+          "x": 1798,
+          "y": 320
+        }
+      ],
+      "name": "previousPeriod",
+      "description": "Uml message: a line connecting two objects, the view of a Message model element",
+      "contents": {
+        "element_id": "01a27f1c-3e61-7742-adfd-edf7346a9c04",
+        "element_class": "Message",
+        "model": {
+          "interaction": {
+            "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+            "type": "Interaction",
+            "name": "Add Period Sequence"
+          },
+          "messageSort": "reply",
+          "receiveEvent": {
+            "id": "01a27f1c-3f6e-7158-8604-717e69014ee5",
+            "type": "MessageOccurrenceSpecification",
+            "name": "receive_previousPeriod"
+          },
+          "sendEvent": {
+            "id": "01a27f1c-3f37-745c-84da-8735831af7f0",
+            "type": "MessageOccurrenceSpecification",
+            "name": "send_previousPeriod"
+          },
+          "label": "previousPeriod",
+          "send_lifeline": "Room (PeriodDao)",
+          "receive_lifeline": "PeriodRepository"
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-6c27-756f-937a-b5baaef66aa2",
+        "end2_object_id": "01a27f1c-69c2-746f-b484-338d06f4d9e3"
+      }
+    },
+    {
+      "id": "01a27f1c-3fee-760d-8d45-758408b7d7f8",
+      "type": "UML_MESSAGE",
+      "parent_id": "01a27f1c-2ff3-7781-a653-d7b70f7162e8",
+      "bounds": {
+        "x": 1798,
+        "y": 350,
+        "width": 343,
+        "height": 35
+      },
+      "connector_ends": [
+        {
+          "x": 1798,
+          "y": 370
+        },
+        {
+          "x": 2126,
+          "y": 370
+        }
+      ],
+      "name": "insert(updatedPeriod)",
+      "description": "Uml message: a line connecting two objects, the view of a Message model element",
+      "contents": {
+        "element_id": "01a27f1c-3ff5-7413-a017-953e0bc0366c",
+        "element_class": "Message",
+        "model": {
+          "interaction": {
+            "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+            "type": "Interaction",
+            "name": "Add Period Sequence"
+          },
+          "messageSort": "synchCall",
+          "receiveEvent": {
+            "id": "01a27f1c-40db-745d-8a14-6478c06e4298",
+            "type": "MessageOccurrenceSpecification",
+            "name": "receive_insert(updatedPeriod)"
+          },
+          "sendEvent": {
+            "id": "01a27f1c-40b5-731c-aa96-3c2fe9c25ea1",
+            "type": "MessageOccurrenceSpecification",
+            "name": "send_insert(updatedPeriod)"
+          },
+          "label": "insert(updatedPeriod)",
+          "send_lifeline": "PeriodRepository",
+          "receive_lifeline": "Room (PeriodDao)"
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-69c2-746f-b484-338d06f4d9e3",
+        "end2_object_id": "01a27f1c-6f05-70fc-a0cc-28e0e0c4fadc"
+      }
+    },
+    {
+      "id": "01a27f1c-419c-75ec-a481-5d9165db9f99",
+      "type": "UML_MESSAGE",
+      "parent_id": "01a27f1c-2ff3-7781-a653-d7b70f7162e8",
+      "bounds": {
+        "x": 1783,
+        "y": 400,
+        "width": 343,
+        "height": 35
+      },
+      "connector_ends": [
+        {
+          "x": 2126,
+          "y": 420
+        },
+        {
+          "x": 1798,
+          "y": 420
+        }
+      ],
+      "name": "ok",
+      "description": "Uml message: a line connecting two objects, the view of a Message model element",
+      "contents": {
+        "element_id": "01a27f1c-41b7-74f1-8e34-4e38e0a4fc28",
+        "element_class": "Message",
+        "model": {
+          "interaction": {
+            "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+            "type": "Interaction",
+            "name": "Add Period Sequence"
+          },
+          "messageSort": "reply",
+          "receiveEvent": {
+            "id": "01a27f1c-4314-759f-85ae-3f95fb30ddf4",
+            "type": "MessageOccurrenceSpecification",
+            "name": "receive_ok"
+          },
+          "sendEvent": {
+            "id": "01a27f1c-42d5-7013-b056-f5cd855d8474",
+            "type": "MessageOccurrenceSpecification",
+            "name": "send_ok"
+          },
+          "label": "ok",
+          "send_lifeline": "Room (PeriodDao)",
+          "receive_lifeline": "PeriodRepository"
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-6f05-70fc-a0cc-28e0e0c4fadc",
+        "end2_object_id": "01a27f1c-69c2-746f-b484-338d06f4d9e3"
+      }
+    },
+    {
+      "id": "01a27f1c-442c-723b-9aa1-1cfec44a80e8",
+      "type": "UML_MESSAGE",
+      "parent_id": "01a27f1c-2ff3-7781-a653-d7b70f7162e8",
+      "bounds": {
+        "x": 1798,
+        "y": 455,
+        "width": 707,
+        "height": 35
+      },
+      "connector_ends": [
+        {
+          "x": 1798,
+          "y": 470
+        },
+        {
+          "x": 2490,
+          "y": 470
+        }
+      ],
+      "name": "currentUser?.uid",
+      "description": "Uml message: a line connecting two objects, the view of a Message model element",
+      "contents": {
+        "element_id": "01a27f1c-443b-7696-a419-65b5a90af2ca",
+        "element_class": "Message",
+        "model": {
+          "interaction": {
+            "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+            "type": "Interaction",
+            "name": "Add Period Sequence"
+          },
+          "messageSort": "synchCall",
+          "receiveEvent": {
+            "id": "01a27f1c-4607-7264-9eec-84d0846a4d1f",
+            "type": "MessageOccurrenceSpecification",
+            "name": "receive_currentUser?.uid"
+          },
+          "sendEvent": {
+            "id": "01a27f1c-45b0-75cc-83b1-2f0e3fddd5f1",
+            "type": "MessageOccurrenceSpecification",
+            "name": "send_currentUser?.uid"
+          },
+          "label": "currentUser?.uid",
+          "send_lifeline": "PeriodRepository",
+          "receive_lifeline": "FirebaseAuth"
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-69c2-746f-b484-338d06f4d9e3",
+        "end2_object_id": "01a27f1c-321a-72ea-8eed-9283b0a7f181"
+      }
+    },
+    {
+      "id": "01a27f1c-471b-760b-a6f4-30493fb4d66a",
+      "type": "UML_LIFELINE",
+      "parent_id": "01a27f1c-2ff3-7781-a653-d7b70f7162e8",
+      "bounds": {
+        "x": 2750,
+        "y": 0,
+        "width": 180,
+        "height": 830
+      },
+      "name": "Firestore",
+      "description": "Uml lifeline: a container holding other objects, the view of a Lifeline model element",
+      "contents": {
+        "element_id": "01a27f1c-4748-718f-b7fa-276367cd1aad",
+        "element_class": "Lifeline",
+        "head": "box",
+        "model": {
+          "coveredBy": [
+            {
+              "id": "01a27f1c-515e-77ca-95bd-d6e4d2ff1b29",
+              "type": "MessageOccurrenceSpecification",
+              "name": "receive_document(id).set(updatedPeriod.toMap())"
+            },
+            {
+              "id": "01a27f1c-52df-72d9-bfbc-0284b8e8a11b",
+              "type": "MessageOccurrenceSpecification",
+              "name": "send_ack"
+            },
+            {
+              "id": "01a27f1c-5446-7443-82ce-c69435ee7b5b",
+              "type": "CombinedFragment",
+              "name": ""
+            },
+            {
+              "id": "01a27f1c-7465-7448-b13f-a95d106d13fb",
+              "type": "BehaviorExecutionSpecification",
+              "name": ""
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-4724-729d-b4b8-d0f1115cee51",
+      "type": "UML_LIFELINE_HEAD",
+      "parent_id": "01a27f1c-471b-760b-a6f4-30493fb4d66a",
+      "bounds": {
+        "x": 2750,
+        "y": 0,
+        "width": 180,
+        "height": 90
+      },
+      "name": "",
+      "description": "Uml lifeline head: an object of the diagram",
+      "contents": {},
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-473d-7600-bdc2-e17d90d19a12",
+      "type": "UML_LIFELINE_LINE",
+      "parent_id": "01a27f1c-471b-760b-a6f4-30493fb4d66a",
+      "bounds": {
+        "x": 2840,
+        "y": 90,
+        "width": 0,
+        "height": 740
+      },
+      "connector_ends": [
+        {
+          "x": 2840,
+          "y": 90
+        },
+        {
+          "x": 2840,
+          "y": 830
+        }
+      ],
+      "name": "",
+      "description": "Uml lifeline line: a line connecting two objects",
+      "contents": {},
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-73e9-76d6-86c8-cfe5412cf76f",
+      "type": "UML_BEHAVIOR_EXECUTION_SPECIFICATION",
+      "parent_id": "01a27f1c-471b-760b-a6f4-30493fb4d66a",
+      "bounds": {
+        "x": 2832,
+        "y": 520,
+        "width": 16,
+        "height": 50
+      },
+      "name": "",
+      "description": "Uml behavior execution specification: an object of the diagram, the view of a BehaviorExecutionSpecification model element",
+      "contents": {
+        "element_id": "01a27f1c-7465-7448-b13f-a95d106d13fb",
+        "element_class": "BehaviorExecutionSpecification",
+        "model": {
+          "covered": [
+            {
+              "id": "01a27f1c-4748-718f-b7fa-276367cd1aad",
+              "type": "Lifeline",
+              "name": "Firestore"
+            }
+          ],
+          "start": {
+            "id": "01a27f1c-515e-77ca-95bd-d6e4d2ff1b29",
+            "type": "MessageOccurrenceSpecification",
+            "name": "receive_document(id).set(updatedPeriod.toMap())"
+          },
+          "finish": {
+            "id": "01a27f1c-52df-72d9-bfbc-0284b8e8a11b",
+            "type": "MessageOccurrenceSpecification",
+            "name": "send_ack"
+          }
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-47d2-702e-ab5d-0273c24e481a",
+      "type": "UML_MESSAGE",
+      "parent_id": "01a27f1c-2ff3-7781-a653-d7b70f7162e8",
+      "bounds": {
+        "x": 1798,
+        "y": 500,
+        "width": 1049,
+        "height": 35
+      },
+      "connector_ends": [
+        {
+          "x": 1798,
+          "y": 520
+        },
+        {
+          "x": 2832,
+          "y": 520
+        }
+      ],
+      "name": "document(id).set(updatedPeriod.toMap())",
+      "description": "Uml message: a line connecting two objects, the view of a Message model element",
+      "contents": {
+        "element_id": "01a27f1c-47e8-751f-ba4a-a6a9ae65837c",
+        "element_class": "Message",
+        "model": {
+          "interaction": {
+            "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+            "type": "Interaction",
+            "name": "Add Period Sequence"
+          },
+          "messageSort": "synchCall",
+          "receiveEvent": {
+            "id": "01a27f1c-515e-77ca-95bd-d6e4d2ff1b29",
+            "type": "MessageOccurrenceSpecification",
+            "name": "receive_document(id).set(updatedPeriod.toMap())"
+          },
+          "sendEvent": {
+            "id": "01a27f1c-511b-7111-b33f-ea1aef6ca09f",
+            "type": "MessageOccurrenceSpecification",
+            "name": "send_document(id).set(updatedPeriod.toMap())"
+          },
+          "label": "document(id).set(updatedPeriod.toMap())",
+          "send_lifeline": "PeriodRepository",
+          "receive_lifeline": "Firestore"
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-69c2-746f-b484-338d06f4d9e3",
+        "end2_object_id": "01a27f1c-73e9-76d6-86c8-cfe5412cf76f"
+      }
+    },
+    {
+      "id": "01a27f1c-520c-72be-b951-389d748c7239",
+      "type": "UML_MESSAGE",
+      "parent_id": "01a27f1c-2ff3-7781-a653-d7b70f7162e8",
+      "bounds": {
+        "x": 1783,
+        "y": 550,
+        "width": 1049,
+        "height": 35
+      },
+      "connector_ends": [
+        {
+          "x": 2832,
+          "y": 570
+        },
+        {
+          "x": 1798,
+          "y": 570
+        }
+      ],
+      "name": "ack",
+      "description": "Uml message: a line connecting two objects, the view of a Message model element",
+      "contents": {
+        "element_id": "01a27f1c-521d-741f-97d1-95cb318d32e9",
+        "element_class": "Message",
+        "model": {
+          "interaction": {
+            "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+            "type": "Interaction",
+            "name": "Add Period Sequence"
+          },
+          "messageSort": "reply",
+          "receiveEvent": {
+            "id": "01a27f1c-5309-7434-9694-536c67d8c5da",
+            "type": "MessageOccurrenceSpecification",
+            "name": "receive_ack"
+          },
+          "sendEvent": {
+            "id": "01a27f1c-52df-72d9-bfbc-0284b8e8a11b",
+            "type": "MessageOccurrenceSpecification",
+            "name": "send_ack"
+          },
+          "label": "ack",
+          "send_lifeline": "Firestore",
+          "receive_lifeline": "PeriodRepository"
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-73e9-76d6-86c8-cfe5412cf76f",
+        "end2_object_id": "01a27f1c-69c2-746f-b484-338d06f4d9e3"
+      }
+    },
+    {
+      "id": "01a27f1c-5439-742f-9541-9e6f407045a1",
+      "type": "UML_COMBINED_FRAGMENT",
+      "parent_id": "01a27f1c-2ff3-7781-a653-d7b70f7162e8",
+      "bounds": {
+        "x": 1635,
+        "y": 453,
+        "width": 1152,
+        "height": 322
+      },
+      "name": "",
+      "description": "Uml combined fragment: a container holding other objects, the view of a CombinedFragment model element",
+      "contents": {
+        "element_id": "01a27f1c-5446-7443-82ce-c69435ee7b5b",
+        "element_class": "CombinedFragment",
+        "model": {
+          "covered": [
+            {
+              "id": "01a27f1c-31a6-72d1-9971-715e5a7ba823",
+              "type": "Lifeline",
+              "name": "PeriodRepository"
+            },
+            {
+              "id": "01a27f1c-4748-718f-b7fa-276367cd1aad",
+              "type": "Lifeline",
+              "name": "Firestore"
+            }
+          ],
+          "interactionOperator": "alt",
+          "operands": [
+            {
+              "id": "01a27f1c-5482-731f-aead-3545ae1b0409",
+              "guard": "signed in"
+            },
+            {
+              "id": "01a27f1c-5486-74ba-9c9e-c75bd10131fc",
+              "guard": ""
+            }
+          ],
+          "children": [
+            {
+              "id": "01a27f1c-5482-731f-aead-3545ae1b0409",
+              "type": "InteractionOperand",
+              "name": "",
+              "contents": {
+                "guard": "signed in"
+              }
+            },
+            {
+              "id": "01a27f1c-5486-74ba-9c9e-c75bd10131fc",
+              "type": "InteractionOperand",
+              "name": "",
+              "contents": {}
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-55b7-750b-bd5b-38641953baf5",
+      "type": "UML_MESSAGE",
+      "parent_id": "01a27f1c-2ff3-7781-a653-d7b70f7162e8",
+      "bounds": {
+        "x": 1433,
+        "y": 600,
+        "width": 349,
+        "height": 35
+      },
+      "connector_ends": [
+        {
+          "x": 1782,
+          "y": 620
+        },
+        {
+          "x": 1448,
+          "y": 620
+        }
+      ],
+      "name": "done",
+      "description": "Uml message: a line connecting two objects, the view of a Message model element",
+      "contents": {
+        "element_id": "01a27f1c-55d5-757f-ab0d-62fb29fb0c48",
+        "element_class": "Message",
+        "model": {
+          "interaction": {
+            "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+            "type": "Interaction",
+            "name": "Add Period Sequence"
+          },
+          "messageSort": "reply",
+          "receiveEvent": {
+            "id": "01a27f1c-57a8-730d-ac1d-e7a282e8f0c9",
+            "type": "MessageOccurrenceSpecification",
+            "name": "receive_done"
+          },
+          "sendEvent": {
+            "id": "01a27f1c-5754-777d-829d-63b2f9ae9b35",
+            "type": "MessageOccurrenceSpecification",
+            "name": "send_done"
+          },
+          "label": "done",
+          "send_lifeline": "PeriodRepository",
+          "receive_lifeline": "PeriodViewModel"
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-69c2-746f-b484-338d06f4d9e3",
+        "end2_object_id": "01a27f1c-641b-7337-830d-5b5863088dd8"
+      }
+    },
+    {
+      "id": "01a27f1c-587e-7758-9357-5b81634dff69",
+      "type": "UML_MESSAGE",
+      "parent_id": "01a27f1c-2ff3-7781-a653-d7b70f7162e8",
+      "bounds": {
+        "x": 1433,
+        "y": 655,
+        "width": 701,
+        "height": 195
+      },
+      "connector_ends": [
+        {
+          "x": 2134,
+          "y": 670
+        },
+        {
+          "x": 1448,
+          "y": 670
+        }
+      ],
+      "name": "allPeriods Flow emission",
+      "description": "Uml message: a line connecting two objects, the view of a Message model element",
+      "contents": {
+        "element_id": "01a27f1c-5886-749c-b983-2387f232a7cb",
+        "element_class": "Message",
+        "model": {
+          "interaction": {
+            "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+            "type": "Interaction",
+            "name": "Add Period Sequence"
+          },
+          "messageSort": "reply",
+          "receiveEvent": {
+            "id": "01a27f1c-5a12-73ca-b4d0-403f0f195508",
+            "type": "MessageOccurrenceSpecification",
+            "name": "receive_allPeriods Flow emission"
+          },
+          "sendEvent": {
+            "id": "01a27f1c-59c5-74f3-8657-6ddd96ef6b58",
+            "type": "MessageOccurrenceSpecification",
+            "name": "send_allPeriods Flow emission"
+          },
+          "label": "allPeriods Flow emission",
+          "send_lifeline": "Room (PeriodDao)",
+          "receive_lifeline": "PeriodViewModel"
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-31d9-74e3-8910-134f4277eb4c",
+        "end2_object_id": "01a27f1c-641b-7337-830d-5b5863088dd8"
+      }
+    },
+    {
+      "id": "01a27f1c-5b05-734a-89cb-850a5cb4f30b",
+      "type": "UML_MESSAGE",
+      "parent_id": "01a27f1c-2ff3-7781-a653-d7b70f7162e8",
+      "bounds": {
+        "x": 1078,
+        "y": 700,
+        "width": 354,
+        "height": 35
+      },
+      "connector_ends": [
+        {
+          "x": 1432,
+          "y": 720
+        },
+        {
+          "x": 1093,
+          "y": 720
+        }
+      ],
+      "name": "StateFlow updated",
+      "description": "Uml message: a line connecting two objects, the view of a Message model element",
+      "contents": {
+        "element_id": "01a27f1c-5b0c-72fa-b881-b7f7ba8d98e4",
+        "element_class": "Message",
+        "model": {
+          "interaction": {
+            "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+            "type": "Interaction",
+            "name": "Add Period Sequence"
+          },
+          "messageSort": "reply",
+          "receiveEvent": {
+            "id": "01a27f1c-5d5e-74fb-a2c4-723fe8b24bfa",
+            "type": "MessageOccurrenceSpecification",
+            "name": "receive_StateFlow updated"
+          },
+          "sendEvent": {
+            "id": "01a27f1c-5d23-72aa-b0d0-241384e1ed23",
+            "type": "MessageOccurrenceSpecification",
+            "name": "send_StateFlow updated"
+          },
+          "label": "StateFlow updated",
+          "send_lifeline": "PeriodViewModel",
+          "receive_lifeline": "HomeScreen / AddEditPeriodDialog"
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-641b-7337-830d-5b5863088dd8",
+        "end2_object_id": "01a27f1c-5f72-708a-9e72-be10fe117a4e"
+      }
+    },
+    {
+      "id": "01a27f1c-5df8-74ed-919b-b1a650884da8",
+      "type": "UML_MESSAGE",
+      "parent_id": "01a27f1c-2ff3-7781-a653-d7b70f7162e8",
+      "bounds": {
+        "x": 720,
+        "y": 750,
+        "width": 358,
+        "height": 35
+      },
+      "connector_ends": [
+        {
+          "x": 1077,
+          "y": 770
+        },
+        {
+          "x": 735,
+          "y": 770
+        }
+      ],
+      "name": "Show updated cycle & prediction",
+      "description": "Uml message: a line connecting two objects, the view of a Message model element",
+      "contents": {
+        "element_id": "01a27f1c-5dfe-76ad-bef8-f4507476e34a",
+        "element_class": "Message",
+        "model": {
+          "interaction": {
+            "id": "01a27f1c-2ffd-7754-b250-39357ff71e38",
+            "type": "Interaction",
+            "name": "Add Period Sequence"
+          },
+          "messageSort": "reply",
+          "receiveEvent": {
+            "id": "01a27f1c-5eda-7436-a882-e80ba9eb3e33",
+            "type": "MessageOccurrenceSpecification",
+            "name": "receive_Show updated cycle & prediction"
+          },
+          "sendEvent": {
+            "id": "01a27f1c-5eb8-736c-ae17-0bb007464815",
+            "type": "MessageOccurrenceSpecification",
+            "name": "send_Show updated cycle & prediction"
+          },
+          "label": "Show updated cycle & prediction",
+          "send_lifeline": "HomeScreen / AddEditPeriodDialog",
+          "receive_lifeline": "User"
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-5f72-708a-9e72-be10fe117a4e",
+        "end2_object_id": "01a27f1c-3008-7531-b494-82bf739f8255"
+      }
+    }
+  ]
+}

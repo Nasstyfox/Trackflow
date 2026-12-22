@@ -1,0 +1,2915 @@
+{
+  "format": "SimFusion diagram content snapshot",
+  "note": "This JSON preserves the diagram objects and their properties as read from SimFusion. It is not an original Mermaid or PlantUML source file.",
+  "diagram": {
+    "id": "01a27f19-2f4d-726d-9f53-32007d584d03",
+    "name": "Log Symptoms Activity",
+    "modelType": "UML",
+    "diagramType": "ActivityDiagram",
+    "width": 1550,
+    "height": 1040
+  },
+  "objects": [
+    {
+      "id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "type": "UML_ACTIVITY",
+      "parent_id": null,
+      "bounds": {
+        "x": -110,
+        "y": 120,
+        "width": 1550,
+        "height": 1040
+      },
+      "name": "Log Symptoms for Selected Calendar Day",
+      "description": "Uml activity: a container holding other objects, the view of a Activity model element",
+      "contents": {
+        "element_id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+        "element_class": "Activity",
+        "model": {
+          "ownedComment": [
+            "Custom symptom?",
+            "Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved."
+          ],
+          "visibility": "public",
+          "node": [
+            "Select date on CalendarScreen",
+            "Navigate to daily_log/{date} (DailyLogScreen)",
+            "Load dayDetails for selected date",
+            "Tap Add Symptom FAB (AddSymptomDialog)",
+            "Enter custom symptom name",
+            "Pick from predefinedSymptoms list",
+            "Optionally select intensity (light / medium / heavy)",
+            "Tap Add",
+            "ViewModel.addSymptom() -> PeriodRepository.insertSymptom()",
+            "Insert SymptomEntry into Room (symptoms)",
+            "Push document to Firestore users/{uid}/symptoms",
+            "Keep local-only in Room",
+            "Refresh dayDetails & allSymptoms StateFlows"
+          ],
+          "children": [
+            {
+              "id": "01a27f1c-8005-75be-855a-65fbe0480c81",
+              "type": "InitialNode",
+              "name": "",
+              "contents": {
+                "outgoing": [
+                  {
+                    "id": "01a27f1c-80a2-712f-aef2-97d9f8277b4b",
+                    "type": "ControlFlow",
+                    "name": "? -> Select date on CalendarScreen"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-8066-731b-98a4-b8b2d32653d1",
+              "type": "OpaqueAction",
+              "name": "Select date on CalendarScreen",
+              "contents": {
+                "incoming": [
+                  {
+                    "id": "01a27f1c-80a2-712f-aef2-97d9f8277b4b",
+                    "type": "ControlFlow",
+                    "name": "? -> Select date on CalendarScreen"
+                  }
+                ],
+                "outgoing": [
+                  {
+                    "id": "01a27f1c-823e-72df-959e-64cec3315705",
+                    "type": "ControlFlow",
+                    "name": "Select date on CalendarScreen -> Navigate to daily_log/{date} (DailyLogScreen)"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-81b6-77af-927c-ac0fab378a9c",
+              "type": "OpaqueAction",
+              "name": "Navigate to daily_log/{date} (DailyLogScreen)",
+              "contents": {
+                "incoming": [
+                  {
+                    "id": "01a27f1c-823e-72df-959e-64cec3315705",
+                    "type": "ControlFlow",
+                    "name": "Select date on CalendarScreen -> Navigate to daily_log/{date} (DailyLogScreen)"
+                  }
+                ],
+                "outgoing": [
+                  {
+                    "id": "01a27f1c-844e-746d-8b9a-cbbe3b470a44",
+                    "type": "ControlFlow",
+                    "name": "Navigate to daily_log/{date} (DailyLogScreen) -> Load dayDetails for selected date"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-8360-7471-9d01-5f8184e36fe8",
+              "type": "OpaqueAction",
+              "name": "Load dayDetails for selected date",
+              "contents": {
+                "incoming": [
+                  {
+                    "id": "01a27f1c-844e-746d-8b9a-cbbe3b470a44",
+                    "type": "ControlFlow",
+                    "name": "Navigate to daily_log/{date} (DailyLogScreen) -> Load dayDetails for selected date"
+                  }
+                ],
+                "outgoing": [
+                  {
+                    "id": "01a27f1c-8731-7569-86e4-f462e5ac0487",
+                    "type": "ControlFlow",
+                    "name": "Load dayDetails for selected date -> Tap Add Symptom FAB (AddSymptomDialog)"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-869a-771a-9941-a73ed701a2ab",
+              "type": "OpaqueAction",
+              "name": "Tap Add Symptom FAB (AddSymptomDialog)",
+              "contents": {
+                "incoming": [
+                  {
+                    "id": "01a27f1c-8731-7569-86e4-f462e5ac0487",
+                    "type": "ControlFlow",
+                    "name": "Load dayDetails for selected date -> Tap Add Symptom FAB (AddSymptomDialog)"
+                  }
+                ],
+                "outgoing": [
+                  {
+                    "id": "01a27f1c-88c4-7751-bde1-b0eb69b7c19f",
+                    "type": "ControlFlow",
+                    "name": "Tap Add Symptom FAB (AddSymptomDialog) -> Custom symptom?"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-87fa-73af-8585-7574c15e1433",
+              "type": "DecisionNode",
+              "name": "Custom symptom?",
+              "contents": {
+                "incoming": [
+                  {
+                    "id": "01a27f1c-88c4-7751-bde1-b0eb69b7c19f",
+                    "type": "ControlFlow",
+                    "name": "Tap Add Symptom FAB (AddSymptomDialog) -> Custom symptom?"
+                  }
+                ],
+                "outgoing": [
+                  {
+                    "id": "01a27f1c-8a94-76cb-b72e-4d495252d3a4",
+                    "type": "ControlFlow",
+                    "name": "Custom symptom? -> Enter custom symptom name"
+                  },
+                  {
+                    "id": "01a27f1c-8c1b-73a8-abb7-cbc2a5f2645e",
+                    "type": "ControlFlow",
+                    "name": "Custom symptom? -> Pick from predefinedSymptoms list"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-8a5f-7218-8049-85386aabff64",
+              "type": "OpaqueAction",
+              "name": "Enter custom symptom name",
+              "contents": {
+                "incoming": [
+                  {
+                    "id": "01a27f1c-8a94-76cb-b72e-4d495252d3a4",
+                    "type": "ControlFlow",
+                    "name": "Custom symptom? -> Enter custom symptom name"
+                  }
+                ],
+                "outgoing": [
+                  {
+                    "id": "01a27f1c-8e17-73f2-a978-452e10912efb",
+                    "type": "ControlFlow",
+                    "name": "Enter custom symptom name -> ?"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-8bfc-7428-8f44-833e0f4bc658",
+              "type": "OpaqueAction",
+              "name": "Pick from predefinedSymptoms list",
+              "contents": {
+                "incoming": [
+                  {
+                    "id": "01a27f1c-8c1b-73a8-abb7-cbc2a5f2645e",
+                    "type": "ControlFlow",
+                    "name": "Custom symptom? -> Pick from predefinedSymptoms list"
+                  }
+                ],
+                "outgoing": [
+                  {
+                    "id": "01a27f1c-8ff4-742a-b24e-cae3588521a1",
+                    "type": "ControlFlow",
+                    "name": "Pick from predefinedSymptoms list -> ?"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-8df5-74cb-afb0-5a5897e5e9d8",
+              "type": "MergeNode",
+              "name": "",
+              "contents": {
+                "incoming": [
+                  {
+                    "id": "01a27f1c-8e17-73f2-a978-452e10912efb",
+                    "type": "ControlFlow",
+                    "name": "Enter custom symptom name -> ?"
+                  },
+                  {
+                    "id": "01a27f1c-8ff4-742a-b24e-cae3588521a1",
+                    "type": "ControlFlow",
+                    "name": "Pick from predefinedSymptoms list -> ?"
+                  }
+                ],
+                "outgoing": [
+                  {
+                    "id": "01a27f1c-9210-72df-b359-42280190a033",
+                    "type": "ControlFlow",
+                    "name": "? -> Optionally select intensity (light / medium / heavy)"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-91e0-75d6-bdc6-7f06022adc09",
+              "type": "OpaqueAction",
+              "name": "Optionally select intensity (light / medium / heavy)",
+              "contents": {
+                "incoming": [
+                  {
+                    "id": "01a27f1c-9210-72df-b359-42280190a033",
+                    "type": "ControlFlow",
+                    "name": "? -> Optionally select intensity (light / medium / heavy)"
+                  }
+                ],
+                "outgoing": [
+                  {
+                    "id": "01a27f1c-9464-7744-8d15-7f072465c240",
+                    "type": "ControlFlow",
+                    "name": "Optionally select intensity (light / medium / heavy) -> Tap Add"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-9435-765b-a9cf-9d72e78c8204",
+              "type": "OpaqueAction",
+              "name": "Tap Add",
+              "contents": {
+                "incoming": [
+                  {
+                    "id": "01a27f1c-9464-7744-8d15-7f072465c240",
+                    "type": "ControlFlow",
+                    "name": "Optionally select intensity (light / medium / heavy) -> Tap Add"
+                  }
+                ],
+                "outgoing": [
+                  {
+                    "id": "01a27f1c-9749-77f8-a079-2075cf103ceb",
+                    "type": "ControlFlow",
+                    "name": "Tap Add -> ViewModel.addSymptom() -> PeriodRepository.insertSymptom()"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-9719-75f7-8f17-42ed96b7f71d",
+              "type": "OpaqueAction",
+              "name": "ViewModel.addSymptom() -> PeriodRepository.insertSymptom()",
+              "contents": {
+                "incoming": [
+                  {
+                    "id": "01a27f1c-9749-77f8-a079-2075cf103ceb",
+                    "type": "ControlFlow",
+                    "name": "Tap Add -> ViewModel.addSymptom() -> PeriodRepository.insertSymptom()"
+                  }
+                ],
+                "outgoing": [
+                  {
+                    "id": "01a27f1c-98b3-700d-b3c0-d63354267d4f",
+                    "type": "ControlFlow",
+                    "name": "ViewModel.addSymptom() -> PeriodRepository.insertSymptom() -> Insert SymptomEntry into Room (symptoms)"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-988d-74df-b04d-85163e38f35a",
+              "type": "OpaqueAction",
+              "name": "Insert SymptomEntry into Room (symptoms)",
+              "contents": {
+                "incoming": [
+                  {
+                    "id": "01a27f1c-98b3-700d-b3c0-d63354267d4f",
+                    "type": "ControlFlow",
+                    "name": "ViewModel.addSymptom() -> PeriodRepository.insertSymptom() -> Insert SymptomEntry into Room (symptoms)"
+                  }
+                ],
+                "outgoing": [
+                  {
+                    "id": "01a27f1c-9a95-77aa-80ce-4435bcab8eb0",
+                    "type": "ControlFlow",
+                    "name": "Insert SymptomEntry into Room (symptoms) -> Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-99d8-746e-9d1f-345b052fda0c",
+              "type": "DecisionNode",
+              "name": "Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved.",
+              "contents": {
+                "incoming": [
+                  {
+                    "id": "01a27f1c-9a95-77aa-80ce-4435bcab8eb0",
+                    "type": "ControlFlow",
+                    "name": "Insert SymptomEntry into Room (symptoms) -> Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved."
+                  }
+                ],
+                "outgoing": [
+                  {
+                    "id": "01a27f1c-9cee-715a-aa8b-1590cb3722c7",
+                    "type": "ControlFlow",
+                    "name": "Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved. -> Push document to Firestore users/{uid}/symptoms"
+                  },
+                  {
+                    "id": "01a27f1c-9f51-748e-ac4a-c670d01d43f9",
+                    "type": "ControlFlow",
+                    "name": "Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved. -> Keep local-only in Room"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-9cae-723f-8a45-6d034dc402b8",
+              "type": "OpaqueAction",
+              "name": "Push document to Firestore users/{uid}/symptoms",
+              "contents": {
+                "incoming": [
+                  {
+                    "id": "01a27f1c-9cee-715a-aa8b-1590cb3722c7",
+                    "type": "ControlFlow",
+                    "name": "Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved. -> Push document to Firestore users/{uid}/symptoms"
+                  }
+                ],
+                "outgoing": [
+                  {
+                    "id": "01a27f1c-a24c-713b-9215-ddc7ea53a39a",
+                    "type": "ControlFlow",
+                    "name": "Push document to Firestore users/{uid}/symptoms -> ?"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-9f18-72cc-ba26-b9605cbce1b6",
+              "type": "OpaqueAction",
+              "name": "Keep local-only in Room",
+              "contents": {
+                "incoming": [
+                  {
+                    "id": "01a27f1c-9f51-748e-ac4a-c670d01d43f9",
+                    "type": "ControlFlow",
+                    "name": "Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved. -> Keep local-only in Room"
+                  }
+                ],
+                "outgoing": [
+                  {
+                    "id": "01a27f1c-a6a4-7202-856a-54c4458b87cd",
+                    "type": "ControlFlow",
+                    "name": "Keep local-only in Room -> ?"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-a232-7233-9872-447838038c24",
+              "type": "MergeNode",
+              "name": "",
+              "contents": {
+                "incoming": [
+                  {
+                    "id": "01a27f1c-a24c-713b-9215-ddc7ea53a39a",
+                    "type": "ControlFlow",
+                    "name": "Push document to Firestore users/{uid}/symptoms -> ?"
+                  },
+                  {
+                    "id": "01a27f1c-a6a4-7202-856a-54c4458b87cd",
+                    "type": "ControlFlow",
+                    "name": "Keep local-only in Room -> ?"
+                  }
+                ],
+                "outgoing": [
+                  {
+                    "id": "01a27f1c-a869-717e-aeaf-1bae2e505d03",
+                    "type": "ControlFlow",
+                    "name": "? -> Refresh dayDetails & allSymptoms StateFlows"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-a84b-741d-a1b3-18728ce075e8",
+              "type": "OpaqueAction",
+              "name": "Refresh dayDetails & allSymptoms StateFlows",
+              "contents": {
+                "incoming": [
+                  {
+                    "id": "01a27f1c-a869-717e-aeaf-1bae2e505d03",
+                    "type": "ControlFlow",
+                    "name": "? -> Refresh dayDetails & allSymptoms StateFlows"
+                  }
+                ],
+                "outgoing": [
+                  {
+                    "id": "01a27f1c-aa31-710e-94fe-c7b1fa8cca37",
+                    "type": "ControlFlow",
+                    "name": "Refresh dayDetails & allSymptoms StateFlows -> ?"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-aa19-70ea-a95b-d68d1d4ab3a5",
+              "type": "ActivityFinalNode",
+              "name": "",
+              "contents": {
+                "incoming": [
+                  {
+                    "id": "01a27f1c-aa31-710e-94fe-c7b1fa8cca37",
+                    "type": "ControlFlow",
+                    "name": "Refresh dayDetails & allSymptoms StateFlows -> ?"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "01a27f1c-80a2-712f-aef2-97d9f8277b4b",
+              "type": "ControlFlow",
+              "name": "? -> Select date on CalendarScreen",
+              "contents": {
+                "activity": {
+                  "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+                  "type": "Activity",
+                  "name": "Log Symptoms for Selected Calendar Day"
+                },
+                "source": {
+                  "id": "01a27f1c-8005-75be-855a-65fbe0480c81",
+                  "type": "InitialNode",
+                  "name": ""
+                },
+                "target": {
+                  "id": "01a27f1c-8066-731b-98a4-b8b2d32653d1",
+                  "type": "OpaqueAction",
+                  "name": "Select date on CalendarScreen"
+                }
+              }
+            },
+            {
+              "id": "01a27f1c-823e-72df-959e-64cec3315705",
+              "type": "ControlFlow",
+              "name": "Select date on CalendarScreen -> Navigate to daily_log/{date} (DailyLogScreen)",
+              "contents": {
+                "activity": {
+                  "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+                  "type": "Activity",
+                  "name": "Log Symptoms for Selected Calendar Day"
+                },
+                "source": {
+                  "id": "01a27f1c-8066-731b-98a4-b8b2d32653d1",
+                  "type": "OpaqueAction",
+                  "name": "Select date on CalendarScreen"
+                },
+                "target": {
+                  "id": "01a27f1c-81b6-77af-927c-ac0fab378a9c",
+                  "type": "OpaqueAction",
+                  "name": "Navigate to daily_log/{date} (DailyLogScreen)"
+                }
+              }
+            },
+            {
+              "id": "01a27f1c-844e-746d-8b9a-cbbe3b470a44",
+              "type": "ControlFlow",
+              "name": "Navigate to daily_log/{date} (DailyLogScreen) -> Load dayDetails for selected date",
+              "contents": {
+                "activity": {
+                  "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+                  "type": "Activity",
+                  "name": "Log Symptoms for Selected Calendar Day"
+                },
+                "source": {
+                  "id": "01a27f1c-81b6-77af-927c-ac0fab378a9c",
+                  "type": "OpaqueAction",
+                  "name": "Navigate to daily_log/{date} (DailyLogScreen)"
+                },
+                "target": {
+                  "id": "01a27f1c-8360-7471-9d01-5f8184e36fe8",
+                  "type": "OpaqueAction",
+                  "name": "Load dayDetails for selected date"
+                }
+              }
+            },
+            {
+              "id": "01a27f1c-8731-7569-86e4-f462e5ac0487",
+              "type": "ControlFlow",
+              "name": "Load dayDetails for selected date -> Tap Add Symptom FAB (AddSymptomDialog)",
+              "contents": {
+                "activity": {
+                  "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+                  "type": "Activity",
+                  "name": "Log Symptoms for Selected Calendar Day"
+                },
+                "source": {
+                  "id": "01a27f1c-8360-7471-9d01-5f8184e36fe8",
+                  "type": "OpaqueAction",
+                  "name": "Load dayDetails for selected date"
+                },
+                "target": {
+                  "id": "01a27f1c-869a-771a-9941-a73ed701a2ab",
+                  "type": "OpaqueAction",
+                  "name": "Tap Add Symptom FAB (AddSymptomDialog)"
+                }
+              }
+            },
+            {
+              "id": "01a27f1c-88c4-7751-bde1-b0eb69b7c19f",
+              "type": "ControlFlow",
+              "name": "Tap Add Symptom FAB (AddSymptomDialog) -> Custom symptom?",
+              "contents": {
+                "activity": {
+                  "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+                  "type": "Activity",
+                  "name": "Log Symptoms for Selected Calendar Day"
+                },
+                "source": {
+                  "id": "01a27f1c-869a-771a-9941-a73ed701a2ab",
+                  "type": "OpaqueAction",
+                  "name": "Tap Add Symptom FAB (AddSymptomDialog)"
+                },
+                "target": {
+                  "id": "01a27f1c-87fa-73af-8585-7574c15e1433",
+                  "type": "DecisionNode",
+                  "name": "Custom symptom?"
+                }
+              }
+            },
+            {
+              "id": "01a27f1c-8a94-76cb-b72e-4d495252d3a4",
+              "type": "ControlFlow",
+              "name": "Custom symptom? -> Enter custom symptom name",
+              "contents": {
+                "activity": {
+                  "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+                  "type": "Activity",
+                  "name": "Log Symptoms for Selected Calendar Day"
+                },
+                "guard": "yes",
+                "source": {
+                  "id": "01a27f1c-87fa-73af-8585-7574c15e1433",
+                  "type": "DecisionNode",
+                  "name": "Custom symptom?"
+                },
+                "target": {
+                  "id": "01a27f1c-8a5f-7218-8049-85386aabff64",
+                  "type": "OpaqueAction",
+                  "name": "Enter custom symptom name"
+                }
+              }
+            },
+            {
+              "id": "01a27f1c-8c1b-73a8-abb7-cbc2a5f2645e",
+              "type": "ControlFlow",
+              "name": "Custom symptom? -> Pick from predefinedSymptoms list",
+              "contents": {
+                "activity": {
+                  "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+                  "type": "Activity",
+                  "name": "Log Symptoms for Selected Calendar Day"
+                },
+                "guard": "no",
+                "source": {
+                  "id": "01a27f1c-87fa-73af-8585-7574c15e1433",
+                  "type": "DecisionNode",
+                  "name": "Custom symptom?"
+                },
+                "target": {
+                  "id": "01a27f1c-8bfc-7428-8f44-833e0f4bc658",
+                  "type": "OpaqueAction",
+                  "name": "Pick from predefinedSymptoms list"
+                }
+              }
+            },
+            {
+              "id": "01a27f1c-8e17-73f2-a978-452e10912efb",
+              "type": "ControlFlow",
+              "name": "Enter custom symptom name -> ?",
+              "contents": {
+                "activity": {
+                  "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+                  "type": "Activity",
+                  "name": "Log Symptoms for Selected Calendar Day"
+                },
+                "source": {
+                  "id": "01a27f1c-8a5f-7218-8049-85386aabff64",
+                  "type": "OpaqueAction",
+                  "name": "Enter custom symptom name"
+                },
+                "target": {
+                  "id": "01a27f1c-8df5-74cb-afb0-5a5897e5e9d8",
+                  "type": "MergeNode",
+                  "name": ""
+                }
+              }
+            },
+            {
+              "id": "01a27f1c-8ff4-742a-b24e-cae3588521a1",
+              "type": "ControlFlow",
+              "name": "Pick from predefinedSymptoms list -> ?",
+              "contents": {
+                "activity": {
+                  "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+                  "type": "Activity",
+                  "name": "Log Symptoms for Selected Calendar Day"
+                },
+                "source": {
+                  "id": "01a27f1c-8bfc-7428-8f44-833e0f4bc658",
+                  "type": "OpaqueAction",
+                  "name": "Pick from predefinedSymptoms list"
+                },
+                "target": {
+                  "id": "01a27f1c-8df5-74cb-afb0-5a5897e5e9d8",
+                  "type": "MergeNode",
+                  "name": ""
+                }
+              }
+            },
+            {
+              "id": "01a27f1c-9210-72df-b359-42280190a033",
+              "type": "ControlFlow",
+              "name": "? -> Optionally select intensity (light / medium / heavy)",
+              "contents": {
+                "activity": {
+                  "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+                  "type": "Activity",
+                  "name": "Log Symptoms for Selected Calendar Day"
+                },
+                "source": {
+                  "id": "01a27f1c-8df5-74cb-afb0-5a5897e5e9d8",
+                  "type": "MergeNode",
+                  "name": ""
+                },
+                "target": {
+                  "id": "01a27f1c-91e0-75d6-bdc6-7f06022adc09",
+                  "type": "OpaqueAction",
+                  "name": "Optionally select intensity (light / medium / heavy)"
+                }
+              }
+            },
+            {
+              "id": "01a27f1c-9464-7744-8d15-7f072465c240",
+              "type": "ControlFlow",
+              "name": "Optionally select intensity (light / medium / heavy) -> Tap Add",
+              "contents": {
+                "activity": {
+                  "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+                  "type": "Activity",
+                  "name": "Log Symptoms for Selected Calendar Day"
+                },
+                "source": {
+                  "id": "01a27f1c-91e0-75d6-bdc6-7f06022adc09",
+                  "type": "OpaqueAction",
+                  "name": "Optionally select intensity (light / medium / heavy)"
+                },
+                "target": {
+                  "id": "01a27f1c-9435-765b-a9cf-9d72e78c8204",
+                  "type": "OpaqueAction",
+                  "name": "Tap Add"
+                }
+              }
+            },
+            {
+              "id": "01a27f1c-9749-77f8-a079-2075cf103ceb",
+              "type": "ControlFlow",
+              "name": "Tap Add -> ViewModel.addSymptom() -> PeriodRepository.insertSymptom()",
+              "contents": {
+                "activity": {
+                  "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+                  "type": "Activity",
+                  "name": "Log Symptoms for Selected Calendar Day"
+                },
+                "source": {
+                  "id": "01a27f1c-9435-765b-a9cf-9d72e78c8204",
+                  "type": "OpaqueAction",
+                  "name": "Tap Add"
+                },
+                "target": {
+                  "id": "01a27f1c-9719-75f7-8f17-42ed96b7f71d",
+                  "type": "OpaqueAction",
+                  "name": "ViewModel.addSymptom() -> PeriodRepository.insertSymptom()"
+                }
+              }
+            },
+            {
+              "id": "01a27f1c-98b3-700d-b3c0-d63354267d4f",
+              "type": "ControlFlow",
+              "name": "ViewModel.addSymptom() -> PeriodRepository.insertSymptom() -> Insert SymptomEntry into Room (symptoms)",
+              "contents": {
+                "activity": {
+                  "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+                  "type": "Activity",
+                  "name": "Log Symptoms for Selected Calendar Day"
+                },
+                "source": {
+                  "id": "01a27f1c-9719-75f7-8f17-42ed96b7f71d",
+                  "type": "OpaqueAction",
+                  "name": "ViewModel.addSymptom() -> PeriodRepository.insertSymptom()"
+                },
+                "target": {
+                  "id": "01a27f1c-988d-74df-b04d-85163e38f35a",
+                  "type": "OpaqueAction",
+                  "name": "Insert SymptomEntry into Room (symptoms)"
+                }
+              }
+            },
+            {
+              "id": "01a27f1c-9a95-77aa-80ce-4435bcab8eb0",
+              "type": "ControlFlow",
+              "name": "Insert SymptomEntry into Room (symptoms) -> Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved.",
+              "contents": {
+                "activity": {
+                  "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+                  "type": "Activity",
+                  "name": "Log Symptoms for Selected Calendar Day"
+                },
+                "source": {
+                  "id": "01a27f1c-988d-74df-b04d-85163e38f35a",
+                  "type": "OpaqueAction",
+                  "name": "Insert SymptomEntry into Room (symptoms)"
+                },
+                "target": {
+                  "id": "01a27f1c-99d8-746e-9d1f-345b052fda0c",
+                  "type": "DecisionNode",
+                  "name": "Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved."
+                }
+              }
+            },
+            {
+              "id": "01a27f1c-9cee-715a-aa8b-1590cb3722c7",
+              "type": "ControlFlow",
+              "name": "Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved. -> Push document to Firestore users/{uid}/symptoms",
+              "contents": {
+                "activity": {
+                  "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+                  "type": "Activity",
+                  "name": "Log Symptoms for Selected Calendar Day"
+                },
+                "guard": "yes",
+                "source": {
+                  "id": "01a27f1c-99d8-746e-9d1f-345b052fda0c",
+                  "type": "DecisionNode",
+                  "name": "Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved."
+                },
+                "target": {
+                  "id": "01a27f1c-9cae-723f-8a45-6d034dc402b8",
+                  "type": "OpaqueAction",
+                  "name": "Push document to Firestore users/{uid}/symptoms"
+                }
+              }
+            },
+            {
+              "id": "01a27f1c-9f51-748e-ac4a-c670d01d43f9",
+              "type": "ControlFlow",
+              "name": "Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved. -> Keep local-only in Room",
+              "contents": {
+                "activity": {
+                  "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+                  "type": "Activity",
+                  "name": "Log Symptoms for Selected Calendar Day"
+                },
+                "guard": "no",
+                "source": {
+                  "id": "01a27f1c-99d8-746e-9d1f-345b052fda0c",
+                  "type": "DecisionNode",
+                  "name": "Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved."
+                },
+                "target": {
+                  "id": "01a27f1c-9f18-72cc-ba26-b9605cbce1b6",
+                  "type": "OpaqueAction",
+                  "name": "Keep local-only in Room"
+                }
+              }
+            },
+            {
+              "id": "01a27f1c-a24c-713b-9215-ddc7ea53a39a",
+              "type": "ControlFlow",
+              "name": "Push document to Firestore users/{uid}/symptoms -> ?",
+              "contents": {
+                "activity": {
+                  "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+                  "type": "Activity",
+                  "name": "Log Symptoms for Selected Calendar Day"
+                },
+                "source": {
+                  "id": "01a27f1c-9cae-723f-8a45-6d034dc402b8",
+                  "type": "OpaqueAction",
+                  "name": "Push document to Firestore users/{uid}/symptoms"
+                },
+                "target": {
+                  "id": "01a27f1c-a232-7233-9872-447838038c24",
+                  "type": "MergeNode",
+                  "name": ""
+                }
+              }
+            },
+            {
+              "id": "01a27f1c-a6a4-7202-856a-54c4458b87cd",
+              "type": "ControlFlow",
+              "name": "Keep local-only in Room -> ?",
+              "contents": {
+                "activity": {
+                  "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+                  "type": "Activity",
+                  "name": "Log Symptoms for Selected Calendar Day"
+                },
+                "source": {
+                  "id": "01a27f1c-9f18-72cc-ba26-b9605cbce1b6",
+                  "type": "OpaqueAction",
+                  "name": "Keep local-only in Room"
+                },
+                "target": {
+                  "id": "01a27f1c-a232-7233-9872-447838038c24",
+                  "type": "MergeNode",
+                  "name": ""
+                }
+              }
+            },
+            {
+              "id": "01a27f1c-a869-717e-aeaf-1bae2e505d03",
+              "type": "ControlFlow",
+              "name": "? -> Refresh dayDetails & allSymptoms StateFlows",
+              "contents": {
+                "activity": {
+                  "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+                  "type": "Activity",
+                  "name": "Log Symptoms for Selected Calendar Day"
+                },
+                "source": {
+                  "id": "01a27f1c-a232-7233-9872-447838038c24",
+                  "type": "MergeNode",
+                  "name": ""
+                },
+                "target": {
+                  "id": "01a27f1c-a84b-741d-a1b3-18728ce075e8",
+                  "type": "OpaqueAction",
+                  "name": "Refresh dayDetails & allSymptoms StateFlows"
+                }
+              }
+            },
+            {
+              "id": "01a27f1c-aa31-710e-94fe-c7b1fa8cca37",
+              "type": "ControlFlow",
+              "name": "Refresh dayDetails & allSymptoms StateFlows -> ?",
+              "contents": {
+                "activity": {
+                  "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+                  "type": "Activity",
+                  "name": "Log Symptoms for Selected Calendar Day"
+                },
+                "source": {
+                  "id": "01a27f1c-a84b-741d-a1b3-18728ce075e8",
+                  "type": "OpaqueAction",
+                  "name": "Refresh dayDetails & allSymptoms StateFlows"
+                },
+                "target": {
+                  "id": "01a27f1c-aa19-70ea-a95b-d68d1d4ab3a5",
+                  "type": "ActivityFinalNode",
+                  "name": ""
+                }
+              }
+            },
+            {
+              "id": "01a27f1c-8848-71e9-9eb9-fa874642aec5",
+              "type": "Comment",
+              "name": "Custom symptom?",
+              "contents": {
+                "annotatedElement": [
+                  {
+                    "id": "01a27f1c-87fa-73af-8585-7574c15e1433",
+                    "type": "DecisionNode",
+                    "name": "Custom symptom?"
+                  }
+                ],
+                "body": "Custom symptom?"
+              }
+            },
+            {
+              "id": "01a27f1c-9a4d-771c-8b38-4075f1364563",
+              "type": "Comment",
+              "name": "Cloud sync is best-effort. Room is written first. If Firesto...",
+              "contents": {
+                "annotatedElement": [
+                  {
+                    "id": "01a27f1c-99d8-746e-9d1f-345b052fda0c",
+                    "type": "DecisionNode",
+                    "name": "Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved."
+                  }
+                ],
+                "body": "Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved."
+              }
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-7f9c-72f8-aafc-5f23b9e6fd0c",
+      "type": "UML_INITIAL_NODE",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 246,
+        "y": 200,
+        "width": 28,
+        "height": 28
+      },
+      "name": "",
+      "description": "Uml initial node: an object of the diagram, the view of a InitialNode model element",
+      "contents": {
+        "element_id": "01a27f1c-8005-75be-855a-65fbe0480c81",
+        "element_class": "InitialNode",
+        "model": {
+          "outgoing": [
+            {
+              "id": "01a27f1c-80a2-712f-aef2-97d9f8277b4b",
+              "type": "ControlFlow",
+              "name": "? -> Select date on CalendarScreen"
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-800d-7138-8f2c-4cb8c53d691d",
+      "type": "UML_OPAQUE_ACTION",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 178,
+        "y": 264,
+        "width": 165,
+        "height": 72
+      },
+      "name": "Select date on CalendarScreen",
+      "description": "Uml opaque action: a container holding other objects, the view of a OpaqueAction model element",
+      "contents": {
+        "element_id": "01a27f1c-8066-731b-98a4-b8b2d32653d1",
+        "element_class": "OpaqueAction",
+        "model": {
+          "incoming": [
+            {
+              "id": "01a27f1c-80a2-712f-aef2-97d9f8277b4b",
+              "type": "ControlFlow",
+              "name": "? -> Select date on CalendarScreen"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "01a27f1c-823e-72df-959e-64cec3315705",
+              "type": "ControlFlow",
+              "name": "Select date on CalendarScreen -> Navigate to daily_log/{date} (DailyLogScreen)"
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-8086-7422-882a-7143a793e96c",
+      "type": "UML_CONTROL_FLOW",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 245,
+        "y": 228,
+        "width": 30,
+        "height": 51
+      },
+      "connector_ends": [
+        {
+          "x": 260,
+          "y": 228
+        },
+        {
+          "x": 260,
+          "y": 264
+        }
+      ],
+      "name": "",
+      "description": "Uml control flow: a line connecting two objects, the view of a ControlFlow model element",
+      "contents": {
+        "element_id": "01a27f1c-80a2-712f-aef2-97d9f8277b4b",
+        "element_class": "ControlFlow",
+        "model": {
+          "activity": {
+            "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+            "type": "Activity",
+            "name": "Log Symptoms for Selected Calendar Day"
+          },
+          "source": {
+            "id": "01a27f1c-8005-75be-855a-65fbe0480c81",
+            "type": "InitialNode",
+            "name": ""
+          },
+          "target": {
+            "id": "01a27f1c-8066-731b-98a4-b8b2d32653d1",
+            "type": "OpaqueAction",
+            "name": "Select date on CalendarScreen"
+          }
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-7f9c-72f8-aafc-5f23b9e6fd0c",
+        "end2_object_id": "01a27f1c-800d-7138-8f2c-4cb8c53d691d"
+      }
+    },
+    {
+      "id": "01a27f1c-81ac-754b-a19a-c6f7c79a9594",
+      "type": "UML_OPAQUE_ACTION",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 178,
+        "y": 384,
+        "width": 165,
+        "height": 72
+      },
+      "name": "Navigate to daily_log/{date} (DailyLogScreen)",
+      "description": "Uml opaque action: a container holding other objects, the view of a OpaqueAction model element",
+      "contents": {
+        "element_id": "01a27f1c-81b6-77af-927c-ac0fab378a9c",
+        "element_class": "OpaqueAction",
+        "model": {
+          "incoming": [
+            {
+              "id": "01a27f1c-823e-72df-959e-64cec3315705",
+              "type": "ControlFlow",
+              "name": "Select date on CalendarScreen -> Navigate to daily_log/{date} (DailyLogScreen)"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "01a27f1c-844e-746d-8b9a-cbbe3b470a44",
+              "type": "ControlFlow",
+              "name": "Navigate to daily_log/{date} (DailyLogScreen) -> Load dayDetails for selected date"
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-8228-77a6-ac0f-53aebfcba02e",
+      "type": "UML_CONTROL_FLOW",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 245,
+        "y": 336,
+        "width": 30,
+        "height": 63
+      },
+      "connector_ends": [
+        {
+          "x": 260,
+          "y": 336
+        },
+        {
+          "x": 260,
+          "y": 384
+        }
+      ],
+      "name": "",
+      "description": "Uml control flow: a line connecting two objects, the view of a ControlFlow model element",
+      "contents": {
+        "element_id": "01a27f1c-823e-72df-959e-64cec3315705",
+        "element_class": "ControlFlow",
+        "model": {
+          "activity": {
+            "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+            "type": "Activity",
+            "name": "Log Symptoms for Selected Calendar Day"
+          },
+          "source": {
+            "id": "01a27f1c-8066-731b-98a4-b8b2d32653d1",
+            "type": "OpaqueAction",
+            "name": "Select date on CalendarScreen"
+          },
+          "target": {
+            "id": "01a27f1c-81b6-77af-927c-ac0fab378a9c",
+            "type": "OpaqueAction",
+            "name": "Navigate to daily_log/{date} (DailyLogScreen)"
+          }
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-800d-7138-8f2c-4cb8c53d691d",
+        "end2_object_id": "01a27f1c-81ac-754b-a19a-c6f7c79a9594"
+      }
+    },
+    {
+      "id": "01a27f1c-8354-73da-bfa5-e5e3376d3b8c",
+      "type": "UML_OPAQUE_ACTION",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 178,
+        "y": 504,
+        "width": 165,
+        "height": 72
+      },
+      "name": "Load dayDetails for selected date",
+      "description": "Uml opaque action: a container holding other objects, the view of a OpaqueAction model element",
+      "contents": {
+        "element_id": "01a27f1c-8360-7471-9d01-5f8184e36fe8",
+        "element_class": "OpaqueAction",
+        "model": {
+          "incoming": [
+            {
+              "id": "01a27f1c-844e-746d-8b9a-cbbe3b470a44",
+              "type": "ControlFlow",
+              "name": "Navigate to daily_log/{date} (DailyLogScreen) -> Load dayDetails for selected date"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "01a27f1c-8731-7569-86e4-f462e5ac0487",
+              "type": "ControlFlow",
+              "name": "Load dayDetails for selected date -> Tap Add Symptom FAB (AddSymptomDialog)"
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-8434-7488-8ebe-2504c3a37c05",
+      "type": "UML_CONTROL_FLOW",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 245,
+        "y": 456,
+        "width": 30,
+        "height": 63
+      },
+      "connector_ends": [
+        {
+          "x": 260,
+          "y": 456
+        },
+        {
+          "x": 260,
+          "y": 504
+        }
+      ],
+      "name": "",
+      "description": "Uml control flow: a line connecting two objects, the view of a ControlFlow model element",
+      "contents": {
+        "element_id": "01a27f1c-844e-746d-8b9a-cbbe3b470a44",
+        "element_class": "ControlFlow",
+        "model": {
+          "activity": {
+            "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+            "type": "Activity",
+            "name": "Log Symptoms for Selected Calendar Day"
+          },
+          "source": {
+            "id": "01a27f1c-81b6-77af-927c-ac0fab378a9c",
+            "type": "OpaqueAction",
+            "name": "Navigate to daily_log/{date} (DailyLogScreen)"
+          },
+          "target": {
+            "id": "01a27f1c-8360-7471-9d01-5f8184e36fe8",
+            "type": "OpaqueAction",
+            "name": "Load dayDetails for selected date"
+          }
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-81ac-754b-a19a-c6f7c79a9594",
+        "end2_object_id": "01a27f1c-8354-73da-bfa5-e5e3376d3b8c"
+      }
+    },
+    {
+      "id": "01a27f1c-867d-70ef-af50-301aa404beea",
+      "type": "UML_OPAQUE_ACTION",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 178,
+        "y": 624,
+        "width": 165,
+        "height": 72
+      },
+      "name": "Tap Add Symptom FAB (AddSymptomDialog)",
+      "description": "Uml opaque action: a container holding other objects, the view of a OpaqueAction model element",
+      "contents": {
+        "element_id": "01a27f1c-869a-771a-9941-a73ed701a2ab",
+        "element_class": "OpaqueAction",
+        "model": {
+          "incoming": [
+            {
+              "id": "01a27f1c-8731-7569-86e4-f462e5ac0487",
+              "type": "ControlFlow",
+              "name": "Load dayDetails for selected date -> Tap Add Symptom FAB (AddSymptomDialog)"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "01a27f1c-88c4-7751-bde1-b0eb69b7c19f",
+              "type": "ControlFlow",
+              "name": "Tap Add Symptom FAB (AddSymptomDialog) -> Custom symptom?"
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-871e-71fa-acd2-85c21bd6d262",
+      "type": "UML_CONTROL_FLOW",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 245,
+        "y": 576,
+        "width": 30,
+        "height": 63
+      },
+      "connector_ends": [
+        {
+          "x": 260,
+          "y": 576
+        },
+        {
+          "x": 260,
+          "y": 624
+        }
+      ],
+      "name": "",
+      "description": "Uml control flow: a line connecting two objects, the view of a ControlFlow model element",
+      "contents": {
+        "element_id": "01a27f1c-8731-7569-86e4-f462e5ac0487",
+        "element_class": "ControlFlow",
+        "model": {
+          "activity": {
+            "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+            "type": "Activity",
+            "name": "Log Symptoms for Selected Calendar Day"
+          },
+          "source": {
+            "id": "01a27f1c-8360-7471-9d01-5f8184e36fe8",
+            "type": "OpaqueAction",
+            "name": "Load dayDetails for selected date"
+          },
+          "target": {
+            "id": "01a27f1c-869a-771a-9941-a73ed701a2ab",
+            "type": "OpaqueAction",
+            "name": "Tap Add Symptom FAB (AddSymptomDialog)"
+          }
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-8354-73da-bfa5-e5e3376d3b8c",
+        "end2_object_id": "01a27f1c-867d-70ef-af50-301aa404beea"
+      }
+    },
+    {
+      "id": "01a27f1c-87ca-74bf-bac0-7d3bb6e64548",
+      "type": "UML_DECISION_NODE",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 232,
+        "y": 732,
+        "width": 56,
+        "height": 56
+      },
+      "name": "Custom symptom?",
+      "description": "Uml decision node: an object of the diagram, the view of a DecisionNode model element",
+      "contents": {
+        "element_id": "01a27f1c-87fa-73af-8585-7574c15e1433",
+        "element_class": "DecisionNode",
+        "model": {
+          "incoming": [
+            {
+              "id": "01a27f1c-88c4-7751-bde1-b0eb69b7c19f",
+              "type": "ControlFlow",
+              "name": "Tap Add Symptom FAB (AddSymptomDialog) -> Custom symptom?"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "01a27f1c-8a94-76cb-b72e-4d495252d3a4",
+              "type": "ControlFlow",
+              "name": "Custom symptom? -> Enter custom symptom name"
+            },
+            {
+              "id": "01a27f1c-8c1b-73a8-abb7-cbc2a5f2645e",
+              "type": "ControlFlow",
+              "name": "Custom symptom? -> Pick from predefinedSymptoms list"
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-8826-76dd-97fd-add354efc3d1",
+      "type": "UML_COMMENT",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": -60,
+        "y": 670,
+        "width": 210,
+        "height": 182
+      },
+      "name": "",
+      "description": "Uml comment: an object of the diagram, the view of a Comment model element",
+      "contents": {
+        "element_id": "01a27f1c-8848-71e9-9eb9-fa874642aec5",
+        "element_class": "Comment",
+        "text": "«decisionInput»\nCustom symptom?",
+        "model": {
+          "annotatedElement": [
+            {
+              "id": "01a27f1c-87fa-73af-8585-7574c15e1433",
+              "type": "DecisionNode",
+              "name": "Custom symptom?"
+            }
+          ],
+          "body": "Custom symptom?"
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-887d-76da-9581-614eb2e15afe",
+      "type": "UML_COMMENT_CONNECTOR",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 150,
+        "y": 760,
+        "width": 82,
+        "height": 1
+      },
+      "connector_ends": [
+        {
+          "x": 150,
+          "y": 761
+        },
+        {
+          "x": 232,
+          "y": 760
+        }
+      ],
+      "name": "",
+      "description": "Uml comment connector: a line connecting two objects",
+      "contents": {},
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-8826-76dd-97fd-add354efc3d1",
+        "end2_object_id": "01a27f1c-87ca-74bf-bac0-7d3bb6e64548"
+      }
+    },
+    {
+      "id": "01a27f1c-88b5-75e0-bf73-925e24b0a9d6",
+      "type": "UML_CONTROL_FLOW",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 245,
+        "y": 696,
+        "width": 30,
+        "height": 51
+      },
+      "connector_ends": [
+        {
+          "x": 260,
+          "y": 696
+        },
+        {
+          "x": 260,
+          "y": 732
+        }
+      ],
+      "name": "",
+      "description": "Uml control flow: a line connecting two objects, the view of a ControlFlow model element",
+      "contents": {
+        "element_id": "01a27f1c-88c4-7751-bde1-b0eb69b7c19f",
+        "element_class": "ControlFlow",
+        "model": {
+          "activity": {
+            "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+            "type": "Activity",
+            "name": "Log Symptoms for Selected Calendar Day"
+          },
+          "source": {
+            "id": "01a27f1c-869a-771a-9941-a73ed701a2ab",
+            "type": "OpaqueAction",
+            "name": "Tap Add Symptom FAB (AddSymptomDialog)"
+          },
+          "target": {
+            "id": "01a27f1c-87fa-73af-8585-7574c15e1433",
+            "type": "DecisionNode",
+            "name": "Custom symptom?"
+          }
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-867d-70ef-af50-301aa404beea",
+        "end2_object_id": "01a27f1c-87ca-74bf-bac0-7d3bb6e64548"
+      }
+    },
+    {
+      "id": "01a27f1c-8a03-717b-bd95-b862867965be",
+      "type": "UML_OPAQUE_ACTION",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 178,
+        "y": 824,
+        "width": 165,
+        "height": 72
+      },
+      "name": "Enter custom symptom name",
+      "description": "Uml opaque action: a container holding other objects, the view of a OpaqueAction model element",
+      "contents": {
+        "element_id": "01a27f1c-8a5f-7218-8049-85386aabff64",
+        "element_class": "OpaqueAction",
+        "model": {
+          "incoming": [
+            {
+              "id": "01a27f1c-8a94-76cb-b72e-4d495252d3a4",
+              "type": "ControlFlow",
+              "name": "Custom symptom? -> Enter custom symptom name"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "01a27f1c-8e17-73f2-a978-452e10912efb",
+              "type": "ControlFlow",
+              "name": "Enter custom symptom name -> ?"
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-8a7f-74e7-8ed5-eba097345958",
+      "type": "UML_CONTROL_FLOW",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 245,
+        "y": 788,
+        "width": 47,
+        "height": 51
+      },
+      "connector_ends": [
+        {
+          "x": 260,
+          "y": 788
+        },
+        {
+          "x": 260,
+          "y": 824
+        }
+      ],
+      "name": "",
+      "description": "Uml control flow: a line connecting two objects, the view of a ControlFlow model element",
+      "contents": {
+        "element_id": "01a27f1c-8a94-76cb-b72e-4d495252d3a4",
+        "element_class": "ControlFlow",
+        "model": {
+          "activity": {
+            "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+            "type": "Activity",
+            "name": "Log Symptoms for Selected Calendar Day"
+          },
+          "guard": "yes",
+          "source": {
+            "id": "01a27f1c-87fa-73af-8585-7574c15e1433",
+            "type": "DecisionNode",
+            "name": "Custom symptom?"
+          },
+          "target": {
+            "id": "01a27f1c-8a5f-7218-8049-85386aabff64",
+            "type": "OpaqueAction",
+            "name": "Enter custom symptom name"
+          },
+          "children": [
+            {
+              "id": "01a27f1c-8b54-7510-aed2-faab28501096",
+              "type": "OpaqueExpression",
+              "name": "guard",
+              "contents": {
+                "visibility": "public",
+                "body": [
+                  "yes"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-87ca-74bf-bac0-7d3bb6e64548",
+        "end2_object_id": "01a27f1c-8a03-717b-bd95-b862867965be"
+      }
+    },
+    {
+      "id": "01a27f1c-8b71-7123-ab3c-56343f2f04e9",
+      "type": "UML_OPAQUE_ACTION",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 416,
+        "y": 824,
+        "width": 165,
+        "height": 72
+      },
+      "name": "Pick from predefinedSymptoms list",
+      "description": "Uml opaque action: a container holding other objects, the view of a OpaqueAction model element",
+      "contents": {
+        "element_id": "01a27f1c-8bfc-7428-8f44-833e0f4bc658",
+        "element_class": "OpaqueAction",
+        "model": {
+          "incoming": [
+            {
+              "id": "01a27f1c-8c1b-73a8-abb7-cbc2a5f2645e",
+              "type": "ControlFlow",
+              "name": "Custom symptom? -> Pick from predefinedSymptoms list"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "01a27f1c-8ff4-742a-b24e-cae3588521a1",
+              "type": "ControlFlow",
+              "name": "Pick from predefinedSymptoms list -> ?"
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-8c11-72bd-8d3f-9ad1c63cdb68",
+      "type": "UML_CONTROL_FLOW",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 288,
+        "y": 741,
+        "width": 225,
+        "height": 98
+      },
+      "connector_ends": [
+        {
+          "x": 288,
+          "y": 760
+        },
+        {
+          "x": 498,
+          "y": 824
+        }
+      ],
+      "name": "",
+      "description": "Uml control flow: a line connecting two objects, the view of a ControlFlow model element",
+      "contents": {
+        "element_id": "01a27f1c-8c1b-73a8-abb7-cbc2a5f2645e",
+        "element_class": "ControlFlow",
+        "model": {
+          "activity": {
+            "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+            "type": "Activity",
+            "name": "Log Symptoms for Selected Calendar Day"
+          },
+          "guard": "no",
+          "source": {
+            "id": "01a27f1c-87fa-73af-8585-7574c15e1433",
+            "type": "DecisionNode",
+            "name": "Custom symptom?"
+          },
+          "target": {
+            "id": "01a27f1c-8bfc-7428-8f44-833e0f4bc658",
+            "type": "OpaqueAction",
+            "name": "Pick from predefinedSymptoms list"
+          },
+          "children": [
+            {
+              "id": "01a27f1c-8d54-77a2-afd3-4af9f0a67a56",
+              "type": "OpaqueExpression",
+              "name": "guard",
+              "contents": {
+                "visibility": "public",
+                "body": [
+                  "no"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-87ca-74bf-bac0-7d3bb6e64548",
+        "end2_object_id": "01a27f1c-8b71-7123-ab3c-56343f2f04e9"
+      }
+    },
+    {
+      "id": "01a27f1c-8d61-767e-bd45-768a3fffae88",
+      "type": "UML_MERGE_NODE",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 232,
+        "y": 932,
+        "width": 56,
+        "height": 56
+      },
+      "name": "",
+      "description": "Uml merge node: an object of the diagram, the view of a MergeNode model element",
+      "contents": {
+        "element_id": "01a27f1c-8df5-74cb-afb0-5a5897e5e9d8",
+        "element_class": "MergeNode",
+        "model": {
+          "incoming": [
+            {
+              "id": "01a27f1c-8e17-73f2-a978-452e10912efb",
+              "type": "ControlFlow",
+              "name": "Enter custom symptom name -> ?"
+            },
+            {
+              "id": "01a27f1c-8ff4-742a-b24e-cae3588521a1",
+              "type": "ControlFlow",
+              "name": "Pick from predefinedSymptoms list -> ?"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "01a27f1c-9210-72df-b359-42280190a033",
+              "type": "ControlFlow",
+              "name": "? -> Optionally select intensity (light / medium / heavy)"
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-8dfb-7469-8235-66130d6f17c0",
+      "type": "UML_CONTROL_FLOW",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 245,
+        "y": 896,
+        "width": 30,
+        "height": 51
+      },
+      "connector_ends": [
+        {
+          "x": 260,
+          "y": 896
+        },
+        {
+          "x": 260,
+          "y": 932
+        }
+      ],
+      "name": "",
+      "description": "Uml control flow: a line connecting two objects, the view of a ControlFlow model element",
+      "contents": {
+        "element_id": "01a27f1c-8e17-73f2-a978-452e10912efb",
+        "element_class": "ControlFlow",
+        "model": {
+          "activity": {
+            "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+            "type": "Activity",
+            "name": "Log Symptoms for Selected Calendar Day"
+          },
+          "source": {
+            "id": "01a27f1c-8a5f-7218-8049-85386aabff64",
+            "type": "OpaqueAction",
+            "name": "Enter custom symptom name"
+          },
+          "target": {
+            "id": "01a27f1c-8df5-74cb-afb0-5a5897e5e9d8",
+            "type": "MergeNode",
+            "name": ""
+          }
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-8a03-717b-bd95-b862867965be",
+        "end2_object_id": "01a27f1c-8d61-767e-bd45-768a3fffae88"
+      }
+    },
+    {
+      "id": "01a27f1c-8fdb-755c-8c83-863846bb4e4d",
+      "type": "UML_CONTROL_FLOW",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 273,
+        "y": 896,
+        "width": 225,
+        "height": 79
+      },
+      "connector_ends": [
+        {
+          "x": 498,
+          "y": 896
+        },
+        {
+          "x": 288,
+          "y": 960
+        }
+      ],
+      "name": "",
+      "description": "Uml control flow: a line connecting two objects, the view of a ControlFlow model element",
+      "contents": {
+        "element_id": "01a27f1c-8ff4-742a-b24e-cae3588521a1",
+        "element_class": "ControlFlow",
+        "model": {
+          "activity": {
+            "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+            "type": "Activity",
+            "name": "Log Symptoms for Selected Calendar Day"
+          },
+          "source": {
+            "id": "01a27f1c-8bfc-7428-8f44-833e0f4bc658",
+            "type": "OpaqueAction",
+            "name": "Pick from predefinedSymptoms list"
+          },
+          "target": {
+            "id": "01a27f1c-8df5-74cb-afb0-5a5897e5e9d8",
+            "type": "MergeNode",
+            "name": ""
+          }
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-8b71-7123-ab3c-56343f2f04e9",
+        "end2_object_id": "01a27f1c-8d61-767e-bd45-768a3fffae88"
+      }
+    },
+    {
+      "id": "01a27f1c-918e-74bb-8f57-a701aadb8e08",
+      "type": "UML_OPAQUE_ACTION",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 965,
+        "y": 200,
+        "width": 165,
+        "height": 72
+      },
+      "name": "Optionally select intensity (light / medium / heavy)",
+      "description": "Uml opaque action: a container holding other objects, the view of a OpaqueAction model element",
+      "contents": {
+        "element_id": "01a27f1c-91e0-75d6-bdc6-7f06022adc09",
+        "element_class": "OpaqueAction",
+        "model": {
+          "incoming": [
+            {
+              "id": "01a27f1c-9210-72df-b359-42280190a033",
+              "type": "ControlFlow",
+              "name": "? -> Optionally select intensity (light / medium / heavy)"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "01a27f1c-9464-7744-8d15-7f072465c240",
+              "type": "ControlFlow",
+              "name": "Optionally select intensity (light / medium / heavy) -> Tap Add"
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-91ff-7479-8440-61e0ed9a8eb5",
+      "type": "UML_CONTROL_FLOW",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 288,
+        "y": 170,
+        "width": 774,
+        "height": 790
+      },
+      "connector_ends": [
+        {
+          "x": 288,
+          "y": 960
+        },
+        {
+          "x": 1047,
+          "y": 200
+        }
+      ],
+      "name": "",
+      "description": "Uml control flow: a line connecting two objects, the view of a ControlFlow model element",
+      "contents": {
+        "element_id": "01a27f1c-9210-72df-b359-42280190a033",
+        "element_class": "ControlFlow",
+        "model": {
+          "activity": {
+            "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+            "type": "Activity",
+            "name": "Log Symptoms for Selected Calendar Day"
+          },
+          "source": {
+            "id": "01a27f1c-8df5-74cb-afb0-5a5897e5e9d8",
+            "type": "MergeNode",
+            "name": ""
+          },
+          "target": {
+            "id": "01a27f1c-91e0-75d6-bdc6-7f06022adc09",
+            "type": "OpaqueAction",
+            "name": "Optionally select intensity (light / medium / heavy)"
+          }
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-8d61-767e-bd45-768a3fffae88",
+        "end2_object_id": "01a27f1c-918e-74bb-8f57-a701aadb8e08"
+      }
+    },
+    {
+      "id": "01a27f1c-93db-76d2-8449-b6d8e8dc076f",
+      "type": "UML_OPAQUE_ACTION",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 965,
+        "y": 320,
+        "width": 165,
+        "height": 72
+      },
+      "name": "Tap Add",
+      "description": "Uml opaque action: a container holding other objects, the view of a OpaqueAction model element",
+      "contents": {
+        "element_id": "01a27f1c-9435-765b-a9cf-9d72e78c8204",
+        "element_class": "OpaqueAction",
+        "model": {
+          "incoming": [
+            {
+              "id": "01a27f1c-9464-7744-8d15-7f072465c240",
+              "type": "ControlFlow",
+              "name": "Optionally select intensity (light / medium / heavy) -> Tap Add"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "01a27f1c-9749-77f8-a079-2075cf103ceb",
+              "type": "ControlFlow",
+              "name": "Tap Add -> ViewModel.addSymptom() -> PeriodRepository.insertSymptom()"
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-9456-7050-9f2c-eddb33321b67",
+      "type": "UML_CONTROL_FLOW",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 1032,
+        "y": 272,
+        "width": 30,
+        "height": 63
+      },
+      "connector_ends": [
+        {
+          "x": 1047,
+          "y": 272
+        },
+        {
+          "x": 1047,
+          "y": 320
+        }
+      ],
+      "name": "",
+      "description": "Uml control flow: a line connecting two objects, the view of a ControlFlow model element",
+      "contents": {
+        "element_id": "01a27f1c-9464-7744-8d15-7f072465c240",
+        "element_class": "ControlFlow",
+        "model": {
+          "activity": {
+            "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+            "type": "Activity",
+            "name": "Log Symptoms for Selected Calendar Day"
+          },
+          "source": {
+            "id": "01a27f1c-91e0-75d6-bdc6-7f06022adc09",
+            "type": "OpaqueAction",
+            "name": "Optionally select intensity (light / medium / heavy)"
+          },
+          "target": {
+            "id": "01a27f1c-9435-765b-a9cf-9d72e78c8204",
+            "type": "OpaqueAction",
+            "name": "Tap Add"
+          }
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-918e-74bb-8f57-a701aadb8e08",
+        "end2_object_id": "01a27f1c-93db-76d2-8449-b6d8e8dc076f"
+      }
+    },
+    {
+      "id": "01a27f1c-96a8-7767-b450-7e7259de5b19",
+      "type": "UML_OPAQUE_ACTION",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 965,
+        "y": 440,
+        "width": 165,
+        "height": 78
+      },
+      "name": "ViewModel.addSymptom() -> PeriodRepository.insertSymptom()",
+      "description": "Uml opaque action: a container holding other objects, the view of a OpaqueAction model element",
+      "contents": {
+        "element_id": "01a27f1c-9719-75f7-8f17-42ed96b7f71d",
+        "element_class": "OpaqueAction",
+        "model": {
+          "incoming": [
+            {
+              "id": "01a27f1c-9749-77f8-a079-2075cf103ceb",
+              "type": "ControlFlow",
+              "name": "Tap Add -> ViewModel.addSymptom() -> PeriodRepository.insertSymptom()"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "01a27f1c-98b3-700d-b3c0-d63354267d4f",
+              "type": "ControlFlow",
+              "name": "ViewModel.addSymptom() -> PeriodRepository.insertSymptom() -> Insert SymptomEntry into Room (symptoms)"
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-9732-70a9-a036-dd92004d30a6",
+      "type": "UML_CONTROL_FLOW",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 1032,
+        "y": 392,
+        "width": 30,
+        "height": 63
+      },
+      "connector_ends": [
+        {
+          "x": 1047,
+          "y": 392
+        },
+        {
+          "x": 1047,
+          "y": 440
+        }
+      ],
+      "name": "",
+      "description": "Uml control flow: a line connecting two objects, the view of a ControlFlow model element",
+      "contents": {
+        "element_id": "01a27f1c-9749-77f8-a079-2075cf103ceb",
+        "element_class": "ControlFlow",
+        "model": {
+          "activity": {
+            "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+            "type": "Activity",
+            "name": "Log Symptoms for Selected Calendar Day"
+          },
+          "source": {
+            "id": "01a27f1c-9435-765b-a9cf-9d72e78c8204",
+            "type": "OpaqueAction",
+            "name": "Tap Add"
+          },
+          "target": {
+            "id": "01a27f1c-9719-75f7-8f17-42ed96b7f71d",
+            "type": "OpaqueAction",
+            "name": "ViewModel.addSymptom() -> PeriodRepository.insertSymptom()"
+          }
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-93db-76d2-8449-b6d8e8dc076f",
+        "end2_object_id": "01a27f1c-96a8-7767-b450-7e7259de5b19"
+      }
+    },
+    {
+      "id": "01a27f1c-985c-779d-ba9b-d3c0e421623b",
+      "type": "UML_OPAQUE_ACTION",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 965,
+        "y": 566,
+        "width": 165,
+        "height": 72
+      },
+      "name": "Insert SymptomEntry into Room (symptoms)",
+      "description": "Uml opaque action: a container holding other objects, the view of a OpaqueAction model element",
+      "contents": {
+        "element_id": "01a27f1c-988d-74df-b04d-85163e38f35a",
+        "element_class": "OpaqueAction",
+        "model": {
+          "incoming": [
+            {
+              "id": "01a27f1c-98b3-700d-b3c0-d63354267d4f",
+              "type": "ControlFlow",
+              "name": "ViewModel.addSymptom() -> PeriodRepository.insertSymptom() -> Insert SymptomEntry into Room (symptoms)"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "01a27f1c-9a95-77aa-80ce-4435bcab8eb0",
+              "type": "ControlFlow",
+              "name": "Insert SymptomEntry into Room (symptoms) -> Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved."
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-98a8-7223-902b-8f73e65ece7c",
+      "type": "UML_CONTROL_FLOW",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 1032,
+        "y": 518,
+        "width": 30,
+        "height": 63
+      },
+      "connector_ends": [
+        {
+          "x": 1047,
+          "y": 518
+        },
+        {
+          "x": 1047,
+          "y": 566
+        }
+      ],
+      "name": "",
+      "description": "Uml control flow: a line connecting two objects, the view of a ControlFlow model element",
+      "contents": {
+        "element_id": "01a27f1c-98b3-700d-b3c0-d63354267d4f",
+        "element_class": "ControlFlow",
+        "model": {
+          "activity": {
+            "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+            "type": "Activity",
+            "name": "Log Symptoms for Selected Calendar Day"
+          },
+          "source": {
+            "id": "01a27f1c-9719-75f7-8f17-42ed96b7f71d",
+            "type": "OpaqueAction",
+            "name": "ViewModel.addSymptom() -> PeriodRepository.insertSymptom()"
+          },
+          "target": {
+            "id": "01a27f1c-988d-74df-b04d-85163e38f35a",
+            "type": "OpaqueAction",
+            "name": "Insert SymptomEntry into Room (symptoms)"
+          }
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-96a8-7767-b450-7e7259de5b19",
+        "end2_object_id": "01a27f1c-985c-779d-ba9b-d3c0e421623b"
+      }
+    },
+    {
+      "id": "01a27f1c-9961-722d-b1f5-83c388981d2c",
+      "type": "UML_DECISION_NODE",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 1019,
+        "y": 674,
+        "width": 56,
+        "height": 56
+      },
+      "name": "Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved.",
+      "description": "Uml decision node: an object of the diagram, the view of a DecisionNode model element",
+      "contents": {
+        "element_id": "01a27f1c-99d8-746e-9d1f-345b052fda0c",
+        "element_class": "DecisionNode",
+        "model": {
+          "incoming": [
+            {
+              "id": "01a27f1c-9a95-77aa-80ce-4435bcab8eb0",
+              "type": "ControlFlow",
+              "name": "Insert SymptomEntry into Room (symptoms) -> Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved."
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "01a27f1c-9cee-715a-aa8b-1590cb3722c7",
+              "type": "ControlFlow",
+              "name": "Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved. -> Push document to Firestore users/{uid}/symptoms"
+            },
+            {
+              "id": "01a27f1c-9f51-748e-ac4a-c670d01d43f9",
+              "type": "ControlFlow",
+              "name": "Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved. -> Keep local-only in Room"
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-99dc-742a-bb16-e5393ed4c701",
+      "type": "UML_COMMENT",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 1150,
+        "y": 600,
+        "width": 239,
+        "height": 207
+      },
+      "name": "",
+      "description": "Uml comment: an object of the diagram, the view of a Comment model element",
+      "contents": {
+        "element_id": "01a27f1c-9a4d-771c-8b38-4075f1364563",
+        "element_class": "Comment",
+        "text": "Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved.",
+        "model": {
+          "annotatedElement": [
+            {
+              "id": "01a27f1c-99d8-746e-9d1f-345b052fda0c",
+              "type": "DecisionNode",
+              "name": "Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved."
+            }
+          ],
+          "body": "Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved."
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-9a58-741a-99cc-8b937c852b05",
+      "type": "UML_COMMENT_CONNECTOR",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 1075,
+        "y": 702,
+        "width": 75,
+        "height": 1
+      },
+      "connector_ends": [
+        {
+          "x": 1150,
+          "y": 703
+        },
+        {
+          "x": 1075,
+          "y": 702
+        }
+      ],
+      "name": "",
+      "description": "Uml comment connector: a line connecting two objects",
+      "contents": {},
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-99dc-742a-bb16-e5393ed4c701",
+        "end2_object_id": "01a27f1c-9961-722d-b1f5-83c388981d2c"
+      }
+    },
+    {
+      "id": "01a27f1c-9a84-70a3-a9c4-19a1b30e734a",
+      "type": "UML_CONTROL_FLOW",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 1032,
+        "y": 638,
+        "width": 30,
+        "height": 51
+      },
+      "connector_ends": [
+        {
+          "x": 1047,
+          "y": 638
+        },
+        {
+          "x": 1047,
+          "y": 674
+        }
+      ],
+      "name": "",
+      "description": "Uml control flow: a line connecting two objects, the view of a ControlFlow model element",
+      "contents": {
+        "element_id": "01a27f1c-9a95-77aa-80ce-4435bcab8eb0",
+        "element_class": "ControlFlow",
+        "model": {
+          "activity": {
+            "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+            "type": "Activity",
+            "name": "Log Symptoms for Selected Calendar Day"
+          },
+          "source": {
+            "id": "01a27f1c-988d-74df-b04d-85163e38f35a",
+            "type": "OpaqueAction",
+            "name": "Insert SymptomEntry into Room (symptoms)"
+          },
+          "target": {
+            "id": "01a27f1c-99d8-746e-9d1f-345b052fda0c",
+            "type": "DecisionNode",
+            "name": "Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved."
+          }
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-985c-779d-ba9b-d3c0e421623b",
+        "end2_object_id": "01a27f1c-9961-722d-b1f5-83c388981d2c"
+      }
+    },
+    {
+      "id": "01a27f1c-9c2b-77cc-85a2-66edd990b2fd",
+      "type": "UML_OPAQUE_ACTION",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 965,
+        "y": 766,
+        "width": 165,
+        "height": 72
+      },
+      "name": "Push document to Firestore users/{uid}/symptoms",
+      "description": "Uml opaque action: a container holding other objects, the view of a OpaqueAction model element",
+      "contents": {
+        "element_id": "01a27f1c-9cae-723f-8a45-6d034dc402b8",
+        "element_class": "OpaqueAction",
+        "model": {
+          "incoming": [
+            {
+              "id": "01a27f1c-9cee-715a-aa8b-1590cb3722c7",
+              "type": "ControlFlow",
+              "name": "Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved. -> Push document to Firestore users/{uid}/symptoms"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "01a27f1c-a24c-713b-9215-ddc7ea53a39a",
+              "type": "ControlFlow",
+              "name": "Push document to Firestore users/{uid}/symptoms -> ?"
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-9cd8-7591-a53c-5d9b6bcda3dd",
+      "type": "UML_CONTROL_FLOW",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 1032,
+        "y": 730,
+        "width": 47,
+        "height": 51
+      },
+      "connector_ends": [
+        {
+          "x": 1047,
+          "y": 730
+        },
+        {
+          "x": 1047,
+          "y": 766
+        }
+      ],
+      "name": "",
+      "description": "Uml control flow: a line connecting two objects, the view of a ControlFlow model element",
+      "contents": {
+        "element_id": "01a27f1c-9cee-715a-aa8b-1590cb3722c7",
+        "element_class": "ControlFlow",
+        "model": {
+          "activity": {
+            "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+            "type": "Activity",
+            "name": "Log Symptoms for Selected Calendar Day"
+          },
+          "guard": "yes",
+          "source": {
+            "id": "01a27f1c-99d8-746e-9d1f-345b052fda0c",
+            "type": "DecisionNode",
+            "name": "Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved."
+          },
+          "target": {
+            "id": "01a27f1c-9cae-723f-8a45-6d034dc402b8",
+            "type": "OpaqueAction",
+            "name": "Push document to Firestore users/{uid}/symptoms"
+          },
+          "children": [
+            {
+              "id": "01a27f1c-9e94-7527-aa83-b4ff8bb4e906",
+              "type": "OpaqueExpression",
+              "name": "guard",
+              "contents": {
+                "visibility": "public",
+                "body": [
+                  "yes"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-9961-722d-b1f5-83c388981d2c",
+        "end2_object_id": "01a27f1c-9c2b-77cc-85a2-66edd990b2fd"
+      }
+    },
+    {
+      "id": "01a27f1c-9ea2-714e-98b3-9ff86b37da99",
+      "type": "UML_OPAQUE_ACTION",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 727,
+        "y": 766,
+        "width": 165,
+        "height": 72
+      },
+      "name": "Keep local-only in Room",
+      "description": "Uml opaque action: a container holding other objects, the view of a OpaqueAction model element",
+      "contents": {
+        "element_id": "01a27f1c-9f18-72cc-ba26-b9605cbce1b6",
+        "element_class": "OpaqueAction",
+        "model": {
+          "incoming": [
+            {
+              "id": "01a27f1c-9f51-748e-ac4a-c670d01d43f9",
+              "type": "ControlFlow",
+              "name": "Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved. -> Keep local-only in Room"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "01a27f1c-a6a4-7202-856a-54c4458b87cd",
+              "type": "ControlFlow",
+              "name": "Keep local-only in Room -> ?"
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-9f43-70db-832e-55797a58e72b",
+      "type": "UML_CONTROL_FLOW",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 794,
+        "y": 683,
+        "width": 225,
+        "height": 98
+      },
+      "connector_ends": [
+        {
+          "x": 1019,
+          "y": 702
+        },
+        {
+          "x": 809,
+          "y": 766
+        }
+      ],
+      "name": "",
+      "description": "Uml control flow: a line connecting two objects, the view of a ControlFlow model element",
+      "contents": {
+        "element_id": "01a27f1c-9f51-748e-ac4a-c670d01d43f9",
+        "element_class": "ControlFlow",
+        "model": {
+          "activity": {
+            "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+            "type": "Activity",
+            "name": "Log Symptoms for Selected Calendar Day"
+          },
+          "guard": "no",
+          "source": {
+            "id": "01a27f1c-99d8-746e-9d1f-345b052fda0c",
+            "type": "DecisionNode",
+            "name": "Cloud sync is best-effort. Room is written first. If Firestore fails, the repository catches and logs the error; the local symptom remains saved."
+          },
+          "target": {
+            "id": "01a27f1c-9f18-72cc-ba26-b9605cbce1b6",
+            "type": "OpaqueAction",
+            "name": "Keep local-only in Room"
+          },
+          "children": [
+            {
+              "id": "01a27f1c-a13a-7018-a0d5-4dc8f2d9e228",
+              "type": "OpaqueExpression",
+              "name": "guard",
+              "contents": {
+                "visibility": "public",
+                "body": [
+                  "no"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-9961-722d-b1f5-83c388981d2c",
+        "end2_object_id": "01a27f1c-9ea2-714e-98b3-9ff86b37da99"
+      }
+    },
+    {
+      "id": "01a27f1c-a148-7585-b6bf-832ddd600cce",
+      "type": "UML_MERGE_NODE",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 1019,
+        "y": 874,
+        "width": 56,
+        "height": 56
+      },
+      "name": "",
+      "description": "Uml merge node: an object of the diagram, the view of a MergeNode model element",
+      "contents": {
+        "element_id": "01a27f1c-a232-7233-9872-447838038c24",
+        "element_class": "MergeNode",
+        "model": {
+          "incoming": [
+            {
+              "id": "01a27f1c-a24c-713b-9215-ddc7ea53a39a",
+              "type": "ControlFlow",
+              "name": "Push document to Firestore users/{uid}/symptoms -> ?"
+            },
+            {
+              "id": "01a27f1c-a6a4-7202-856a-54c4458b87cd",
+              "type": "ControlFlow",
+              "name": "Keep local-only in Room -> ?"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "01a27f1c-a869-717e-aeaf-1bae2e505d03",
+              "type": "ControlFlow",
+              "name": "? -> Refresh dayDetails & allSymptoms StateFlows"
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-a237-762f-810a-cd96cd139f1c",
+      "type": "UML_CONTROL_FLOW",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 1032,
+        "y": 838,
+        "width": 30,
+        "height": 51
+      },
+      "connector_ends": [
+        {
+          "x": 1047,
+          "y": 838
+        },
+        {
+          "x": 1047,
+          "y": 874
+        }
+      ],
+      "name": "",
+      "description": "Uml control flow: a line connecting two objects, the view of a ControlFlow model element",
+      "contents": {
+        "element_id": "01a27f1c-a24c-713b-9215-ddc7ea53a39a",
+        "element_class": "ControlFlow",
+        "model": {
+          "activity": {
+            "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+            "type": "Activity",
+            "name": "Log Symptoms for Selected Calendar Day"
+          },
+          "source": {
+            "id": "01a27f1c-9cae-723f-8a45-6d034dc402b8",
+            "type": "OpaqueAction",
+            "name": "Push document to Firestore users/{uid}/symptoms"
+          },
+          "target": {
+            "id": "01a27f1c-a232-7233-9872-447838038c24",
+            "type": "MergeNode",
+            "name": ""
+          }
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-9c2b-77cc-85a2-66edd990b2fd",
+        "end2_object_id": "01a27f1c-a148-7585-b6bf-832ddd600cce"
+      }
+    },
+    {
+      "id": "01a27f1c-a66b-71dd-b540-3e29c2ebfb5f",
+      "type": "UML_CONTROL_FLOW",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 809,
+        "y": 838,
+        "width": 225,
+        "height": 79
+      },
+      "connector_ends": [
+        {
+          "x": 809,
+          "y": 838
+        },
+        {
+          "x": 1019,
+          "y": 902
+        }
+      ],
+      "name": "",
+      "description": "Uml control flow: a line connecting two objects, the view of a ControlFlow model element",
+      "contents": {
+        "element_id": "01a27f1c-a6a4-7202-856a-54c4458b87cd",
+        "element_class": "ControlFlow",
+        "model": {
+          "activity": {
+            "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+            "type": "Activity",
+            "name": "Log Symptoms for Selected Calendar Day"
+          },
+          "source": {
+            "id": "01a27f1c-9f18-72cc-ba26-b9605cbce1b6",
+            "type": "OpaqueAction",
+            "name": "Keep local-only in Room"
+          },
+          "target": {
+            "id": "01a27f1c-a232-7233-9872-447838038c24",
+            "type": "MergeNode",
+            "name": ""
+          }
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-9ea2-714e-98b3-9ff86b37da99",
+        "end2_object_id": "01a27f1c-a148-7585-b6bf-832ddd600cce"
+      }
+    },
+    {
+      "id": "01a27f1c-a7c8-73bd-a0b5-1547cef79b3e",
+      "type": "UML_OPAQUE_ACTION",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 965,
+        "y": 966,
+        "width": 165,
+        "height": 72
+      },
+      "name": "Refresh dayDetails & allSymptoms StateFlows",
+      "description": "Uml opaque action: a container holding other objects, the view of a OpaqueAction model element",
+      "contents": {
+        "element_id": "01a27f1c-a84b-741d-a1b3-18728ce075e8",
+        "element_class": "OpaqueAction",
+        "model": {
+          "incoming": [
+            {
+              "id": "01a27f1c-a869-717e-aeaf-1bae2e505d03",
+              "type": "ControlFlow",
+              "name": "? -> Refresh dayDetails & allSymptoms StateFlows"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "01a27f1c-aa31-710e-94fe-c7b1fa8cca37",
+              "type": "ControlFlow",
+              "name": "Refresh dayDetails & allSymptoms StateFlows -> ?"
+            }
+          ]
+        }
+      },
+      "container": true,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-a85e-729c-b212-4e654d8c66df",
+      "type": "UML_CONTROL_FLOW",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 1032,
+        "y": 930,
+        "width": 30,
+        "height": 51
+      },
+      "connector_ends": [
+        {
+          "x": 1047,
+          "y": 930
+        },
+        {
+          "x": 1047,
+          "y": 966
+        }
+      ],
+      "name": "",
+      "description": "Uml control flow: a line connecting two objects, the view of a ControlFlow model element",
+      "contents": {
+        "element_id": "01a27f1c-a869-717e-aeaf-1bae2e505d03",
+        "element_class": "ControlFlow",
+        "model": {
+          "activity": {
+            "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+            "type": "Activity",
+            "name": "Log Symptoms for Selected Calendar Day"
+          },
+          "source": {
+            "id": "01a27f1c-a232-7233-9872-447838038c24",
+            "type": "MergeNode",
+            "name": ""
+          },
+          "target": {
+            "id": "01a27f1c-a84b-741d-a1b3-18728ce075e8",
+            "type": "OpaqueAction",
+            "name": "Refresh dayDetails & allSymptoms StateFlows"
+          }
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-a148-7585-b6bf-832ddd600cce",
+        "end2_object_id": "01a27f1c-a7c8-73bd-a0b5-1547cef79b3e"
+      }
+    },
+    {
+      "id": "01a27f1c-a995-7318-b57e-525535cb4a4b",
+      "type": "UML_ACTIVITY_FINAL_NODE",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 1033,
+        "y": 1074,
+        "width": 28,
+        "height": 28
+      },
+      "name": "",
+      "description": "Uml activity final node: an object of the diagram, the view of a ActivityFinalNode model element",
+      "contents": {
+        "element_id": "01a27f1c-aa19-70ea-a95b-d68d1d4ab3a5",
+        "element_class": "ActivityFinalNode",
+        "model": {
+          "incoming": [
+            {
+              "id": "01a27f1c-aa31-710e-94fe-c7b1fa8cca37",
+              "type": "ControlFlow",
+              "name": "Refresh dayDetails & allSymptoms StateFlows -> ?"
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": false
+    },
+    {
+      "id": "01a27f1c-aa1d-759c-8272-83aef30eae35",
+      "type": "UML_CONTROL_FLOW",
+      "parent_id": "01a27f1c-7f71-7428-a238-85c1f1a5220b",
+      "bounds": {
+        "x": 1032,
+        "y": 1038,
+        "width": 30,
+        "height": 51
+      },
+      "connector_ends": [
+        {
+          "x": 1047,
+          "y": 1038
+        },
+        {
+          "x": 1047,
+          "y": 1074
+        }
+      ],
+      "name": "",
+      "description": "Uml control flow: a line connecting two objects, the view of a ControlFlow model element",
+      "contents": {
+        "element_id": "01a27f1c-aa31-710e-94fe-c7b1fa8cca37",
+        "element_class": "ControlFlow",
+        "model": {
+          "activity": {
+            "id": "01a27f1c-7f79-71d7-b91e-2c77fcb977df",
+            "type": "Activity",
+            "name": "Log Symptoms for Selected Calendar Day"
+          },
+          "source": {
+            "id": "01a27f1c-a84b-741d-a1b3-18728ce075e8",
+            "type": "OpaqueAction",
+            "name": "Refresh dayDetails & allSymptoms StateFlows"
+          },
+          "target": {
+            "id": "01a27f1c-aa19-70ea-a95b-d68d1d4ab3a5",
+            "type": "ActivityFinalNode",
+            "name": ""
+          }
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f1c-a7c8-73bd-a0b5-1547cef79b3e",
+        "end2_object_id": "01a27f1c-a995-7318-b57e-525535cb4a4b"
+      }
+    }
+  ]
+}

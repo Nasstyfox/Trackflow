@@ -1,0 +1,453 @@
+{
+  "format": "SimFusion diagram content snapshot",
+  "note": "This JSON preserves the diagram objects and their properties as read from SimFusion. It is not an original Mermaid or PlantUML source file.",
+  "diagram": {
+    "id": "01a27f19-2044-75d0-9092-2b2ec3a54be0",
+    "name": "TrackFlow System Context",
+    "modelType": "C4",
+    "diagramType": "CONTEXT",
+    "width": 1166,
+    "height": 513
+  },
+  "objects": [
+    {
+      "id": "01a27f27-480b-7283-aa67-6b7c584aab43",
+      "type": "C4_ACTOR",
+      "parent_id": null,
+      "bounds": {
+        "x": 310,
+        "y": 380,
+        "width": 200,
+        "height": 174
+      },
+      "name": "User",
+      "description": "C4 actor: an object of the diagram, the view of a C4Actor model element",
+      "contents": {
+        "element_id": "01a27f27-484d-75a8-b5aa-7d7c0e5dfb9c",
+        "element_class": "C4Actor",
+        "model": {
+          "technology": "",
+          "description": "Tracks menstrual cycles, daily logs, moods, symptoms, and notes",
+          "status": "UNSET",
+          "tags": []
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": true
+    },
+    {
+      "id": "01a27f27-48bd-763f-b82e-029b481c80ce",
+      "type": "C4_SYSTEM",
+      "parent_id": null,
+      "bounds": {
+        "x": 57,
+        "y": 640,
+        "width": 230,
+        "height": 117
+      },
+      "name": "TrackFlow",
+      "description": "C4 system: an object of the diagram, the view of a C4System model element",
+      "contents": {
+        "element_id": "01a27f27-48dc-733e-91f6-f25a3cf2bd7b",
+        "element_class": "C4System",
+        "model": {
+          "technology": "",
+          "description": "Android cycle and daily log tracking app with local Room storage and optional Firebase sync",
+          "status": "UNSET",
+          "tags": [],
+          "kind": "GENERIC",
+          "children": [
+            {
+              "id": "01a27f27-d0a6-741f-a9a3-36e7c6d76cf8",
+              "type": "C4Diagram",
+              "name": "TrackFlow Containers",
+              "contents": {
+                "kind": "CONTAINER",
+                "diagram_id": "01a27f27-d0ab-765d-9a0c-d57b45136859"
+              }
+            },
+            {
+              "id": "01a27f27-da59-730d-8041-36a9e714acca",
+              "type": "C4Diagram",
+              "name": "TrackFlow Container Diagram",
+              "contents": {
+                "kind": "CONTAINER",
+                "diagram_id": "01a27f27-da5a-776d-be34-a9cd0b90fc14"
+              }
+            },
+            {
+              "id": "01a27f27-ee25-72f9-94ed-6b9cfcabe80a",
+              "type": "C4Container",
+              "name": "Compose UI & ViewModel",
+              "contents": {
+                "technology": "Kotlin, Jetpack Compose, StateFlow",
+                "description": "Renders screens and manages UI state and CRUD actions",
+                "status": "UNSET",
+                "tags": [],
+                "kind": "GENERIC"
+              }
+            },
+            {
+              "id": "01a27f27-ee4e-74ed-89b1-8ff5f4db1775",
+              "type": "C4Container",
+              "name": "PeriodRepository",
+              "contents": {
+                "technology": "Kotlin Coroutines, Flow",
+                "description": "Coordinates local Room storage, cycle predictions, and cloud sync",
+                "status": "UNSET",
+                "tags": [],
+                "kind": "GENERIC"
+              }
+            },
+            {
+              "id": "01a27f27-ee74-73cf-a128-188abb87e880",
+              "type": "C4Container",
+              "name": "PeriodDatabase",
+              "contents": {
+                "technology": "Android Room v3, SQLite",
+                "description": "Stores periods, symptoms, moods, and notes locally",
+                "status": "UNSET",
+                "tags": [],
+                "kind": "DATABASE"
+              }
+            },
+            {
+              "id": "01a27f27-ee9a-7320-b078-eb3de36984ce",
+              "type": "C4Container",
+              "name": "FirebaseAuthManager",
+              "contents": {
+                "technology": "Kotlin, Firebase SDK",
+                "description": "Manages user sign-in, sign-out, and active UID state",
+                "status": "UNSET",
+                "tags": [],
+                "kind": "GENERIC"
+              }
+            },
+            {
+              "id": "01a27f27-fa97-752e-b110-79352dbafbe2",
+              "type": "C4Container",
+              "name": "Compose UI & Navigation",
+              "contents": {
+                "technology": "Kotlin / Jetpack Compose",
+                "description": "Android app UI built with Jetpack Compose screens, navigation, and modals",
+                "status": "UNSET",
+                "tags": [],
+                "kind": "MOBILE_APP"
+              }
+            },
+            {
+              "id": "01a27f28-01a0-764c-8dda-dd83864d28cd",
+              "type": "C4Container",
+              "name": "PeriodDatabase (Room v3)",
+              "contents": {
+                "technology": "SQLite / Room",
+                "description": "Local SQLite database with periods, symptoms, moods, and notes tables/DAOs",
+                "status": "UNSET",
+                "tags": [],
+                "kind": "DATABASE"
+              }
+            },
+            {
+              "id": "01a27f28-1861-7099-9762-135f09d11a9b",
+              "type": "C4Container",
+              "name": "PeriodViewModel & Repository",
+              "contents": {
+                "technology": "Kotlin / StateFlow & Coroutines",
+                "description": "Manages UI StateFlows, CRUD actions, cycle calculations, and authentication state",
+                "status": "UNSET",
+                "tags": [],
+                "kind": "GENERIC"
+              }
+            },
+            {
+              "id": "01a27f28-3025-76dc-8a34-33f6f57128dc",
+              "type": "C4Container",
+              "name": "FirebaseAuthManager & Sync Client",
+              "contents": {
+                "technology": "Firebase SDK / Kotlin",
+                "description": "Handles Google sign-in flow and Firebase Auth / Firestore sync under users/{uid}",
+                "status": "UNSET",
+                "tags": [],
+                "kind": "GENERIC"
+              }
+            }
+          ]
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": true
+    },
+    {
+      "id": "01a27f27-4900-7789-9919-77f7bb904f33",
+      "type": "C4_SYSTEM",
+      "parent_id": null,
+      "bounds": {
+        "x": 441,
+        "y": 776,
+        "width": 230,
+        "height": 117
+      },
+      "name": "Google Sign-In",
+      "description": "C4 system: an object of the diagram, the view of a C4System model element",
+      "contents": {
+        "element_id": "01a27f27-4909-73eb-ad32-8ca678ec0ad3",
+        "element_class": "C4System",
+        "model": {
+          "technology": "",
+          "description": "Provides Google ID token authentication",
+          "status": "UNSET",
+          "tags": [],
+          "kind": "GENERIC"
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": true
+    },
+    {
+      "id": "01a27f27-492b-76ab-8f49-9633485bdf86",
+      "type": "C4_SYSTEM",
+      "parent_id": null,
+      "bounds": {
+        "x": -415,
+        "y": 776,
+        "width": 230,
+        "height": 117
+      },
+      "name": "Firebase Auth & Firestore",
+      "description": "C4 system: an object of the diagram, the view of a C4System model element",
+      "contents": {
+        "element_id": "01a27f27-4934-76f0-ac2f-2071e64826f4",
+        "element_class": "C4System",
+        "model": {
+          "technology": "",
+          "description": "Handles authentication and cloud backup/sync under users/{uid}",
+          "status": "UNSET",
+          "tags": [],
+          "kind": "GENERIC"
+        }
+      },
+      "container": false,
+      "connector": false,
+      "connectable": true,
+      "style_editable": false,
+      "fixed_aspect_ratio": true
+    },
+    {
+      "id": "01a27f27-496c-77a5-b68f-c6f39eada7f4",
+      "type": "C4_RELATIONSHIP",
+      "parent_id": null,
+      "bounds": {
+        "x": 106,
+        "y": 554,
+        "width": 370,
+        "height": 101
+      },
+      "connector_ends": [
+        {
+          "x": 410,
+          "y": 554
+        },
+        {
+          "x": 172,
+          "y": 640
+        }
+      ],
+      "name": "",
+      "description": "C4 relationship: a line connecting two objects, the view of a C4Relationship model element",
+      "contents": {
+        "element_id": "01a27f27-4975-7129-ab15-239ee22b130f",
+        "element_class": "C4Relationship",
+        "label_bounds": [
+          106,
+          576,
+          370,
+          14
+        ],
+        "model": {
+          "label": "Logs periods, symptoms, moods, and notes; views calendar and stats",
+          "description": "",
+          "technology": "",
+          "direction": "FORWARD",
+          "asynchronous": false,
+          "source": "01a27f27-484d-75a8-b5aa-7d7c0e5dfb9c",
+          "target": "01a27f27-48dc-733e-91f6-f25a3cf2bd7b",
+          "derived_from": ""
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f27-480b-7283-aa67-6b7c584aab43",
+        "end2_object_id": "01a27f27-48bd-763f-b82e-029b481c80ce"
+      }
+    },
+    {
+      "id": "01a27f27-49f0-73b8-a809-5ec1437459ee",
+      "type": "C4_RELATIONSHIP",
+      "parent_id": null,
+      "bounds": {
+        "x": 510,
+        "y": 467,
+        "width": 241,
+        "height": 324
+      },
+      "connector_ends": [
+        {
+          "x": 510,
+          "y": 467
+        },
+        {
+          "x": 556,
+          "y": 776
+        }
+      ],
+      "name": "",
+      "description": "C4 relationship: a line connecting two objects, the view of a C4Relationship model element",
+      "contents": {
+        "element_id": "01a27f27-49f4-766c-a1d9-012ea5374b54",
+        "element_class": "C4Relationship",
+        "label_bounds": [
+          566,
+          596,
+          185,
+          14
+        ],
+        "model": {
+          "label": "Authenticates with Google account",
+          "description": "",
+          "technology": "",
+          "direction": "FORWARD",
+          "asynchronous": false,
+          "source": "01a27f27-484d-75a8-b5aa-7d7c0e5dfb9c",
+          "target": "01a27f27-4909-73eb-ad32-8ca678ec0ad3",
+          "derived_from": ""
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f27-480b-7283-aa67-6b7c584aab43",
+        "end2_object_id": "01a27f27-4900-7789-9919-77f7bb904f33"
+      }
+    },
+    {
+      "id": "01a27f27-4a4c-76b7-b857-86fb390f4905",
+      "type": "C4_RELATIONSHIP",
+      "parent_id": null,
+      "bounds": {
+        "x": 199,
+        "y": 757,
+        "width": 257,
+        "height": 93
+      },
+      "connector_ends": [
+        {
+          "x": 199,
+          "y": 757
+        },
+        {
+          "x": 441,
+          "y": 835
+        }
+      ],
+      "name": "",
+      "description": "C4 relationship: a line connecting two objects, the view of a C4Relationship model element",
+      "contents": {
+        "element_id": "01a27f27-4a4e-72ae-a27d-ad86c92a601b",
+        "element_class": "C4Relationship",
+        "label_bounds": [
+          207,
+          814,
+          155,
+          14
+        ],
+        "model": {
+          "label": "Requests ID token for sign-in",
+          "description": "",
+          "technology": "OAuth / Google Sign-In",
+          "direction": "FORWARD",
+          "asynchronous": false,
+          "source": "01a27f27-48dc-733e-91f6-f25a3cf2bd7b",
+          "target": "01a27f27-4909-73eb-ad32-8ca678ec0ad3",
+          "derived_from": ""
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f27-48bd-763f-b82e-029b481c80ce",
+        "end2_object_id": "01a27f27-4900-7789-9919-77f7bb904f33"
+      }
+    },
+    {
+      "id": "01a27f27-4b67-7227-9f34-a0c9deeef5d1",
+      "type": "C4_RELATIONSHIP",
+      "parent_id": null,
+      "bounds": {
+        "x": -200,
+        "y": 757,
+        "width": 349,
+        "height": 93
+      },
+      "connector_ends": [
+        {
+          "x": 145,
+          "y": 757
+        },
+        {
+          "x": -185,
+          "y": 834
+        }
+      ],
+      "name": "",
+      "description": "C4 relationship: a line connecting two objects, the view of a C4Relationship model element",
+      "contents": {
+        "element_id": "01a27f27-4b75-716a-b41e-a69cf36482af",
+        "element_class": "C4Relationship",
+        "label_bounds": [
+          -119,
+          813,
+          267,
+          14
+        ],
+        "model": {
+          "label": "Authenticates session and syncs cycle/log records",
+          "description": "",
+          "technology": "HTTPS / Firebase SDK",
+          "direction": "FORWARD",
+          "asynchronous": false,
+          "source": "01a27f27-48dc-733e-91f6-f25a3cf2bd7b",
+          "target": "01a27f27-4934-76f0-ac2f-2071e64826f4",
+          "derived_from": ""
+        }
+      },
+      "container": false,
+      "connector": true,
+      "connectable": false,
+      "style_editable": false,
+      "fixed_aspect_ratio": false,
+      "relationship": {
+        "end1_object_id": "01a27f27-48bd-763f-b82e-029b481c80ce",
+        "end2_object_id": "01a27f27-492b-76ab-8f49-9633485bdf86"
+      }
+    }
+  ]
+}
