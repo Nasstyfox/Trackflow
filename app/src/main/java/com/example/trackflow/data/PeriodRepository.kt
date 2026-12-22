@@ -2,6 +2,7 @@ package com.example.trackflow.data
 
 import android.util.Log
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.DocumentChange
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
 import kotlinx.coroutines.CoroutineScope
@@ -75,8 +76,11 @@ class PeriodRepository(
                 return@addSnapshotListener
             }
             syncScope.launch {
-                for (doc in snapshot.documents) {
-                    doc.data?.let { periodDao.insert(PeriodEntry.fromMap(it)) }
+                // Only apply what changed in the cloud. Our own writes are already saved locally,
+                // and re-applying unchanged records could undo a recalculation in progress.
+                for (change in snapshot.documentChanges) {
+                    if (change.type == DocumentChange.Type.REMOVED || change.document.metadata.hasPendingWrites()) continue
+                    periodDao.insert(PeriodEntry.fromMap(change.document.data))
                 }
             }
         })
@@ -137,49 +141,40 @@ class PeriodRepository(
     fun getAllPeriods(): Flow<List<PeriodEntry>> = periodDao.getAllPeriods()
 
     suspend fun insertPeriod(period: PeriodEntry) {
-        val previous = periodDao.getPreviousPeriod(period.startDate)
-        val cycleLength = previous?.let {
-            ChronoUnit.DAYS.between(it.startDate, period.startDate).toInt()
-        }
         val duration = period.endDate?.let {
             ChronoUnit.DAYS.between(period.startDate, it).toInt() + 1
         }
-        val updatedPeriod = period.copy(cycleLength = cycleLength, periodDuration = duration)
-
-        periodDao.insert(updatedPeriod) // Local
-
-        // Cloud
-        try {
-            getUserCollection("periods")?.document(updatedPeriod.id)?.set(updatedPeriod.toMap())?.await()
-        } catch (e: Exception) { e.printStackTrace() }
+        periodDao.insert(period.copy(periodDuration = duration)) // Local
+        recalculateCycleLengths(changedId = period.id)
     }
 
     suspend fun updatePeriod(period: PeriodEntry) {
         val duration = period.endDate?.let {
             ChronoUnit.DAYS.between(period.startDate, it).toInt() + 1
         }
-        // Recalculate the cycle length, ignoring this period's own saved row
-        val previous = periodDao.getAllPeriods().first()
-            .filter { it.id != period.id && it.startDate.isBefore(period.startDate) }
-            .maxByOrNull { it.startDate }
-        val cycleLength = previous?.let {
-            ChronoUnit.DAYS.between(it.startDate, period.startDate).toInt()
-        }
-        val updatedPeriod = period.copy(cycleLength = cycleLength, periodDuration = duration)
-
-        periodDao.update(updatedPeriod) // Local
-
-        // Cloud
-        try {
-            getUserCollection("periods")?.document(updatedPeriod.id)?.set(updatedPeriod.toMap())?.await()
-        } catch (e: Exception) { e.printStackTrace() }
+        periodDao.update(period.copy(periodDuration = duration)) // Local
+        recalculateCycleLengths(changedId = period.id)
     }
 
     suspend fun deletePeriod(period: PeriodEntry) {
         periodDao.delete(period) // Local
-        try {
-            getUserCollection("periods")?.document(period.id)?.delete()?.await() // Cloud
-        } catch (e: Exception) { e.printStackTrace() }
+        getUserCollection("periods")?.document(period.id)?.delete()?.logFailure() // Cloud
+        recalculateCycleLengths()
+    }
+
+    // A change to one period can alter its neighbours' cycle lengths, so recalculate them all.
+    // All local updates happen first, then the changed records are uploaded (not awaited, so offline works).
+    private suspend fun recalculateCycleLengths(changedId: String? = null) {
+        val sorted = periodDao.getAllPeriods().first().sortedBy { it.startDate }
+        val toUpload = mutableListOf<PeriodEntry>()
+        sorted.forEachIndexed { index, period ->
+            val length = if (index == 0) null
+                else ChronoUnit.DAYS.between(sorted[index - 1].startDate, period.startDate).toInt()
+            val fixed = period.copy(cycleLength = length)
+            if (length != period.cycleLength) periodDao.update(fixed)
+            if (length != period.cycleLength || period.id == changedId) toUpload.add(fixed)
+        }
+        toUpload.forEach { getUserCollection("periods")?.document(it.id)?.set(it.toMap())?.logFailure() }
     }
 
     // --- Symptoms ---

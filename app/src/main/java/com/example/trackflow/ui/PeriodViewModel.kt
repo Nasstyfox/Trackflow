@@ -74,33 +74,31 @@ class PeriodViewModel(application: Application) : AndroidViewModel(application) 
     val allNotes: StateFlow<List<NoteEntry>> = repository.getAllNotes()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
-    private val _selectedDate = MutableStateFlow(LocalDate.now())
-    val selectedDate: StateFlow<LocalDate> = _selectedDate.asStateFlow()
-
-    val dayDetails: StateFlow<PeriodRepository.DayDetails> = selectedDate
-        .flatMapLatest { date ->
-            flow {
-                val details = repository.getDayDetails(date)
-                emit(details)
-            }
-        }
-        .stateIn(
-            viewModelScope,
-            SharingStarted.WhileSubscribed(5000),
-            PeriodRepository.DayDetails(LocalDate.now(), false, emptyList(), null, null)
+    // Details for one date, updated whenever the stored data changes
+    fun dayDetails(date: LocalDate): Flow<PeriodRepository.DayDetails> = combine(
+        repository.getAllPeriods(),
+        repository.getAllSymptoms(),
+        repository.getAllMoods(),
+        repository.getAllNotes()
+    ) { periods, symptoms, moods, notes ->
+        PeriodRepository.DayDetails(
+            date = date,
+            isPeriod = isDateInRecordedPeriods(date, periods),
+            symptoms = symptoms.filter { it.date == date },
+            mood = moods.firstOrNull { it.date == date },
+            note = notes.firstOrNull { it.date == date }
         )
+    }
 
     fun addSymptom(date: LocalDate, name: String, intensity: String? = null, custom: Boolean = false) {
         viewModelScope.launch {
             repository.insertSymptom(SymptomEntry(date = date, name = name, intensity = intensity, custom = custom))
-            _selectedDate.value = date
         }
     }
 
     fun deleteSymptom(symptom: SymptomEntry) {
         viewModelScope.launch {
             repository.deleteSymptom(symptom)
-            _selectedDate.value = symptom.date
         }
     }
 
@@ -112,7 +110,6 @@ class PeriodViewModel(application: Application) : AndroidViewModel(application) 
             } else {
                 repository.insertMood(MoodEntry(date = date, mood = mood))
             }
-            _selectedDate.value = date
         }
     }
 
@@ -124,7 +121,6 @@ class PeriodViewModel(application: Application) : AndroidViewModel(application) 
             } else {
                 repository.insertNote(NoteEntry(date = date, text = text))
             }
-            _selectedDate.value = date
         }
     }
 

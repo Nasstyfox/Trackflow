@@ -20,6 +20,27 @@ import java.time.format.DateTimeFormatter
 @Composable
 fun HistoryScreen(viewModel: PeriodViewModel, onEditPeriod: (PeriodEntry) -> Unit) {
     val periods by viewModel.allPeriods.collectAsState()
+    var periodToDelete by remember { mutableStateOf<PeriodEntry?>(null) }
+
+    periodToDelete?.let { period ->
+        AlertDialog(
+            onDismissRequest = { periodToDelete = null },
+            title = { Text("Delete period?") },
+            text = {
+                val start = period.startDate.format(DateTimeFormatter.ofPattern("MMM d, yyyy"))
+                Text("The period starting $start will be removed from this phone and the cloud.")
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    viewModel.deletePeriod(period)
+                    periodToDelete = null
+                }) { Text("Delete", color = Color.Red) }
+            },
+            dismissButton = {
+                TextButton(onClick = { periodToDelete = null }) { Text("Cancel") }
+            }
+        )
+    }
 
     Scaffold(
         topBar = {
@@ -39,7 +60,7 @@ fun HistoryScreen(viewModel: PeriodViewModel, onEditPeriod: (PeriodEntry) -> Uni
                 items(periods) { period ->
                     PeriodHistoryItem(
                         period = period,
-                        onDelete = { viewModel.deletePeriod(period) },
+                        onDelete = { periodToDelete = period },
                         onEdit = { onEditPeriod(period) }
                     )
                 }

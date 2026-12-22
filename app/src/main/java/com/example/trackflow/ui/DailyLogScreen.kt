@@ -12,18 +12,20 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.trackflow.data.PeriodRepository
 import com.example.trackflow.data.SymptomEntry
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun DailyLogScreen(
     viewModel: PeriodViewModel,
     date: LocalDate,
     onBack: () -> Unit
 ) {
-    val dayDetails by viewModel.dayDetails.collectAsState()
+    val dayDetails by remember(date) { viewModel.dayDetails(date) }
+        .collectAsState(initial = PeriodRepository.DayDetails(date, false, emptyList(), null, null))
     var showAddSymptomDialog by remember { mutableStateOf(false) }
     var showNoteDialog by remember { mutableStateOf(false) }
 
@@ -61,7 +63,7 @@ fun DailyLogScreen(
                         Text("Mood", style = MaterialTheme.typography.titleMedium)
                         Spacer(modifier = Modifier.height(8.dp))
                         val currentMood = dayDetails.mood?.mood
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             MoodChip("😊 Great", selected = currentMood == "great") {
                                 viewModel.setMood(date, "great")
                             }

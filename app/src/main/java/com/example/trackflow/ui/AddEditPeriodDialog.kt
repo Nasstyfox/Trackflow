@@ -20,6 +20,7 @@ fun AddEditPeriodDialog(
     var endDate by remember { mutableStateOf(period?.endDate) }
     var showStartPicker by remember { mutableStateOf(false) }
     var showEndPicker by remember { mutableStateOf(false) }
+    val endBeforeStart = endDate?.isBefore(startDate) == true
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -40,6 +41,14 @@ fun AddEditPeriodDialog(
                     Text(text = endDate?.let { "End Date: ${it.format(DateTimeFormatter.ISO_LOCAL_DATE)}" } ?: "End Date: Ongoing")
                 }
                 
+                if (endBeforeStart) {
+                    Text(
+                        "End date can't be before the start date.",
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
+
                 if (endDate != null) {
                     TextButton(onClick = { endDate = null }) {
                         Text("Clear End Date (Ongoing)")
@@ -48,7 +57,7 @@ fun AddEditPeriodDialog(
             }
         },
         confirmButton = {
-            Button(onClick = { onConfirm(startDate, endDate) }) {
+            Button(onClick = { onConfirm(startDate, endDate) }, enabled = !endBeforeStart) {
                 Text("Save")
             }
         },
