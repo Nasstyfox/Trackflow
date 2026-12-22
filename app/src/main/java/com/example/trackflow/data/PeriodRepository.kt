@@ -1,11 +1,14 @@
 package com.example.trackflow.data
 
+import android.util.Log
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import java.time.LocalDate
@@ -39,6 +42,7 @@ class PeriodRepository(
     private val firestore = FirebaseFirestore.getInstance()
     private val syncScope = CoroutineScope(Dispatchers.IO)
     private val syncListeners = mutableListOf<ListenerRegistration>()
+    private var syncJob: Job? = null
 
     // Helper to get user's specific collection
     private fun getUserCollection(collectionName: String) =
@@ -55,9 +59,21 @@ class PeriodRepository(
         val moodsRef = getUserCollection("moods") ?: return
         val notesRef = getUserCollection("notes") ?: return
 
+        syncJob = syncScope.launch(Dispatchers.Main) {
+        // Upload what is on the phone BEFORE pulling, so older cloud copies don't replace it.
+        // Single user, single device: the phone's copy wins.
+        // Not awaited: Firestore queues the writes and sends them when online.
+        periodDao.getAllPeriods().first().forEach { periodsRef.document(it.id).set(it.toMap()).logFailure() }
+        symptomDao.getAllSymptoms().first().forEach { symptomsRef.document(it.id).set(it.toMap()).logFailure() }
+        moodDao.getAllMoods().first().forEach { moodsRef.document(it.id).set(it.toMap()).logFailure() }
+        noteDao.getAllNotes().first().forEach { notesRef.document(it.id).set(it.toMap()).logFailure() }
+
         // 1. Sync Periods
         syncListeners.add(periodsRef.addSnapshotListener { snapshot, error ->
-            if (error != null || snapshot == null) return@addSnapshotListener
+            if (error != null || snapshot == null) {
+                Log.e("TrackFlowSync", "Download failed", error)
+                return@addSnapshotListener
+            }
             syncScope.launch {
                 for (doc in snapshot.documents) {
                     doc.data?.let { periodDao.insert(PeriodEntry.fromMap(it)) }
@@ -67,7 +83,10 @@ class PeriodRepository(
 
         // 2. Sync Symptoms
         syncListeners.add(symptomsRef.addSnapshotListener { snapshot, error ->
-            if (error != null || snapshot == null) return@addSnapshotListener
+            if (error != null || snapshot == null) {
+                Log.e("TrackFlowSync", "Download failed", error)
+                return@addSnapshotListener
+            }
             syncScope.launch {
                 for (doc in snapshot.documents) {
                     doc.data?.let { symptomDao.insert(SymptomEntry.fromMap(it)) }
@@ -77,7 +96,10 @@ class PeriodRepository(
 
         // 3. Sync Moods
         syncListeners.add(moodsRef.addSnapshotListener { snapshot, error ->
-            if (error != null || snapshot == null) return@addSnapshotListener
+            if (error != null || snapshot == null) {
+                Log.e("TrackFlowSync", "Download failed", error)
+                return@addSnapshotListener
+            }
             syncScope.launch {
                 for (doc in snapshot.documents) {
                     doc.data?.let { moodDao.insert(MoodEntry.fromMap(it)) }
@@ -87,16 +109,25 @@ class PeriodRepository(
 
         // 4. Sync Notes
         syncListeners.add(notesRef.addSnapshotListener { snapshot, error ->
-            if (error != null || snapshot == null) return@addSnapshotListener
+            if (error != null || snapshot == null) {
+                Log.e("TrackFlowSync", "Download failed", error)
+                return@addSnapshotListener
+            }
             syncScope.launch {
                 for (doc in snapshot.documents) {
                     doc.data?.let { noteDao.insert(NoteEntry.fromMap(it)) }
                 }
             }
         })
+        }
+    }
+
+    private fun com.google.android.gms.tasks.Task<Void>.logFailure() {
+        addOnFailureListener { Log.e("TrackFlowSync", "Upload failed", it) }
     }
 
     fun stopSyncing() {
+        syncJob?.cancel()
         syncListeners.forEach { it.remove() }
         syncListeners.clear()
     }
@@ -127,7 +158,14 @@ class PeriodRepository(
         val duration = period.endDate?.let {
             ChronoUnit.DAYS.between(period.startDate, it).toInt() + 1
         }
-        val updatedPeriod = period.copy(periodDuration = duration)
+        // Recalculate the cycle length, ignoring this period's own saved row
+        val previous = periodDao.getAllPeriods().first()
+            .filter { it.id != period.id && it.startDate.isBefore(period.startDate) }
+            .maxByOrNull { it.startDate }
+        val cycleLength = previous?.let {
+            ChronoUnit.DAYS.between(it.startDate, period.startDate).toInt()
+        }
+        val updatedPeriod = period.copy(cycleLength = cycleLength, periodDuration = duration)
 
         periodDao.update(updatedPeriod) // Local
 

@@ -1,6 +1,7 @@
 package com.example.trackflow.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -85,6 +86,8 @@ fun CalendarScreen(
             )
 
             Spacer(modifier = Modifier.height(24.dp))
+            TodayLegendItem()
+            Spacer(modifier = Modifier.height(8.dp))
             LegendItem(color = Color(0xFFFF69B4), label = "Recorded Period")
             Spacer(modifier = Modifier.height(8.dp))
             LegendItem(color = Color(0xFFFFB6C1), label = "Predicted Period")
@@ -160,12 +163,20 @@ fun DayItem(
         isPredicted -> Color.Black
         else -> Color.Black
     }
+    // An outline, so today stays visible on top of the period and prediction colours
+    val isToday = date == LocalDate.now()
+    val todayOutline = if (isToday) {
+        Modifier.border(2.dp, MaterialTheme.colorScheme.onSurface, CircleShape)
+    } else {
+        Modifier
+    }
 
     Box(
         modifier = Modifier
             .aspectRatio(1f)
             .clip(CircleShape)
             .background(backgroundColor)
+            .then(todayOutline)
             .clickable { onClick() },
         contentAlignment = Alignment.Center
     ) {
@@ -174,7 +185,7 @@ fun DayItem(
                 text = date.dayOfMonth.toString(),
                 color = contentColor,
                 style = MaterialTheme.typography.bodyMedium,
-                fontWeight = if (isPeriod || isPredicted) FontWeight.Bold else FontWeight.Normal
+                fontWeight = if (isToday || isPeriod || isPredicted) FontWeight.Bold else FontWeight.Normal
             )
             Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 if (hasSymptoms) Dot(Color.Green)
@@ -188,6 +199,15 @@ fun DayItem(
 @Composable
 fun Dot(color: Color) {
     Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(color))
+}
+
+@Composable
+fun TodayLegendItem() {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Box(modifier = Modifier.size(16.dp).border(2.dp, MaterialTheme.colorScheme.onSurface, CircleShape))
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(text = "Today", style = MaterialTheme.typography.bodySmall)
+    }
 }
 
 @Composable
