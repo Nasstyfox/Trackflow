@@ -14,7 +14,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.trackflow.data.PeriodEntry
-import java.time.format.DateTimeFormatter
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -27,7 +26,7 @@ fun HistoryScreen(viewModel: PeriodViewModel, onEditPeriod: (PeriodEntry) -> Uni
             onDismissRequest = { periodToDelete = null },
             title = { Text("Delete period?") },
             text = {
-                val start = period.startDate.format(DateTimeFormatter.ofPattern("MMM d, yyyy"))
+                val start = period.startDate.format(DateFormat)
                 Text("The period starting $start will be removed from this phone and the cloud.")
             },
             confirmButton = {
@@ -71,8 +70,6 @@ fun HistoryScreen(viewModel: PeriodViewModel, onEditPeriod: (PeriodEntry) -> Uni
 
 @Composable
 fun PeriodHistoryItem(period: PeriodEntry, onDelete: () -> Unit, onEdit: () -> Unit) {
-    val formatter = DateTimeFormatter.ofPattern("MMM d, yyyy")
-    
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = Color.White),
@@ -84,16 +81,16 @@ fun PeriodHistoryItem(period: PeriodEntry, onDelete: () -> Unit, onEdit: () -> U
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column {
+                Column(modifier = Modifier.weight(1f)) {
                     val dateRange = if (period.endDate != null) {
-                        "${period.startDate.format(formatter)} - ${period.endDate.format(formatter)}"
+                        "${period.startDate.format(DateFormat)} - ${period.endDate.format(DateFormat)}"
                     } else {
-                        "${period.startDate.format(formatter)} - Ongoing"
+                        "${period.startDate.format(DateFormat)} - Ongoing"
                     }
                     Text(text = dateRange, fontWeight = FontWeight.Bold)
                     
                     period.periodDuration?.let {
-                        Text(text = "$it days duration", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                        Text(text = "${plural(it, "day")} duration", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                     }
                 }
                 
@@ -109,7 +106,7 @@ fun PeriodHistoryItem(period: PeriodEntry, onDelete: () -> Unit, onEdit: () -> U
             
             period.cycleLength?.let {
                 Divider(modifier = Modifier.padding(vertical = 8.dp), thickness = 0.5.dp)
-                Text(text = "Cycle length: $it days", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(text = "Cycle length: ${plural(it, "day")}", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }

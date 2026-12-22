@@ -15,7 +15,6 @@ import androidx.compose.ui.unit.dp
 import com.example.trackflow.data.PeriodRepository
 import com.example.trackflow.data.SymptomEntry
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -32,7 +31,7 @@ fun DailyLogScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(date.format(DateTimeFormatter.ofPattern("EEEE, MMM d, yyyy"))) },
+                title = { Text(date.format(DayDateFormat)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Back")
@@ -50,7 +49,8 @@ fun DailyLogScreen(
     ) { padding ->
         LazyColumn(
             modifier = Modifier.padding(padding).fillMaxSize(),
-            contentPadding = PaddingValues(16.dp),
+            // Extra bottom space keeps the floating button off the last delete icon
+            contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 96.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             // Mood section
@@ -109,7 +109,7 @@ fun DailyLogScreen(
 
             // Symptoms list
             item {
-                Text("Symptoms", style = MaterialTheme.typography.titleLarge)
+                Text("Symptoms", style = MaterialTheme.typography.titleMedium)
             }
             items(dayDetails.symptoms) { symptom ->
                 SymptomItem(

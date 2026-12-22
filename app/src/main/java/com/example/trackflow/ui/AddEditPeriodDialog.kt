@@ -7,7 +7,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.trackflow.data.PeriodEntry
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -31,14 +30,14 @@ fun AddEditPeriodDialog(
                     onClick = { showStartPicker = true },
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Start Date: ${startDate.format(DateTimeFormatter.ISO_LOCAL_DATE)}")
+                    Text("Start Date: ${startDate.format(DateFormat)}")
                 }
 
                 OutlinedButton(
                     onClick = { showEndPicker = true },
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text(text = endDate?.let { "End Date: ${it.format(DateTimeFormatter.ISO_LOCAL_DATE)}" } ?: "End Date: Ongoing")
+                    Text(text = endDate?.let { "End Date: ${it.format(DateFormat)}" } ?: "End Date: Ongoing")
                 }
                 
                 if (endBeforeStart) {

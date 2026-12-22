@@ -34,7 +34,7 @@ private val SymptomDot = Color(0xFF2E7D32)
 private val MoodDot = Color(0xFF1565C0)
 private val NoteDot = Color(0xFFA85D00)
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun CalendarScreen(
     viewModel: PeriodViewModel,
@@ -52,23 +52,31 @@ fun CalendarScreen(
             TopAppBar(
                 title = { Text("Calendar") },
                 actions = {
-                    IconButton(onClick = { viewModel.setCurrentMonth(currentMonth.minusMonths(1)) }) {
-                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = "Previous Month")
-                    }
-                    Text(
-                        text = currentMonth.format(DateTimeFormatter.ofPattern("MMM yyyy")),
-                        style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(horizontal = 8.dp)
-                    )
-                    IconButton(onClick = { viewModel.setCurrentMonth(currentMonth.plusMonths(1)) }) {
-                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "Next Month")
+                    TextButton(onClick = { viewModel.setCurrentMonth(YearMonth.now()) }) {
+                        Text("Today")
                     }
                 }
             )
         }
     ) { padding ->
         Column(modifier = Modifier.padding(padding).fillMaxSize().padding(16.dp)) {
+            // Month header
+            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = { viewModel.setCurrentMonth(currentMonth.minusMonths(1)) }) {
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = "Previous Month")
+                }
+                Text(
+                    text = currentMonth.format(DateTimeFormatter.ofPattern("MMMM yyyy")),
+                    style = MaterialTheme.typography.titleLarge,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.weight(1f)
+                )
+                IconButton(onClick = { viewModel.setCurrentMonth(currentMonth.plusMonths(1)) }) {
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "Next Month")
+                }
+            }
+            Spacer(modifier = Modifier.height(8.dp))
+
             Row(modifier = Modifier.fillMaxWidth()) {
                 val daysOfWeek = listOf("Su", "Mo", "Tu", "We", "Th", "Fr", "Sa")
                 daysOfWeek.forEach { day ->
@@ -94,17 +102,17 @@ fun CalendarScreen(
             )
 
             Spacer(modifier = Modifier.height(24.dp))
-            TodayLegendItem()
-            Spacer(modifier = Modifier.height(8.dp))
-            LegendItem(color = MaterialTheme.colorScheme.primary, label = "Recorded Period")
-            Spacer(modifier = Modifier.height(8.dp))
-            PredictedLegendItem()
-            Spacer(modifier = Modifier.height(8.dp))
-            LegendItem(color = SymptomDot, label = "Has Symptoms")
-            Spacer(modifier = Modifier.height(8.dp))
-            LegendItem(color = MoodDot, label = "Has Mood")
-            Spacer(modifier = Modifier.height(8.dp))
-            LegendItem(color = NoteDot, label = "Has Note")
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                TodayLegendItem()
+                LegendItem(color = MaterialTheme.colorScheme.primary, label = "Recorded Period")
+                PredictedLegendItem()
+                LegendItem(color = SymptomDot, label = "Has Symptoms")
+                LegendItem(color = MoodDot, label = "Has Mood")
+                LegendItem(color = NoteDot, label = "Has Note")
+            }
         }
     }
 }

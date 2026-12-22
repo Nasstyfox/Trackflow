@@ -6,6 +6,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -103,7 +107,11 @@ fun MainNavigation(viewModel: PeriodViewModel) {
         NavHost(
             navController = navController,
             startDestination = "home",
-            modifier = Modifier.padding(innerPadding)
+            // Stops the screens' own top bars adding the system bar space a second time
+            modifier = Modifier.padding(innerPadding).consumeWindowInsets(innerPadding),
+            // A short fade, so two screens don't visibly overlap
+            enterTransition = { fadeIn(tween(150)) },
+            exitTransition = { fadeOut(tween(150)) }
         ) {
             composable("home") {
                 HomeScreen(viewModel, onAddPeriod = { showAddDialog = true })

@@ -22,7 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.trackflow.data.*
-import java.time.format.DateTimeFormatter
+import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -58,10 +58,12 @@ fun HomeScreen(viewModel: PeriodViewModel, onAddPeriod: () -> Unit) {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                StatCard("Avg Cycle", "${stats.averageCycleLength?.toInt() ?: "--"}d", Icons.Default.Refresh, Modifier.weight(1f))
-                StatCard("Avg Length", "${stats.averagePeriodDuration?.toInt() ?: "--"}d", Icons.Default.DateRange, Modifier.weight(1f))
+                StatCard("Avg Cycle", "${stats.averageCycleLength?.roundToInt() ?: "--"}d", Icons.Default.Refresh, Modifier.weight(1f))
+                StatCard("Avg Length", "${stats.averagePeriodDuration?.roundToInt() ?: "--"}d", Icons.Default.DateRange, Modifier.weight(1f))
                 StatCard("Total", "${stats.totalPeriods}", Icons.Default.Info, Modifier.weight(1f))
             }
+
+            AverageHints(stats)
 
             if (stats.lastPeriodDate != null) {
                 Card(
@@ -72,14 +74,32 @@ fun HomeScreen(viewModel: PeriodViewModel, onAddPeriod: () -> Unit) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text("Last Period Started", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         Text(
-                            text = stats.lastPeriodDate!!.format(DateTimeFormatter.ofPattern("MMMM d, yyyy")),
+                            text = stats.lastPeriodDate!!.format(DateFormat),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold
                         )
                     }
                 }
             }
+
+            // Room to scroll content above the floating button
+            Spacer(modifier = Modifier.height(72.dp))
         }
+    }
+}
+
+@Composable
+fun AverageHints(stats: Stats) {
+    val hints = listOfNotNull(
+        if (stats.averageCycleLength == null) "Log 2 periods to see your average cycle." else null,
+        if (stats.averagePeriodDuration == null) "Add an end date to see your average period length." else null
+    )
+    if (hints.isNotEmpty()) {
+        Text(
+            text = hints.joinToString("\n"),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }
 
@@ -127,7 +147,7 @@ fun PredictionCard(prediction: Prediction) {
             
             prediction.nextPeriodDate?.let {
                 Text(
-                    text = it.format(DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy")),
+                    text = it.format(DayDateFormat),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.padding(top = 8.dp)
                 )

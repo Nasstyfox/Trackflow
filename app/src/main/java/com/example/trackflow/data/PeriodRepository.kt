@@ -257,6 +257,7 @@ class PeriodRepository(
         val predictedDate = lastStart.plusDays(avgCycle.roundToInt().toLong())
         val daysUntil = ChronoUnit.DAYS.between(LocalDate.now(), predictedDate)
         val message = when {
+            daysUntil == -1L -> "Your period was expected yesterday"
             daysUntil < 0 -> "Your period was expected ${-daysUntil} days ago"
             daysUntil == 0L -> "Your period is expected today"
             daysUntil == 1L -> "Your period is expected tomorrow"

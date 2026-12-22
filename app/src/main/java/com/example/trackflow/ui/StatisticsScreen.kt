@@ -6,7 +6,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import java.time.format.DateTimeFormatter
+import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -26,14 +26,15 @@ fun StatisticsScreen(viewModel: PeriodViewModel) {
             item {
                 Card(modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(16.dp)) {
-                        Text("Cycle Statistics", style = MaterialTheme.typography.titleLarge)
+                        Text("Cycle Statistics", style = MaterialTheme.typography.titleMedium)
                         Spacer(modifier = Modifier.height(8.dp))
                         StatRow("Total periods", "${stats.totalPeriods}")
-                        StatRow("Average cycle", "${stats.averageCycleLength?.toInt() ?: "--"} days")
-                        StatRow("Average period", "${stats.averagePeriodDuration?.toInt() ?: "--"} days")
-                        StatRow("Shortest cycle", "${stats.shortestCycle ?: "--"} days")
-                        StatRow("Longest cycle", "${stats.longestCycle ?: "--"} days")
-                        StatRow("Last period", stats.lastPeriodDate?.format(DateTimeFormatter.ofPattern("MMM d, yyyy")) ?: "--")
+                        StatRow("Average cycle", stats.averageCycleLength?.let { plural(it.roundToInt(), "day") } ?: "--")
+                        StatRow("Average period", stats.averagePeriodDuration?.let { plural(it.roundToInt(), "day") } ?: "--")
+                        StatRow("Shortest cycle", stats.shortestCycle?.let { plural(it, "day") } ?: "--")
+                        StatRow("Longest cycle", stats.longestCycle?.let { plural(it, "day") } ?: "--")
+                        StatRow("Last period", stats.lastPeriodDate?.format(DateFormat) ?: "--")
+                        AverageHints(stats)
                     }
                 }
             }
@@ -41,14 +42,14 @@ fun StatisticsScreen(viewModel: PeriodViewModel) {
             item {
                 Card(modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(16.dp)) {
-                        Text("Symptom Frequency", style = MaterialTheme.typography.titleLarge)
+                        Text("Symptom Frequency", style = MaterialTheme.typography.titleMedium)
                         Spacer(modifier = Modifier.height(8.dp))
                         val symptomCounts = symptoms.groupingBy { it.name }.eachCount()
                         if (symptomCounts.isEmpty()) {
                             Text("No symptoms logged yet")
                         } else {
-                            symptomCounts.forEach { (name, count) ->
-                                StatRow(name, "$count times")
+                            symptomCounts.entries.sortedByDescending { it.value }.forEach { (name, count) ->
+                                StatRow(name, plural(count, "time"))
                             }
                         }
                     }
