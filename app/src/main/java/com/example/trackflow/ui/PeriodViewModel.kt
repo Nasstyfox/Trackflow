@@ -24,7 +24,8 @@ class PeriodViewModel(application: Application) : AndroidViewModel(application) 
             database.periodDao(),
             database.symptomDao(),
             database.moodDao(),
-            database.noteDao()
+            database.noteDao(),
+            database.flowDao()
         )
 
         // If already logged in from previous session, start syncing immediately
@@ -79,14 +80,16 @@ class PeriodViewModel(application: Application) : AndroidViewModel(application) 
         repository.getAllPeriods(),
         repository.getAllSymptoms(),
         repository.getAllMoods(),
-        repository.getAllNotes()
-    ) { periods, symptoms, moods, notes ->
+        repository.getAllNotes(),
+        repository.getAllFlows()
+    ) { periods, symptoms, moods, notes, flows ->
         PeriodRepository.DayDetails(
             date = date,
             isPeriod = isDateInRecordedPeriods(date, periods),
             symptoms = symptoms.filter { it.date == date },
             mood = moods.firstOrNull { it.date == date },
-            note = notes.firstOrNull { it.date == date }
+            note = notes.firstOrNull { it.date == date },
+            flow = flows.firstOrNull { it.date == date }?.level
         )
     }
 
@@ -124,9 +127,24 @@ class PeriodViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    fun addPeriod(startDate: LocalDate, endDate: LocalDate?) {
+    fun setFlow(date: LocalDate, level: String?) {
+        viewModelScope.launch { repository.setFlow(date, level) }
+    }
+
+    fun updateSymptom(symptom: SymptomEntry) {
+        viewModelScope.launch { repository.updateSymptom(symptom) }
+    }
+
+    // Symptoms and the note are saved on the start date
+    fun addPeriod(startDate: LocalDate, endDate: LocalDate?, symptoms: List<String> = emptyList(), note: String = "") {
         viewModelScope.launch {
             repository.insertPeriod(PeriodEntry(startDate = startDate, endDate = endDate))
+            val logged = repository.getSymptomsForDate(startDate).map { it.name }
+            symptoms.filterNot { it in logged }.forEach { addSymptom(startDate, it) }
+            if (note.isNotBlank()) {
+                val existing = repository.getNoteForDate(startDate)
+                setNote(startDate, listOfNotNull(existing?.text, note).joinToString("\n"))
+            }
         }
     }
 

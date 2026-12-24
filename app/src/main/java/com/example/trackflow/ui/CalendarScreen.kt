@@ -20,6 +20,8 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -195,7 +197,20 @@ fun DayItem(
             .clickable { onClick() },
         contentAlignment = Alignment.Center
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        // What a screen reader says in place of the number and dots
+        val description = listOfNotNull(
+            date.format(DayDateFormat),
+            if (isToday) "today" else null,
+            if (isPeriod) "recorded period" else if (isPredicted) "predicted period" else null,
+            if (hasSymptoms) "has symptoms" else null,
+            if (hasMood) "has mood" else null,
+            if (hasNote) "has note" else null
+        ).joinToString(", ")
+
+        Column(
+            modifier = Modifier.clearAndSetSemantics { contentDescription = description },
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
             Text(
                 text = date.dayOfMonth.toString(),
                 color = contentColor,

@@ -7,6 +7,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -15,6 +16,11 @@ import androidx.compose.ui.unit.dp
 import com.example.trackflow.data.PeriodRepository
 import com.example.trackflow.data.SymptomEntry
 import java.time.LocalDate
+
+val predefinedSymptoms = listOf(
+    "Cramps", "Headache", "Backache", "Bloating", "Fatigue",
+    "Nausea", "Breast tenderness", "Acne", "Mood changes", "Appetite changes"
+)
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -27,6 +33,8 @@ fun DailyLogScreen(
         .collectAsState(initial = PeriodRepository.DayDetails(date, false, emptyList(), null, null))
     var showAddSymptomDialog by remember { mutableStateOf(false) }
     var showNoteDialog by remember { mutableStateOf(false) }
+    var showPeriodDialog by remember { mutableStateOf(false) }
+    var editingSymptom by remember { mutableStateOf<SymptomEntry?>(null) }
 
     Scaffold(
         topBar = {
@@ -53,6 +61,31 @@ fun DailyLogScreen(
             contentPadding = PaddingValues(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 96.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            // Period and flow section
+            item {
+                Card(modifier = Modifier.fillMaxWidth()) {
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Text("Period", style = MaterialTheme.typography.titleMedium)
+                        if (dayDetails.isPeriod) {
+                            Text("Recorded period day", style = MaterialTheme.typography.bodyMedium)
+                        } else if (!date.isAfter(LocalDate.now())) {
+                            TextButton(onClick = { showPeriodDialog = true }) { Text("Log period from this date") }
+                        }
+                        Text("Flow", style = MaterialTheme.typography.bodySmall)
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            listOf("light", "medium", "heavy").forEach { level ->
+                                val selected = dayDetails.flow == level
+                                FilterChip(
+                                    selected = selected,
+                                    onClick = { viewModel.setFlow(date, if (selected) null else level) },
+                                    label = { Text(level.replaceFirstChar { it.uppercase() }) }
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
             // Mood section
             item {
                 Card(
@@ -114,7 +147,8 @@ fun DailyLogScreen(
             items(dayDetails.symptoms) { symptom ->
                 SymptomItem(
                     symptom = symptom,
-                    onDelete = { viewModel.deleteSymptom(it) }
+                    onDelete = { viewModel.deleteSymptom(it) },
+                    onEdit = { editingSymptom = it }
                 )
             }
             if (dayDetails.symptoms.isEmpty()) {
@@ -131,6 +165,28 @@ fun DailyLogScreen(
             onAdd = { name, intensity ->
                 viewModel.addSymptom(date, name, intensity)
                 showAddSymptomDialog = false
+            }
+        )
+    }
+
+    editingSymptom?.let { symptom ->
+        AddSymptomDialog(
+            existing = symptom,
+            onDismiss = { editingSymptom = null },
+            onAdd = { name, intensity ->
+                viewModel.updateSymptom(symptom.copy(name = name, intensity = intensity))
+                editingSymptom = null
+            }
+        )
+    }
+
+    if (showPeriodDialog) {
+        AddEditPeriodDialog(
+            initialStart = date,
+            onDismiss = { showPeriodDialog = false },
+            onConfirm = { start, end, symptoms, note ->
+                viewModel.addPeriod(start, end, symptoms, note)
+                showPeriodDialog = false
             }
         )
     }
@@ -158,18 +214,21 @@ fun MoodChip(label: String, selected: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-fun SymptomItem(symptom: SymptomEntry, onDelete: (SymptomEntry) -> Unit) {
+fun SymptomItem(symptom: SymptomEntry, onDelete: (SymptomEntry) -> Unit, onEdit: (SymptomEntry) -> Unit) {
     Card(modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.padding(12.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column {
+            Column(modifier = Modifier.weight(1f)) {
                 Text(symptom.name, style = MaterialTheme.typography.bodyLarge)
                 if (symptom.intensity != null) {
                     Text("Intensity: ${symptom.intensity}", style = MaterialTheme.typography.bodySmall)
                 }
+            }
+            IconButton(onClick = { onEdit(symptom) }) {
+                Icon(Icons.Default.Edit, contentDescription = "Edit")
             }
             IconButton(onClick = { onDelete(symptom) }) {
                 Icon(Icons.Default.Delete, contentDescription = "Delete")
@@ -182,19 +241,16 @@ fun SymptomItem(symptom: SymptomEntry, onDelete: (SymptomEntry) -> Unit) {
 @Composable
 fun AddSymptomDialog(
     onDismiss: () -> Unit,
-    onAdd: (name: String, intensity: String?) -> Unit
+    onAdd: (name: String, intensity: String?) -> Unit,
+    existing: SymptomEntry? = null
 ) {
-    var name by remember { mutableStateOf("") }
-    var intensity by remember { mutableStateOf<String?>(null) }
-    var isCustom by remember { mutableStateOf(false) }
-    val predefinedSymptoms = listOf(
-        "Cramps", "Headache", "Backache", "Bloating", "Fatigue",
-        "Nausea", "Breast tenderness", "Acne", "Mood changes", "Appetite changes"
-    )
+    var name by remember { mutableStateOf(existing?.name ?: "") }
+    var intensity by remember { mutableStateOf(existing?.intensity) }
+    var isCustom by remember { mutableStateOf(existing != null && existing.name !in predefinedSymptoms) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Add Symptom") },
+        title = { Text(if (existing == null) "Add Symptom" else "Edit Symptom") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (isCustom) {
@@ -268,7 +324,7 @@ fun AddSymptomDialog(
                 onClick = { if (name.isNotBlank()) onAdd(name, intensity) },
                 enabled = name.isNotBlank()
             ) {
-                Text("Add")
+                Text(if (existing == null) "Add" else "Save")
             }
         },
         dismissButton = {

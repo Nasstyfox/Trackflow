@@ -174,6 +174,12 @@ fun PredictionCard(prediction: Prediction) {
                         fontWeight = FontWeight.Bold
                     )
                 }
+                Text(
+                    text = prediction.confidenceReason,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color.DarkGray,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
             }
         }
     }

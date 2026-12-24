@@ -1,6 +1,8 @@
 package com.example.trackflow.ui
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -8,14 +10,17 @@ import androidx.compose.ui.unit.dp
 import com.example.trackflow.data.PeriodEntry
 import java.time.LocalDate
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun AddEditPeriodDialog(
     period: PeriodEntry? = null,
     onDismiss: () -> Unit,
-    onConfirm: (LocalDate, LocalDate?) -> Unit
+    onConfirm: (LocalDate, LocalDate?, List<String>, String) -> Unit,
+    initialStart: LocalDate = LocalDate.now()
 ) {
-    var startDate by remember { mutableStateOf(period?.startDate ?: LocalDate.now()) }
+    var startDate by remember { mutableStateOf(period?.startDate ?: initialStart) }
+    var symptoms by remember { mutableStateOf(emptySet<String>()) }
+    var note by remember { mutableStateOf("") }
     var endDate by remember { mutableStateOf(period?.endDate) }
     var showStartPicker by remember { mutableStateOf(false) }
     var showEndPicker by remember { mutableStateOf(false) }
@@ -25,7 +30,10 @@ fun AddEditPeriodDialog(
         onDismissRequest = onDismiss,
         title = { Text(if (period == null) "Log Period" else "Edit Period") },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 OutlinedButton(
                     onClick = { showStartPicker = true },
                     modifier = Modifier.fillMaxWidth()
@@ -53,10 +61,30 @@ fun AddEditPeriodDialog(
                         Text("Clear End Date (Ongoing)")
                     }
                 }
+
+                // Only when logging a new period; edit existing days in Daily Log
+                if (period == null) {
+                    Text("Symptoms on the start date", style = MaterialTheme.typography.titleMedium)
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        predefinedSymptoms.forEach { name ->
+                            FilterChip(
+                                selected = name in symptoms,
+                                onClick = { symptoms = if (name in symptoms) symptoms - name else symptoms + name },
+                                label = { Text(name) }
+                            )
+                        }
+                    }
+                    OutlinedTextField(
+                        value = note,
+                        onValueChange = { note = it },
+                        label = { Text("Note") },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
             }
         },
         confirmButton = {
-            Button(onClick = { onConfirm(startDate, endDate) }, enabled = !endBeforeStart) {
+            Button(onClick = { onConfirm(startDate, endDate, symptoms.toList(), note.trim()) }, enabled = !endBeforeStart) {
                 Text("Save")
             }
         },

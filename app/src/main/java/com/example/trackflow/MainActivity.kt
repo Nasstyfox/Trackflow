@@ -150,8 +150,8 @@ fun MainNavigation(viewModel: PeriodViewModel) {
         if (showAddDialog) {
             AddEditPeriodDialog(
                 onDismiss = { showAddDialog = false },
-                onConfirm = { start, end ->
-                    viewModel.addPeriod(start, end)
+                onConfirm = { start, end, symptoms, note ->
+                    viewModel.addPeriod(start, end, symptoms, note)
                     showAddDialog = false
                 }
             )
@@ -161,7 +161,7 @@ fun MainNavigation(viewModel: PeriodViewModel) {
             AddEditPeriodDialog(
                 period = editingPeriod,
                 onDismiss = { editingPeriod = null },
-                onConfirm = { start, end ->
+                onConfirm = { start, end, _, _ ->
                     viewModel.updatePeriod(editingPeriod!!.id, start, end)
                     editingPeriod = null
                 }

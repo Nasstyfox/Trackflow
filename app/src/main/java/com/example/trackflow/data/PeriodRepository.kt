@@ -22,7 +22,8 @@ data class Prediction(
     val avgPeriodDuration: Double?,
     val daysUntilNextPeriod: Long?,
     val confidence: String,
-    val message: String
+    val message: String,
+    val confidenceReason: String = ""
 )
 
 data class Stats(
@@ -38,7 +39,8 @@ class PeriodRepository(
     private val periodDao: PeriodDao,
     private val symptomDao: SymptomDao,
     private val moodDao: MoodDao,
-    private val noteDao: NoteDao
+    private val noteDao: NoteDao,
+    private val flowDao: FlowDao
 ) {
     private val firestore = FirebaseFirestore.getInstance()
     private val syncScope = CoroutineScope(Dispatchers.IO)
@@ -59,6 +61,7 @@ class PeriodRepository(
         val symptomsRef = getUserCollection("symptoms") ?: return
         val moodsRef = getUserCollection("moods") ?: return
         val notesRef = getUserCollection("notes") ?: return
+        val flowRef = getUserCollection("flow") ?: return
 
         syncJob = syncScope.launch(Dispatchers.Main) {
         // Upload what is on the phone BEFORE pulling, so older cloud copies don't replace it.
@@ -68,6 +71,21 @@ class PeriodRepository(
         symptomDao.getAllSymptoms().first().forEach { symptomsRef.document(it.id).set(it.toMap()).logFailure() }
         moodDao.getAllMoods().first().forEach { moodsRef.document(it.id).set(it.toMap()).logFailure() }
         noteDao.getAllNotes().first().forEach { notesRef.document(it.id).set(it.toMap()).logFailure() }
+
+        flowDao.getAll().first().forEach { flowRef.document(it.date.toString()).set(it.toMap()).logFailure() }
+
+        syncListeners.add(flowRef.addSnapshotListener { snapshot, error ->
+            if (error != null || snapshot == null) {
+                Log.e("TrackFlowSync", "Download failed", error)
+                return@addSnapshotListener
+            }
+            syncScope.launch {
+                for (change in snapshot.documentChanges) {
+                    if (change.type == DocumentChange.Type.REMOVED || change.document.metadata.hasPendingWrites()) continue
+                    flowDao.insert(FlowEntry.fromMap(change.document.data))
+                }
+            }
+        })
 
         // 1. Sync Periods
         syncListeners.add(periodsRef.addSnapshotListener { snapshot, error ->
@@ -177,6 +195,22 @@ class PeriodRepository(
         toUpload.forEach { getUserCollection("periods")?.document(it.id)?.set(it.toMap())?.logFailure() }
     }
 
+    // --- Flow ---
+    fun getAllFlows(): Flow<List<FlowEntry>> = flowDao.getAll()
+
+    // A null level clears the day
+    suspend fun setFlow(date: LocalDate, level: String?) {
+        val doc = getUserCollection("flow")?.document(date.toString())
+        if (level == null) {
+            flowDao.delete(FlowEntry(date, ""))
+            doc?.delete()?.logFailure()
+        } else {
+            val entry = FlowEntry(date, level)
+            flowDao.insert(entry)
+            doc?.set(entry.toMap())?.logFailure()
+        }
+    }
+
     // --- Symptoms ---
     suspend fun insertSymptom(symptom: SymptomEntry) {
         symptomDao.insert(symptom)
@@ -232,7 +266,8 @@ class PeriodRepository(
         val isPeriod: Boolean,
         val symptoms: List<SymptomEntry>,
         val mood: MoodEntry?,
-        val note: NoteEntry?
+        val note: NoteEntry?,
+        val flow: String? = null
     )
 
     suspend fun getDayDetails(date: LocalDate): DayDetails {
@@ -263,7 +298,16 @@ class PeriodRepository(
             daysUntil == 1L -> "Your period is expected tomorrow"
             else -> "Your next period is predicted in $daysUntil days"
         }
-        return Prediction(predictedDate, avgCycle, avgDuration, daysUntil, confidence, message)
+        return Prediction(predictedDate, avgCycle, avgDuration, daysUntil, confidence, message, explainConfidence(cycleLengths))
+    }
+
+    private fun explainConfidence(cycleLengths: List<Int>): String {
+        val n = cycleLengths.size
+        if (n < 2) return "Needs at least 2 recorded cycle lengths (3 periods). You have $n."
+        val mean = cycleLengths.average()
+        val spread = kotlin.math.sqrt(cycleLengths.map { (it - mean) * (it - mean) }.average())
+        return "Based on $n cycle lengths that vary by about ${"%.1f".format(spread)} days. " +
+            "More cycles with less variation raise confidence."
     }
 
     private fun calculateConfidence(cycleLengths: List<Int>): String {
